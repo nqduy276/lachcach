@@ -1,0 +1,98 @@
+/* Lách Tách: bảng màu "tem giấy". Mọi màu đều là màu của một thứ có thật trên bao bì: giấy, mực, đất nung, lá, mật.
+   Các màu trung tính (giấy, mực, đường kẻ) cùng một họ hue 55 đến 86, nên đặt cạnh nhau không bao giờ lệch tông.
+   Ba màu nhấn có độ bão hòa vừa phải (OKLCH chroma 0,07 đến 0,13) và mỗi màu có một việc riêng:
+     đất nung  con dấu, giá, số lượng giỏ, điểm nhấn của nút (màu "lệch bản in" của mọi biểu tượng)
+     lá trà    nhãn trà, trạng thái tươi, liên kết, tiến độ
+     mật ong   điểm sáng nhỏ: ngày rang, ngôi sao đánh giá
+   Tỷ lệ tương phản đã đo ở scripts/report/design-facts.mjs: mọi cặp chữ trên nền đều đạt AA. */
+:root {
+  /* Giấy */
+  --paper: #f3ecdd;
+  --paper-2: #e9dfcb;
+  --card: #faf6ec;
+  --kraft: #c8ab82;
+  --kraft-light: #dcc7a3;
+  --rule: #d9ccb2;
+  --rule-strong: #b8a98c;
+
+  /* Mực */
+  --ink: #2b1f17;
+  --ink-2: #66554a;
+
+  /* Màu nhấn */
+  --leaf: #466741;
+  --leaf-deep: #2f4a31;
+  --leaf-mid: #6f8f63;
+  --leaf-soft: #d8dec4;
+  --clay: #a8472f;
+  --clay-deep: #82341f;
+  --clay-soft: #efd3c3;
+  --honey: #d49b35;
+  --honey-soft: #f0ddaa;
+  --bean: #4a2f20;
+
+  /* Tên cũ, giữ để các trang thanh toán, quản trị và hậu trường dùng chung bảng màu mới */
+  --mist: var(--paper);
+  --panel: var(--card);
+  --roast: var(--ink);
+  --cherry: var(--clay);
+  --sun: var(--honey-soft);
+  --turmeric: var(--honey);
+  --turmeric-deep: #946519;
+  --vermilion: var(--clay);
+  --tea: var(--leaf);
+  --lotus: var(--clay);
+  --celadon: #a9bc9a;
+
+  /* Dùng bởi cửa sổ xác thực dùng chung (shared/gates.css): cửa sổ của ngân hàng nên không theo màu shop */
+  --iris: #2b3fa8;
+  --iris-ink: #1b2a80;
+  --iris-soft: #e6eafc;
+  --ok: #2f6b45;
+  --ok-soft: #dcebd6;
+  --bad: #a63a2b;
+  --bad-soft: #f5dcd3;
+  --warn: #7a5410;
+  --warn-soft: #f4e4b4;
+
+  /* Màu theo bên nhận phí (bảng chia tiền ở trang đơn hàng) */
+  --c-issuer: #8b5e3c;
+  --c-network: #4f7b79;
+  --c-acquirer: #6f8f63;
+  --c-fx: #b98a2e;
+  --c-paypal: #5a6f86;
+  --c-napas: #466741;
+  --c-net: #d8dec4;
+
+  /* Màu biểu tượng thương hiệu (xem shared/brand.js) */
+  --mark-bean: var(--bean);
+  --mark-bean-light: #7a4d33;
+  --mark-inside: var(--kraft);
+  --mark-leaf: var(--leaf);
+  --mark-leaf-light: #7f9d6c;
+  --mark-vein: var(--paper);
+  --mark-clay: var(--clay);
+  --mark-ink: var(--ink);
+
+  /* Chữ: tiêu đề dùng serif có tương phản cao, nhãn và con dấu dùng Bricolage thu hẹp, nội dung dùng Be Vietnam Pro */
+  --font-brand: 'Lách Tách Display', 'Noto Serif Display Variable', 'Noto Serif Display', Georgia, serif;
+  --font-display: 'Noto Serif Display Variable', 'Noto Serif Display', 'Iowan Old Style', Georgia, serif;
+  --font-label: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-body: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  --radius: 10px;
+  --radius-lg: 16px;
+  --lift: 0 1px 0 rgb(43 31 23 / 0.06), 0 14px 26px -14px rgb(43 31 23 / 0.4);
+  --pop: var(--lift);
+  --ease-out: cubic-bezier(0.2, 0.9, 0.2, 1);
+  --ease-spring: cubic-bezier(0.3, 1.4, 0.5, 1);
+  --focus: 0 0 0 3px color-mix(in srgb, var(--leaf) 38%, transparent);
+  --gutter: clamp(16px, 4vw, 32px);
+
+  /* Độ lệch bản in: lớp màu nhấn đặt lệch khỏi lớp mực, giống in hai màu lệch khớp */
+  --regis: 3px;
+
+  /* Hạt giấy: nhiễu mịn màu nâu, chồng lên màu nền */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .17 0 0 0 0 .12 0 0 0 0 .08 0 0 0 .5 -.12'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}

@@ -1,0 +1,49 @@
+sequenceDiagram
+  autonumber
+  participant buyer as Khách hàng<br/>Chủ thẻ
+  participant wallet as Ví trên điện thoại<br/>Apple Pay / Google Pay
+  participant merchant as Website bán hàng<br/>Merchant
+  participant psp as Cổng thanh toán<br/>PSP / Gateway
+  participant network as Mạng thẻ<br/>Visa
+  participant issuer as Ngân hàng phát hành<br/>Issuer
+  rect rgba(74, 47, 208, 0.06)
+  Note over buyer,issuer: Đã làm từ trước: thêm thẻ vào ví
+  wallet->>network: Xin cấp token cho thẻ (provisioning)
+  network->>issuer: Ngân hàng xác minh khách và duyệt gắn thẻ
+  network-->>wallet: Cấp DPAN: số thẻ thay thế riêng cho thiết bị
+  end
+  rect rgba(74, 47, 208, 0.06)
+  Note over buyer,issuer: Mở bảng thanh toán
+  buyer->>merchant: Bấm nút Apple Pay / Google Pay
+  merchant->>wallet: Mở bảng thanh toán của ví
+  end
+  rect rgba(74, 47, 208, 0.06)
+  Note over buyer,issuer: Xác thực sinh trắc học
+  buyer-)wallet: Xác nhận bằng Face ID hoặc vân tay
+  wallet->>wallet: Secure Element tạo cryptogram dùng một lần
+  wallet-->>merchant: Trả về payment token (DPAN + cryptogram)
+  merchant->>psp: Gửi payment token tới PSP
+  end
+  rect rgba(74, 47, 208, 0.06)
+  Note over buyer,issuer: Ủy quyền bằng token
+  psp->>network: Ủy quyền bằng DPAN + cryptogram (qua acquirer)
+  network->>network: Dịch vụ token đổi DPAN thành số thẻ thật
+  network->>issuer: Chuyển số thẻ thật + cờ "đã xác thực sinh trắc học"
+  issuer->>issuer: Kiểm tra hạn mức và số dư
+  issuer-->>network: Chấp thuận: DE39 = 00 + mã duyệt
+  network-->>psp: Chuyển kết quả chấp thuận
+  psp-->>merchant: Webhook: payment.authorized
+  merchant-->>buyer: Hiện "Đặt hàng thành công"
+  end
+  rect rgba(74, 47, 208, 0.06)
+  Note over buyer,issuer: Ghi nhận (capture)
+  merchant->>psp: Đã giao hàng: yêu cầu capture
+  end
+  rect rgba(74, 47, 208, 0.06)
+  Note over buyer,issuer: Clearing và settlement
+  psp->>network: Clearing: gửi lô giao dịch đã capture
+  network->>issuer: Clearing: chuyển giao dịch, tính interchange
+  issuer-->>network: Settlement: issuer trả tiền, đã trừ interchange
+  network-->>psp: Settlement: chuyển tiền, đã trừ phí mạng thẻ
+  psp-->>merchant: Payout: tiền về tài khoản cửa hàng, đã trừ phí
+  end

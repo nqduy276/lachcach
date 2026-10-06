@@ -1,0 +1,50 @@
+sequenceDiagram
+  autonumber
+  participant buyer as Khách hàng<br/>Chủ thẻ
+  participant merchant as Website bán hàng<br/>Merchant
+  participant psp as Cổng thanh toán<br/>PSP / Gateway
+  participant acquirer as Ngân hàng thanh toán<br/>Acquirer
+  participant network as Mạng thẻ<br/>Visa
+  participant issuer as Ngân hàng phát hành<br/>Issuer
+  rect rgba(74, 47, 208, 0.06)
+  Note over buyer,issuer: Chuẩn bị và chống gian lận
+  buyer->>merchant: Bấm "Thanh toán"
+  buyer->>psp: Gửi số thẻ thẳng tới PSP (khung nhúng)
+  psp-->>merchant: Trả về token thay cho số thẻ
+  merchant->>psp: Tạo thanh toán (token, số tiền, idempotency key)
+  psp->>psp: Chấm điểm rủi ro
+  end
+  rect rgba(74, 47, 208, 0.06)
+  Note over buyer,issuer: Xác thực 3-D Secure
+  psp->>network: Gửi yêu cầu xác thực 3-D Secure (AReq)
+  network->>issuer: Chuyển tới ACS của ngân hàng phát hành
+  issuer-)buyer: Yêu cầu thử thách: nhập OTP
+  buyer->>issuer: Khách nhập OTP
+  issuer-->>psp: Xác thực thành công (ECI 05 + CAVV)
+  end
+  rect rgba(74, 47, 208, 0.06)
+  Note over buyer,issuer: Ủy quyền (authorization)
+  psp->>acquirer: Yêu cầu ủy quyền kèm bằng chứng 3DS
+  acquirer->>network: Bản tin ISO 8583 (MTI 0100)
+  network->>issuer: Định tuyến theo BIN tới ngân hàng phát hành
+  issuer->>issuer: Kiểm tra thẻ, hạn mức và số dư
+  issuer-->>network: Chấp thuận: DE39 = 00 + mã duyệt
+  network-->>acquirer: Chuyển kết quả chấp thuận
+  acquirer-->>psp: Chuyển kết quả chấp thuận
+  psp-->>merchant: Webhook: payment.authorized
+  merchant-->>buyer: Hiện "Đặt hàng thành công"
+  end
+  rect rgba(74, 47, 208, 0.06)
+  Note over buyer,issuer: Ghi nhận (capture)
+  merchant->>psp: Đã giao hàng: yêu cầu capture
+  psp->>acquirer: Đưa vào lô thu tiền cuối ngày
+  end
+  rect rgba(74, 47, 208, 0.06)
+  Note over buyer,issuer: Clearing và settlement
+  acquirer->>network: Clearing: gửi lô giao dịch đã capture
+  network->>issuer: Clearing: chuyển giao dịch, tính interchange
+  issuer-->>network: Settlement: issuer trả tiền, đã trừ interchange
+  network-->>acquirer: Settlement: chuyển tiền, đã trừ phí mạng thẻ
+  acquirer-->>psp: Quy đổi USD sang VND, chuyển tiền cho PSP
+  psp-->>merchant: Payout: tiền về tài khoản cửa hàng, đã trừ phí
+  end

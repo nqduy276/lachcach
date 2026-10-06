@@ -1,0 +1,261 @@
+/* ── Trang "Cơ chế": mục lục + bài đọc ─────────────────────────── */
+
+.learn {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  gap: 3rem;
+  align-items: start;
+}
+
+.toc {
+  position: sticky;
+  top: 5.25rem;
+}
+
+.toc-title {
+  margin: 0 0 0.6rem;
+  font-size: var(--fs-0);
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.toc ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-left: 1px solid var(--rule-strong);
+}
+
+.toc a {
+  display: block;
+  margin-left: -1px;
+  padding: 0.45rem 0.9rem;
+  border-left: 3px solid transparent;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.toc a:hover {
+  background: color-mix(in srgb, var(--iris) 5%, transparent);
+}
+
+.toc a[aria-current='page'] {
+  border-left-color: var(--iris);
+  background: var(--iris-soft);
+  font-weight: 600;
+}
+
+.learn-main {
+  min-width: 0;
+}
+
+.prose {
+  font-size: var(--fs-2);
+  line-height: 1.75;
+}
+
+.prose > * {
+  max-width: 74ch;
+}
+
+.prose > .figure,
+.prose > .table-wrap {
+  max-width: 920px;
+}
+
+.prose > * + * {
+  margin-top: 1.1rem;
+}
+
+.prose h1 {
+  font-size: var(--fs-5);
+  font-weight: 450;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.prose h2 {
+  margin-top: 2.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule-strong);
+  font-size: var(--fs-3);
+  line-height: 1.2;
+}
+
+.prose h3 {
+  margin-top: 2rem;
+  font-size: 1.2rem;
+}
+
+.prose > h1 + p {
+  font-size: 1.15rem;
+  color: var(--ink-2);
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 1.25rem;
+}
+
+.prose li + li {
+  margin-top: 0.35rem;
+}
+
+.prose li::marker {
+  color: var(--iris);
+}
+
+.prose strong {
+  font-weight: 600;
+}
+
+.prose code {
+  padding: 0.1em 0.35em;
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  font: 0.86em var(--font-mono);
+}
+
+.prose blockquote {
+  margin-left: 0;
+  padding: 0.9rem 1.1rem;
+  background: var(--iris-soft);
+  border-left: 3px solid var(--iris);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-size: var(--fs-1);
+  line-height: 1.6;
+}
+
+.prose blockquote p {
+  margin: 0;
+}
+
+.table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+
+.table-wrap table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+
+.table-wrap th,
+.table-wrap td {
+  padding: 0.6rem 0.8rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--rule);
+}
+
+.table-wrap thead th {
+  background: var(--ink);
+  color: var(--panel);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.table-wrap tbody th {
+  font-weight: 600;
+}
+
+.table-wrap tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.figure {
+  margin: 1.75rem 0;
+}
+
+.figure-open {
+  display: block;
+  width: 100%;
+  padding: 0.75rem;
+  background: var(--panel);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius);
+  cursor: zoom-in;
+}
+
+.figure-open:hover {
+  border-color: var(--ink);
+}
+
+.figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.figure figcaption {
+  margin-top: 0.5rem;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 74ch;
+  margin-top: 3.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule-strong);
+}
+
+.pager a {
+  display: grid;
+  gap: 0.15rem;
+  max-width: 48%;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+.pager a:hover {
+  color: var(--iris-ink);
+}
+
+.pager a.is-next {
+  margin-left: auto;
+  text-align: right;
+}
+
+.pager small {
+  font: 500 var(--fs-0) var(--font-body);
+  color: var(--ink-2);
+}
+
+@media (max-width: 900px) {
+  .learn {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+  .toc {
+    position: static;
+  }
+  .toc ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    border: 0;
+  }
+  .toc a {
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius);
+  }
+  .toc a[aria-current='page'] {
+    border-color: var(--iris);
+  }
+}

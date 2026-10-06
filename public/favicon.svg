@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#f3ecdd"/><g transform="translate(32 32) scale(0.84) translate(-32 -32)">
+  <defs><clipPath id="m3-c"><path d="M0 -29C-11 -21 -19 -9 -19 4C-19 18 -10 29 0 29C-3 21 6 13 0 5C-9 -6 9 -15 0 -29Z"/><path d="M0 -29C11 -21 19 -9 19 4C19 18 10 29 0 29C-3 21 6 13 0 5C-9 -6 9 -15 0 -29Z"/></clipPath></defs>
+  <g class="mark-offset" fill="#a8472f" transform="translate(2.200 1.800)"><g transform="translate(32 32.4) rotate(17) scale(0.99)"><path d="M0 -29C-11 -21 -19 -9 -19 4C-19 18 -10 29 0 29C-3 21 6 13 0 5C-9 -6 9 -15 0 -29Z"/><path d="M0 -29C11 -21 19 -9 19 4C19 18 10 29 0 29C-3 21 6 13 0 5C-9 -6 9 -15 0 -29Z"/></g></g>
+  <g transform="translate(32 32.4) rotate(17) scale(0.99)" stroke-linejoin="round">
+    <path d="M0 -29C-11 -21 -19 -9 -19 4C-19 18 -10 29 0 29C-3 21 6 13 0 5C-9 -6 9 -15 0 -29Z" fill="#4a2f20"/>
+    <path d="M0 -29C11 -21 19 -9 19 4C19 18 10 29 0 29C-3 21 6 13 0 5C-9 -6 9 -15 0 -29Z" fill="#466741"/>
+    <g clip-path="url(#m3-c)">
+      <path d="M-1.35 -29C7.65 -15 -10.35 -6 -1.35 5C4.65 13 -4.35 21 -1.35 29" fill="none" stroke="#2b1f17" stroke-width="3.7"/>
+      <path d="M-1.35 -29C7.65 -15 -10.35 -6 -1.35 5C4.65 13 -4.35 21 -1.35 29" fill="none" stroke="#c8ab82" stroke-width="2.1"/>
+      
+      <path d="M0 -29C9 -15 -9 -6 0 5C6 13 -3 21 0 29" fill="none" stroke="#2b1f17" stroke-width="0.9"/>
+    </g>
+    <path d="M0 -29C-11 -21 -19 -9 -19 4C-19 18 -10 29 0 29C-3 21 6 13 0 5C-9 -6 9 -15 0 -29Z" fill="none" stroke="#2b1f17" stroke-width="1.6"/>
+    <path d="M0 -29C11 -21 19 -9 19 4C19 18 10 29 0 29C-3 21 6 13 0 5C-9 -6 9 -15 0 -29Z" fill="none" stroke="#2b1f17" stroke-width="1.6"/>
+  </g>
+  
+</g></svg>

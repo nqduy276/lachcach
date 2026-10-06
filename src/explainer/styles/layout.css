@@ -1,0 +1,140 @@
+/* Khung trang: đầu trang, điều hướng, chân trang. */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--panel);
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+.site-header-inner {
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: 0.6rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.brand-text {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1;
+}
+
+.brand-sub {
+  font-size: var(--fs-0);
+  color: var(--ink-2);
+  line-height: 1;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem;
+}
+
+.site-nav a {
+  padding: 0.55rem 0.9rem;
+  border-bottom: 2px solid transparent;
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.site-nav a:hover {
+  border-color: var(--rule-strong);
+}
+
+.site-nav a[aria-current='page'] {
+  border-color: var(--iris);
+  color: var(--iris-ink);
+}
+
+main:focus {
+  outline: none;
+}
+
+.view {
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: 2.25rem 1.25rem 4.5rem;
+}
+
+.loading {
+  padding: 4rem 1.25rem;
+  text-align: center;
+  color: var(--ink-2);
+}
+
+.site-footer {
+  border-top: 1px solid var(--rule-strong);
+  background: var(--panel);
+}
+
+.site-footer p {
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: 1.25rem;
+  font-size: var(--fs-0);
+  color: var(--ink-2);
+}
+
+.muted {
+  color: var(--ink-2);
+}
+
+.small {
+  font-size: var(--fs-0);
+}
+
+@media (max-width: 640px) {
+  .brand-sub {
+    display: none;
+  }
+  .site-nav a {
+    padding: 0.5rem 0.6rem;
+  }
+}
+
+.back-shop {
+  margin-left: auto;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+  color: var(--ink);
+  font-size: var(--fs-0);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.back-shop:hover {
+  background: var(--ink);
+  color: var(--panel);
+}
+
+.replay-note {
+  padding: 0.75rem 1rem;
+  max-width: 64ch;
+  background: var(--iris-soft);
+  border-left: 3px solid var(--iris);
+  font-size: var(--fs-1);
+}

@@ -1,0 +1,31 @@
+sequenceDiagram
+  autonumber
+  participant buyer as Khách hàng<br/>Chủ thẻ
+  participant merchant as Website bán hàng<br/>Merchant
+  participant merchantBank as Ngân hàng của cửa hàng<br/>Ngân hàng thụ hưởng
+  participant napas as NAPAS<br/>Chuyển mạch liên ngân hàng
+  participant buyerBank as Ngân hàng của khách<br/>App ngân hàng
+  rect rgba(74, 47, 208, 0.06)
+  Note over buyer,buyerBank: Tạo mã QR động
+  buyer->>merchant: Chọn thanh toán VietQR
+  merchant->>merchantBank: Xin mã QR động (số tiền + mã đơn)
+  merchantBank-->>merchant: Trả về chuỗi QR theo chuẩn EMVCo
+  merchant-->>buyer: Hiển thị mã QR trên trang thanh toán
+  end
+  rect rgba(74, 47, 208, 0.06)
+  Note over buyer,buyerBank: Khách quét và chuyển tiền
+  buyer-)buyerBank: Quét mã bằng app ngân hàng của khách
+  buyerBank->>buyerBank: Đọc QR, hiện người nhận và số tiền, khách xác nhận
+  buyerBank->>napas: Lệnh chuyển nhanh 24/7 (NAPAS 247)
+  napas->>merchantBank: Định tuyến tới ngân hàng thụ hưởng theo BIN trong QR
+  merchantBank-->>napas: Ghi có tài khoản cửa hàng, báo thành công
+  napas-->>buyerBank: Xác nhận thành công về ngân hàng của khách
+  merchantBank-->>merchant: Thông báo biến động: đã nhận đủ tiền cho mã đơn
+  merchant-->>buyer: Hiện "Đặt hàng thành công"
+  end
+  rect rgba(74, 47, 208, 0.06)
+  Note over buyer,buyerBank: Bù trừ liên ngân hàng
+  napas-->>buyerBank: Gửi bảng bù trừ ròng cuối ngày
+  napas-->>merchantBank: Gửi bảng bù trừ ròng cuối ngày
+  merchantBank-->>merchant: Quyết toán xong, ngân hàng trừ phí dịch vụ
+  end

@@ -1,0 +1,26 @@
+flowchart TB
+  subgraph P1["Pha 1: Ủy quyền. Vài giây, chỉ là thông điệp, chưa có tiền nào di chuyển"]
+    direction LR
+    KH1(["Khách hàng<br/>(chủ thẻ)"]) -- "nhập thẻ" --> MC1(["Website bán hàng<br/>(merchant)"])
+    MC1 -- "token + số tiền" --> PSP1["Cổng thanh toán<br/>(PSP)"]
+    PSP1 -- "yêu cầu ủy quyền" --> ACQ1["Ngân hàng thanh toán<br/>(acquirer)"]
+    ACQ1 -- "ISO 8583" --> NET1{{"Mạng thẻ<br/>Visa / Mastercard"}}
+    NET1 -- "định tuyến theo BIN" --> ISS1["Ngân hàng phát hành<br/>(issuer)"]
+  end
+
+  subgraph P2["Pha 2: Clearing và settlement. Một đến ba ngày, tiền thật di chuyển theo chiều ngược lại"]
+    direction RL
+    ISS2["Ngân hàng phát hành<br/>ghi nợ khách,<br/>giữ interchange"] ==> |"trừ interchange"| NET2{{"Mạng thẻ<br/>giữ phí mạng thẻ"}}
+    NET2 ==> |"trừ phí mạng thẻ"| ACQ2["Ngân hàng thanh toán<br/>giữ phí acquirer"]
+    ACQ2 ==> |"chuyển tiền"| PSP2["Cổng thanh toán<br/>giữ phí PSP"]
+    PSP2 ==> |"payout"| MC2(["Shop nhận<br/>số tiền thực"])
+  end
+
+  P1 ~~~ P2
+
+  classDef party fill:#FAF6EC,stroke:#2B1F17,stroke-width:1.5px,color:#2B1F17
+  classDef net fill:#E8DFEB,stroke:#7B5E86,stroke-width:1.5px,color:#2B1F17
+  classDef ok fill:#DCEBD6,stroke:#2F6B45,stroke-width:1.5px,color:#2B1F17
+  class KH1,MC1,PSP1,ACQ1,ISS1,ISS2,ACQ2,PSP2 party
+  class NET1,NET2 net
+  class MC2 ok

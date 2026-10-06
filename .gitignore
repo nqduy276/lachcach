@@ -1,0 +1,12 @@
+# Cơ sở dữ liệu SQLite sinh ra khi chạy máy chủ
+server/data/
+*.db
+*.db-wal
+*.db-shm
+dist/
+node_modules/
+
+# Khóa và mật khẩu cục bộ
+.env
+.env.*
+!.env.example

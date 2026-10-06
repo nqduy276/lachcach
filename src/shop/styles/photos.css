@@ -1,0 +1,164 @@
+/* Ảnh thật (Wikimedia Commons): khung "tem giấy" gồm viền mực, lớp đất nung in lệch và dòng ghi nguồn bấm được ngay dưới ảnh. */
+.photo {
+  margin: 0;
+  display: grid;
+  gap: 0.85rem;
+  align-content: start;
+}
+
+.photo-frame {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 3 / 2;
+  background: var(--kraft-light);
+  border: 2px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--clay);
+}
+
+.photo-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 700ms var(--ease-out, ease-out);
+}
+
+.photo:hover .photo-frame img {
+  transform: scale(1.035);
+}
+
+.photo figcaption {
+  display: grid;
+  gap: 0.2rem;
+  padding-right: 0.4rem;
+}
+
+.photo-caption {
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 0.98rem;
+  color: var(--ink);
+}
+
+.photo-credit {
+  font-size: 0.74rem;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+.photo-credit a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.photo-credit a:hover {
+  color: var(--clay-deep);
+}
+
+/* Trang chủ: ba ảnh, một ảnh lớn bên trái trải hai hàng */
+.terroir-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: 2.4rem 2.6rem;
+  align-items: start;
+}
+
+.terroir-grid .is-wide {
+  grid-row: 1 / span 2;
+  grid-template-rows: 1fr auto;
+  align-self: stretch;
+}
+
+.terroir-grid .is-wide .photo-frame {
+  aspect-ratio: auto;
+  min-height: 24rem;
+}
+
+/* Dải ảnh đầu trang nhóm hàng */
+.cat-photo {
+  margin-bottom: 2.4rem;
+}
+
+.cat-photo .photo-frame {
+  aspect-ratio: 16 / 4.6;
+}
+
+.cat-photo .photo-frame img {
+  object-position: center 40%;
+}
+
+/* Trang Câu chuyện: ảnh nằm trong cột đọc */
+.prose-page .photo-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin-block: 2rem 2.4rem;
+}
+
+/* Nghĩa của tên: thuật ngữ in nghiêng màu đất nung, lời giải thích bên cạnh */
+.name-meaning {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.9rem 1.6rem;
+  margin: 0 0 1.2rem;
+}
+
+.name-meaning dt {
+  font-family: var(--font-brand);
+  font-size: 1.5rem;
+  line-height: 1.2;
+  color: var(--clay);
+}
+
+.name-meaning dd {
+  margin: 0;
+  max-width: 42rem;
+}
+
+@media (max-width: 760px) {
+  .name-meaning {
+    grid-template-columns: 1fr;
+    gap: 0.2rem;
+  }
+
+  .name-meaning dd {
+    margin-bottom: 0.8rem;
+  }
+
+  .terroir-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .terroir-grid .is-wide {
+    grid-row: auto;
+  }
+
+  .terroir-grid .is-wide .photo-frame {
+    aspect-ratio: 3 / 2;
+    min-height: 0;
+  }
+
+  .cat-photo .photo-frame {
+    aspect-ratio: 16 / 7;
+  }
+
+  .prose-page .photo-pair {
+    grid-template-columns: 1fr;
+  }
+
+  .photo-frame {
+    box-shadow: 4px 4px 0 var(--clay);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-frame img {
+    transition: none;
+  }
+
+  .photo:hover .photo-frame img {
+    transform: none;
+  }
+}

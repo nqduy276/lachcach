@@ -1,0 +1,32 @@
+/* Chữ trên hình sản phẩm (nhãn túi, hộp, con dấu ngày rang). Phông lấy từ trang nên đổi theo thương hiệu. */
+.art text {
+  font-family: var(--font-label);
+  pointer-events: none;
+  user-select: none;
+}
+
+.art .art-name {
+  font-size: 19px;
+  font-weight: 800;
+  font-stretch: 75%;
+  letter-spacing: 0.1em;
+}
+
+.art .art-place {
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-style: italic;
+  font-weight: 500;
+}
+
+.art .art-stamp {
+  font-size: 11px;
+  font-weight: 800;
+  font-stretch: 75%;
+  letter-spacing: 0.08em;
+}
+
+.art .art-name-sm {
+  font-size: 15px;
+  letter-spacing: 0.06em;
+}

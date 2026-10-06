@@ -1,0 +1,25 @@
+flowchart TD
+  A(["Khách bấm thanh toán bằng thẻ"]) --> B["PSP chấm điểm rủi ro<br/>(nước phát hành, giá trị đơn, blocklist)"]
+  B --> C{"Điểm rủi ro"}
+  C -- "Cao (từ 75)" --> X["Chặn tại PSP<br/>Không gọi ngân hàng, không tốn phí ủy quyền"]
+  C -- "Thấp hoặc trung bình" --> D["Gửi yêu cầu 3-D Secure (AReq)<br/>kèm dữ liệu thiết bị"]
+  D --> E{"ACS của ngân hàng phát hành<br/>tự đánh giá"}
+  E -- "Tin cậy" --> F["Xác thực ngầm<br/>(frictionless, ECI 05)"]
+  E -- "Đáng ngờ" --> G["Thử thách<br/>OTP hoặc xác nhận trong app ngân hàng"]
+  G -- "Đúng" --> H["Đã xác thực<br/>CAVV + ECI 05"]
+  G -- "Sai hoặc bỏ dở" --> Y["Thất bại<br/>Dừng ở đây, chưa ủy quyền"]
+  F --> H
+  H --> I["Gửi yêu cầu ủy quyền kèm CAVV"]
+  I --> J["Liability shift:<br/>gian lận sau này do ngân hàng phát hành chịu"]
+
+  N["Trong demo: điểm thấp đi đường ngầm,<br/>điểm trung bình đi đường OTP<br/>(mô phỏng quyết định của ACS)"]
+  E -.- N
+
+  classDef ok fill:#DCEBD6,stroke:#2F6B45,stroke-width:1.5px,color:#2B1F17
+  classDef bad fill:#F5DCD3,stroke:#A63A2B,stroke-width:1.5px,color:#2B1F17
+  classDef warn fill:#F4E4B4,stroke:#B98A2E,stroke-width:1.5px,color:#2B1F17
+  classDef note fill:#F3ECDD,stroke:#B8A98C,stroke-dasharray:4 3,color:#66554A
+  class F,H,I,J ok
+  class X,Y bad
+  class G warn
+  class N note

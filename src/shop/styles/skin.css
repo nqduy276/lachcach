@@ -1,0 +1,189 @@
+/* Lớp hoàn thiện cuối cùng: đưa các trang giỏ hàng, thanh toán, đơn hàng, quản trị về cùng một lối "tem giấy"
+   với trang chủ (nét mực nâu, góc vuông vừa phải, lớp màu lệch phía sau). Nạp sau cùng nên ghi đè được các tệp trước. */
+
+/* Khối nội dung dạng thẻ giấy */
+.summary,
+.panel {
+  background: var(--grain), var(--card);
+  border: 1.5px solid var(--ink);
+  border-radius: 10px;
+  box-shadow: 6px 6px 0 var(--rule-strong);
+}
+
+.summary h2,
+.panel h2 {
+  font-weight: 650;
+}
+
+.promo-row input {
+  background: var(--card);
+  border: 1.5px solid var(--rule-strong);
+  border-radius: 8px;
+}
+
+.qty-badge {
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 6px;
+}
+
+.summary-lines .mini-art {
+  border-radius: 6px;
+}
+
+.totals .is-total {
+  font-weight: 700;
+}
+
+/* Các bước thanh toán */
+.steps {
+  border-bottom: 1.5px dashed var(--rule-strong);
+}
+
+.step-dot {
+  border-radius: 6px;
+}
+
+.steps .is-done .step-dot {
+  background: var(--leaf);
+  border-color: var(--leaf);
+  color: var(--paper);
+}
+
+/* Lựa chọn (giao hàng, phương thức thanh toán) */
+.choice {
+  background: var(--card);
+  border: 1.5px solid var(--rule-strong);
+  border-radius: 8px;
+  transition: transform 160ms var(--ease-out), box-shadow 160ms var(--ease-out), border-color 160ms, background 160ms;
+}
+
+.choice:hover:not(.is-off, .is-on) {
+  border-color: var(--ink);
+  transform: translate(-1px, -1px);
+}
+
+.choice.is-on {
+  background: var(--honey-soft);
+  border-color: var(--ink);
+  box-shadow: 4px 4px 0 var(--clay);
+}
+
+.choice.is-off {
+  background: var(--paper-2);
+}
+
+.method-body {
+  background: var(--paper-2);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+}
+
+.helper {
+  background: var(--card);
+  border-radius: 8px;
+}
+
+/* Thẻ nội dung các trang phụ */
+.values li,
+.order-card,
+.quiz-result,
+.quiz-option,
+.kpi,
+.brew-card,
+.label-card {
+  background: var(--grain), var(--card);
+  border: 1.5px solid var(--ink);
+  border-radius: 10px;
+  box-shadow: 5px 5px 0 var(--rule-strong);
+}
+
+.label-card {
+  border-style: solid;
+}
+
+.order-card:hover,
+.kpi:hover,
+.brew-card:hover,
+.quiz-option:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0 var(--rule-strong);
+}
+
+.quiz-option:hover {
+  box-shadow: 7px 7px 0 var(--clay);
+}
+
+/* Khung biểu tượng: ô vuông bo nhẹ, viền mực, như tem nhỏ */
+.value-ic,
+.kpi-ic {
+  background: var(--paper-2);
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+  border-radius: 6px;
+}
+
+.admin-tabs {
+  background: var(--card);
+  border: 1.5px solid var(--ink);
+  border-radius: 10px;
+}
+
+.admin-tabs a {
+  border-radius: 6px;
+}
+
+.admin-tabs a[aria-current='page'] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.admin-tabs a[aria-current='page'] .icon {
+  --spot: var(--honey);
+}
+
+.chip-btn {
+  background: var(--card);
+  border: 1.5px solid var(--rule-strong);
+  border-radius: 8px;
+}
+
+.badge-best {
+  background: var(--leaf);
+  color: var(--paper);
+  border-radius: 4px;
+}
+
+.order-hero {
+  background: var(--grain), var(--leaf-soft);
+  border: 1.5px solid var(--ink);
+  border-radius: 12px;
+  box-shadow: 6px 6px 0 var(--leaf);
+}
+
+.order-hero .seal {
+  background: var(--card);
+  border: 3px double var(--leaf);
+}
+
+/* Thanh tiến độ: viền mực, đầy bằng màu lá */
+.match-bar,
+.pay-bar {
+  background: var(--card);
+  border: 1.5px solid var(--ink);
+}
+
+.match-bar span {
+  background: var(--leaf);
+}
+
+/* Hộp thoại xử lý thanh toán */
+dialog.pay-dialog {
+  border: 1.5px solid var(--ink);
+  border-radius: 12px;
+  box-shadow: 8px 8px 0 var(--clay);
+}
+
+dialog.pay-dialog::backdrop {
+  background: rgb(43 31 23 / 0.55);
+}

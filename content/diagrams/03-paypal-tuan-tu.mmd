@@ -1,0 +1,35 @@
+sequenceDiagram
+  autonumber
+  participant buyer as Khách hàng<br/>Chủ thẻ
+  participant merchant as Website bán hàng<br/>Merchant
+  participant paypal as PayPal<br/>Ví trung gian
+  participant funding as Nguồn tiền<br/>Số dư, ngân hàng hoặc thẻ
+  participant bank as Ngân hàng của cửa hàng<br/>Nhận tiền
+  rect rgba(74, 47, 208, 0.06)
+  Note over buyer,bank: Tạo đơn trên PayPal
+  buyer->>merchant: Bấm "Thanh toán bằng PayPal"
+  merchant->>paypal: Tạo đơn trên PayPal (POST /v2/checkout/orders)
+  paypal-->>merchant: Trả về order id và link phê duyệt
+  merchant-)buyer: Mở cửa sổ PayPal cho khách
+  end
+  rect rgba(74, 47, 208, 0.06)
+  Note over buyer,bank: Khách phê duyệt
+  buyer-)paypal: Đăng nhập PayPal và chọn nguồn tiền
+  paypal-)merchant: Quay về cửa hàng kèm token và PayerID
+  end
+  rect rgba(74, 47, 208, 0.06)
+  Note over buyer,bank: Thu tiền (capture)
+  merchant->>paypal: Capture đơn (POST …/capture)
+  paypal->>funding: Trừ tiền từ nguồn tiền khách đã chọn
+  funding-->>paypal: Nguồn tiền xác nhận
+  paypal->>paypal: Ghi sổ nội bộ: cộng số dư cho cửa hàng, trừ phí
+  paypal-->>merchant: Trả về COMPLETED + webhook PAYMENT.CAPTURE.COMPLETED
+  merchant-->>buyer: Hiện "Đặt hàng thành công"
+  end
+  rect rgba(74, 47, 208, 0.06)
+  Note over buyer,bank: Rút tiền về ngân hàng
+  merchant->>paypal: Cửa hàng yêu cầu rút tiền về ngân hàng
+  paypal->>paypal: Quy đổi USD sang VND
+  paypal-->>bank: Chuyển khoản tới ngân hàng của cửa hàng
+  bank-->>merchant: Ngân hàng ghi có vào tài khoản cửa hàng
+  end

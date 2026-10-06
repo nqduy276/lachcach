@@ -1,0 +1,16 @@
+flowchart TD
+  A(["Ngân hàng phát hành trả mã phản hồi<br/>(trường DE39 của ISO 8583)"]) --> B{"Mã nào?"}
+
+  B -- "00" --> OK["Chấp thuận<br/>Giữ chỗ tiền, chờ capture"]
+  B -- "51 không đủ tiền<br/>05 từ chối chung" --> S["Soft decline<br/>Mời khách thử thẻ khác hoặc thử lại sau"]
+  B -- "54 thẻ hết hạn<br/>14 số thẻ sai" --> U["Yêu cầu khách kiểm tra<br/>và nhập lại thông tin thẻ"]
+  B -- "1A cần xác thực bổ sung" --> T["Chạy lại giao dịch<br/>với 3-D Secure (SCA)"]
+  B -- "91 ngân hàng không phản hồi" --> R["Lỗi tạm thời<br/>Thử lại với cùng idempotency key"]
+  B -- "41 thẻ mất<br/>43 thẻ bị đánh cắp" --> H["Hard decline<br/>Dừng hẳn, không thử lại thẻ này"]
+
+  classDef ok fill:#DCEBD6,stroke:#2F6B45,stroke-width:1.5px,color:#2B1F17
+  classDef warn fill:#F4E4B4,stroke:#B98A2E,stroke-width:1.5px,color:#2B1F17
+  classDef bad fill:#F5DCD3,stroke:#A63A2B,stroke-width:1.5px,color:#2B1F17
+  class OK ok
+  class S,U,T,R warn
+  class H bad

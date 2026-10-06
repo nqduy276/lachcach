@@ -1,0 +1,602 @@
+/* ── Thanh trên cùng ───────────────────────────────────────────── */
+.topbar {
+  background: var(--ink);
+  color: var(--kraft-light);
+  font-size: 0.8125rem;
+}
+
+.topbar-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+  min-height: 2.4rem;
+  flex-wrap: wrap;
+}
+
+.country-picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.country-picker select {
+  padding: 0.15rem 0.4rem;
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgb(255 255 255 / 0.35);
+  border-radius: 6px;
+  font-size: 0.8125rem;
+}
+
+.country-picker option {
+  color: var(--ink);
+}
+
+/* ── Đầu trang ─────────────────────────────────────────────────── */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: color-mix(in srgb, var(--paper) 90%, transparent);
+  backdrop-filter: saturate(1.2) blur(14px);
+  border-bottom: 1.5px solid var(--ink);
+}
+
+.header-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  min-height: 4.5rem;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.logo-mark {
+  display: grid;
+  line-height: 0;
+}
+
+.logo-word {
+  display: inline-flex;
+  align-items: center;
+  line-height: 0;
+}
+
+.logo-word svg {
+  display: block;
+  width: auto;
+}
+
+.main-nav {
+  display: flex;
+  gap: 0.1rem;
+  margin-left: 0.25rem;
+}
+
+.main-nav a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.main-nav a[aria-current='page'] {
+  color: var(--ink);
+}
+
+.main-nav a[aria-current='page']::after {
+  transform: scaleX(1);
+}
+
+.search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 9rem;
+  max-width: 17rem;
+  margin-left: auto;
+  padding-left: 0.85rem;
+  background: var(--card);
+  border: 1.5px solid var(--rule-strong);
+  border-radius: 8px;
+  transition: background 160ms, border-color 160ms;
+}
+
+.search:focus-within {
+  border-color: var(--ink);
+  box-shadow: 3px 3px 0 var(--clay);
+}
+
+.search input {
+  flex: 1;
+  min-width: 0;
+  min-height: 2.6rem;
+  padding: 0.4rem 0.8rem;
+  background: transparent;
+  border: 0;
+  outline: none;
+}
+
+.suggest {
+  position: absolute;
+  top: calc(100% + 0.4rem);
+  left: 0;
+  right: 0;
+  z-index: 5;
+  padding: 0.35rem;
+  background: var(--card);
+  border: 1.5px solid var(--ink);
+  border-radius: 8px;
+  box-shadow: 4px 4px 0 var(--clay);
+}
+
+.suggest a {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 0.65rem;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 0.9375rem;
+}
+
+.suggest a:hover {
+  background: var(--paper-2);
+}
+
+.suggest small {
+  color: var(--ink-2);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+}
+
+.search-toggle {
+  display: none;
+}
+
+.count {
+  position: absolute;
+  top: 0.15rem;
+  right: 0.05rem;
+  display: grid;
+  place-items: center;
+  min-width: 1.15rem;
+  height: 1.15rem;
+  padding: 0 0.25rem;
+  background: var(--clay);
+  color: var(--paper);
+  border-radius: 999px;
+  font-size: 0.6875rem;
+  font-weight: 700;
+}
+
+.cart-btn.bump {
+  animation: bump 420ms var(--ease-spring);
+}
+
+@keyframes bump {
+  40% {
+    transform: scale(1.22) rotate(-6deg);
+  }
+}
+
+.dot {
+  width: 0.6rem;
+  height: 0.6rem;
+  background: var(--accent, var(--ink));
+  border-radius: 50%;
+}
+
+/* ── Ngăn kéo giỏ hàng ─────────────────────────────────────────── */
+dialog.drawer {
+  width: min(440px, 100vw);
+  height: 100dvh;
+  max-width: 100vw;
+  max-height: 100dvh;
+  margin: 0 0 0 auto;
+  padding: 0;
+  background: var(--panel);
+  color: var(--ink);
+  border: 0;
+  border-radius: 0;
+  box-shadow: -8px 0 0 var(--clay);
+}
+
+dialog.drawer[open] {
+  display: flex;
+  flex-direction: column;
+  animation: drawer-in 300ms var(--ease-out);
+}
+
+dialog.drawer::backdrop {
+  background: rgb(42 27 19 / 0.5);
+  backdrop-filter: blur(2px);
+}
+
+@keyframes drawer-in {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+.drawer-body {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+}
+
+.drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.ship-progress {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.9rem 1.25rem;
+  background: var(--leaf-soft);
+  font-size: 0.875rem;
+}
+
+.bar {
+  height: 0.55rem;
+  background: var(--card);
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.bar span {
+  display: block;
+  height: 100%;
+  background: var(--leaf);
+  transition: width 400ms var(--ease-out);
+}
+
+.drawer-lines {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0.5rem 1.25rem;
+}
+
+.drawer-line {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr auto;
+  gap: 0.85rem;
+  align-items: start;
+  padding: 0.85rem 0;
+  border-bottom: 1px dashed var(--rule-strong);
+}
+
+.line-name {
+  font-weight: 600;
+  text-decoration: none;
+  line-height: 1.3;
+}
+
+.line-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.thumb,
+.mini-art {
+  display: block;
+}
+
+.mini-art {
+  width: 4.5rem;
+  aspect-ratio: 1;
+  background: var(--tint, var(--paper));
+  border: 1.5px solid var(--ink);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.mini-art svg {
+  width: 100%;
+  height: 100%;
+}
+
+.drawer-foot {
+  display: grid;
+  gap: 0.6rem;
+  padding: 1rem 1.25rem 1.25rem;
+  border-top: 1px solid var(--rule);
+}
+
+.drawer-foot .row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.125rem;
+}
+
+.drawer-empty {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  margin: auto;
+  padding: 2rem;
+  text-align: center;
+}
+
+/* ── Chân trang ────────────────────────────────────────────────── */
+.site-footer {
+  margin-top: 5rem;
+  background: var(--ink);
+  color: var(--kraft-light);
+  --mark-bean: #d2b08c;
+  --mark-bean-light: #e6c9a6;
+  --mark-inside: #4a2f20;
+  --mark-leaf: #9fbd8d;
+  --mark-leaf-light: #c3d8b5;
+  --mark-vein: #2b1f17;
+  --mark-clay: #d4795f;
+  --mark-ink: #f3ecdd;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+  gap: 2rem;
+  padding-block: 3.25rem 2rem;
+}
+
+.footer-grid h2 {
+  margin-bottom: 0.85rem;
+  color: var(--paper);
+  font-size: 1rem;
+}
+
+.footer-grid li + li {
+  margin-top: 0.45rem;
+}
+
+.footer-grid a {
+  color: var(--kraft-light);
+  text-decoration: none;
+}
+
+.footer-grid a:hover {
+  color: var(--paper);
+  text-decoration: underline;
+}
+
+.footer-brand {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+  max-width: 24rem;
+  color: var(--kraft-light);
+}
+
+.footer-brand .logo {
+  color: var(--paper);
+}
+
+
+.pay-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.75rem;
+}
+
+.pay-chips li {
+  margin: 0;
+  padding: 0.2rem 0.7rem;
+  border: 1px solid rgb(243 236 221 / 0.35);
+  border-radius: 4px;
+  font-size: 0.8125rem;
+}
+
+.site-footer .muted {
+  color: #c3b49e;
+}
+
+.footer-base {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-block: 1rem 1.5rem;
+  border-top: 1px solid rgb(243 236 221 / 0.18);
+  font-size: 0.8125rem;
+  color: #c3b49e;
+}
+
+.footer-quiet {
+  padding: 0.2rem 0.4rem;
+  background: none;
+  border: 0;
+  color: #a3957f;
+  font: inherit;
+  font-size: 0.75rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.footer-quiet:hover {
+  color: var(--kraft-light);
+  text-decoration: underline;
+}
+
+/* Trang chủ kết thúc bằng dải đăng ký màu mực: chân trang nối liền, không chừa khe giấy */
+main:has(.newsletter) + .site-footer {
+  margin-top: 0;
+}
+
+/* ── Thông báo nhanh ───────────────────────────────────────────── */
+.toast-host {
+  position: fixed;
+  left: 50%;
+  bottom: 1.25rem;
+  z-index: 300;
+  display: grid;
+  gap: 0.5rem;
+  width: min(92vw, 26rem);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.75rem 1rem;
+  background: var(--ink);
+  color: var(--paper);
+  border: 1.5px solid var(--ink);
+  border-radius: 8px;
+  box-shadow: 4px 4px 0 var(--clay);
+  font-size: 0.9375rem;
+  pointer-events: auto;
+  animation: toast-in 260ms var(--ease-out);
+}
+
+.toast svg {
+  color: var(--paper);
+}
+
+.toast a {
+  margin-left: auto;
+  color: var(--honey);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.toast.is-leaving {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 240ms, transform 240ms;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+.loading {
+  padding: 5rem var(--gutter);
+  text-align: center;
+  color: var(--ink-2);
+}
+
+@media (max-width: 1260px) {
+  .main-nav a svg {
+    display: none;
+  }
+  .main-nav a {
+    padding-inline: 0.55rem;
+  }
+  .search {
+    max-width: 11rem;
+    min-width: 7rem;
+  }
+  .header-row {
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 1120px) {
+  .header-row {
+    flex-wrap: wrap;
+    row-gap: 0;
+  }
+  /* Màn hình hẹp: danh mục thành một hàng cuộn ngang ngay dưới logo */
+  .main-nav {
+    order: 10;
+    flex-basis: 100%;
+    margin: 0 -0.5rem 0.4rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .main-nav a svg {
+    display: inline-block;
+  }
+}
+
+@media (max-width: 760px) {
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+  .topbar-note {
+    display: none;
+  }
+  .topbar-row {
+    justify-content: flex-end;
+  }
+  .header-row {
+    flex-wrap: wrap;
+    padding-block: 0.5rem;
+  }
+  .search {
+    display: none;
+    order: 5;
+    flex-basis: 100%;
+    max-width: none;
+  }
+  .search-open .search {
+    display: flex;
+  }
+  .search-toggle {
+    display: inline-grid;
+  }
+  .header-actions {
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 560px) {
+  .header-row {
+    gap: 0.25rem 0.5rem;
+  }
+  .logo {
+    gap: 0.4rem;
+  }
+  .logo-mark svg {
+    width: 30px;
+    height: 30px;
+  }
+  .logo-word svg {
+    height: 22px;
+  }
+  .header-actions .icon-btn {
+    width: 2.45rem;
+    height: 2.45rem;
+  }
+  .header-actions .icon-btn svg {
+    width: 22px;
+    height: 22px;
+  }
+}

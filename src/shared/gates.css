@@ -1,0 +1,232 @@
+/* Cửa sổ "bên thứ ba" (OTP, PayPal, Face ID, quét QR). Dùng chung cho cửa hàng và trang Cách hoạt động,
+   nên mọi kiểu đều nằm trong dialog.gate và chỉ dựa vào các biến màu chung:
+   --panel --paper --ink --ink-2 --rule --rule-strong --iris --iris-ink --iris-soft --bad --radius --font-display --font-mono */
+
+dialog.gate {
+  width: min(440px, calc(100vw - 2rem));
+  max-height: calc(100vh - 2rem);
+  padding: 0;
+  overflow: auto;
+  background: var(--panel);
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+  box-shadow: 0 28px 70px rgb(10 20 40 / 0.4);
+  font: 400 15px / 1.55 var(--font-body);
+}
+
+dialog.gate::backdrop {
+  background: rgb(10 20 40 / 0.6);
+}
+
+dialog.gate .muted {
+  color: var(--ink-2);
+}
+dialog.gate .small {
+  font-size: 13px;
+}
+dialog.gate .num {
+  font-variant-numeric: tabular-nums;
+}
+dialog.gate p {
+  margin: 0;
+}
+
+.gate-bar {
+  padding: 0.55rem 1.1rem;
+  background: var(--ink);
+  color: var(--panel);
+  font: 12px / 1.4 var(--font-mono);
+}
+
+.gate-title {
+  margin: 0;
+  padding: 1.1rem 1.25rem 0;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.gate-body {
+  display: grid;
+  gap: 0.9rem;
+  padding: 0.85rem 1.25rem 1.25rem;
+}
+
+.gate-center {
+  justify-items: center;
+  text-align: center;
+}
+
+.gate-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  width: 100%;
+}
+
+dialog.gate .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.5rem;
+  padding: 0.5rem 1.1rem;
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+  font: 600 14px var(--font-body);
+  cursor: pointer;
+}
+dialog.gate .btn:hover:not(:disabled) {
+  background: var(--ink);
+  color: var(--panel);
+}
+dialog.gate .btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+dialog.gate .btn-primary {
+  background: var(--iris);
+  border-color: var(--iris);
+  color: #fff;
+}
+dialog.gate .btn-primary:hover:not(:disabled) {
+  background: var(--iris-ink);
+  border-color: var(--iris-ink);
+}
+dialog.gate .btn-quiet {
+  border-color: var(--rule-strong);
+}
+
+dialog.gate :focus-visible {
+  outline: 2px solid var(--iris);
+  outline-offset: 2px;
+}
+
+dialog.gate .field {
+  display: grid;
+  gap: 0.3rem;
+}
+dialog.gate .field label {
+  font-size: 13px;
+  font-weight: 600;
+}
+dialog.gate .field input {
+  width: 100%;
+  min-height: 2.5rem;
+  padding: 0.45rem 0.7rem;
+  background: #fff;
+  color: var(--ink);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius);
+  font: inherit;
+}
+dialog.gate .field-error {
+  color: var(--bad);
+  font-size: 13px;
+}
+
+.face-icon {
+  color: var(--iris);
+}
+
+.funding {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.funding legend {
+  padding: 0;
+  margin-bottom: 0.3rem;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.funding-option {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.6rem;
+  align-items: start;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.funding-option:has(input:checked) {
+  border-color: var(--iris);
+  background: var(--iris-soft);
+}
+
+.funding-option input {
+  margin-top: 0.3rem;
+  accent-color: var(--iris);
+}
+
+.funding-option small {
+  display: block;
+  color: var(--ink-2);
+}
+
+.qr-wrap {
+  justify-self: center;
+  padding: 0.75rem;
+  background: #fff;
+  border: 1px solid var(--rule-strong);
+}
+
+.qr {
+  display: block;
+  width: 190px;
+  height: 190px;
+  fill: #111;
+}
+
+.phone {
+  padding: 1rem;
+  background: var(--paper);
+  border: 1px solid var(--rule-strong);
+  border-radius: 14px;
+}
+
+dialog.gate .receipt-rows {
+  margin: 0;
+}
+dialog.gate .receipt-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.4rem 0;
+  border-bottom: 1px dashed var(--rule-strong);
+}
+dialog.gate .receipt-row dt {
+  color: var(--ink-2);
+}
+dialog.gate .receipt-row dd {
+  margin: 0;
+  text-align: right;
+  font-weight: 600;
+}
+
+.resend {
+  display: grid;
+  gap: 0.25rem;
+  justify-items: start;
+}
+
+.link-btn {
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--iris-ink);
+  font: 600 14px var(--font-body);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}

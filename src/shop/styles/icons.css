@@ -1,0 +1,362 @@
+/* Biểu tượng của Lách Tách: một khối mực (màu chữ) và một lớp màu nhấn đặt lệch phía sau, như tờ in hai màu lệch khớp.
+   Màu nhấn lấy từ --spot (mặc định đất nung); biểu tượng của trà dùng màu lá, của mùi vị ngọt dùng mật ong.
+   Khi rê chuột vào nút, thẻ hoặc vùng .ic-host, lớp màu trượt sang góc đối diện rồi bộ phận riêng của biểu tượng chuyển động. */
+
+.icon {
+  flex: none;
+  overflow: visible;
+  --spot: var(--clay);
+  --ox: 1.5px;
+  --oy: 1.3px;
+}
+
+.icon[data-tone='leaf'] {
+  --spot: var(--leaf);
+}
+
+.icon[data-tone='honey'] {
+  --spot: var(--honey);
+}
+
+.icon .ic-ink path {
+  fill: currentColor;
+  fill-rule: evenodd;
+  stroke: none;
+}
+
+.icon .ic-ink path.ln,
+.icon .ic-ink .ln {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon .ic-spot path {
+  fill: var(--spot);
+  fill-rule: evenodd;
+  stroke: none;
+}
+
+.icon .ic-spot path.ln,
+.icon .ic-spot .ln {
+  fill: none;
+  stroke: var(--spot);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon .ic-spot {
+  translate: var(--ox) var(--oy);
+  transition: translate 360ms var(--ease-spring);
+}
+
+.icon .ic-ink,
+.icon .ic-spot,
+.icon [class] {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Biểu tượng nằm trên nền tối: lớp màu nhấn sáng hơn một bậc để vẫn nhìn rõ */
+:is(.site-footer, .newsletter, .toast, .step-ic, .topbar) .icon {
+  --spot: var(--honey);
+}
+
+/* Dấu tích hiện ra theo nét quét từ trái sang phải */
+.icon-check .ic-ink,
+.icon-check .ic-spot {
+  animation: ic-wipe 420ms 60ms var(--ease-out) backwards;
+}
+
+@keyframes ic-wipe {
+  from {
+    clip-path: inset(-2px 100% -2px -2px);
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :is(a, button, summary, label, .ic-host):is(:hover, :focus-visible) .icon {
+    /* lớp màu trượt về phía đối diện, giống bản in lệch khớp rồi vào khớp */
+    .ic-spot {
+      translate: calc(var(--ox) * -0.6) calc(var(--oy) * -0.6);
+    }
+
+    &.ic-spin .ic-ink,
+    &.ic-spin .ic-spot {
+      animation: ic-spin 720ms var(--ease-spring);
+    }
+    &.ic-nudge {
+      animation: ic-nudge 620ms ease-in-out infinite alternate;
+    }
+    &.icon-close,
+    &.icon-plus {
+      rotate: 90deg;
+      transition: rotate 380ms var(--ease-spring);
+    }
+    &.icon-heart,
+    &.icon-heart-fill {
+      animation: ic-beat 620ms var(--ease-spring);
+    }
+    &.icon-truck {
+      animation: ic-drive 760ms ease-in-out;
+    }
+    &.icon-truck .wheel {
+      animation: ic-spin 760ms linear;
+    }
+    &.icon-bag .bean {
+      animation: ic-hop 560ms var(--ease-spring);
+    }
+    &.icon-flame {
+      animation: ic-flicker 620ms ease-in-out infinite alternate;
+    }
+    &.icon-flame .core {
+      animation: ic-core 480ms ease-in-out infinite alternate;
+    }
+    &.icon-gift .bow {
+      animation: ic-bow 520ms ease-in-out infinite alternate;
+    }
+    &.icon-sparkle .big {
+      animation: ic-twirl 820ms var(--ease-spring);
+    }
+    &.icon-sparkle .small {
+      animation: ic-pulse 700ms ease-in-out infinite alternate;
+    }
+    &.icon-leaf,
+    &.icon-la-tuoi {
+      transform-origin: 20% 90%;
+      animation: ic-sway 900ms ease-in-out infinite alternate;
+    }
+    &.icon-hoa {
+      animation: ic-twirl 1.4s var(--ease-spring);
+    }
+    &.icon-mat .cell {
+      animation: ic-pulse 640ms ease-in-out infinite alternate;
+    }
+    &.icon-pin {
+      animation: ic-bounce 640ms var(--ease-spring);
+    }
+    &.icon-search {
+      animation: ic-search 640ms ease-in-out;
+    }
+    &.icon-thermo .merc {
+      transform-origin: 50% 100%;
+      animation: ic-fill 900ms var(--ease-out);
+    }
+    &.icon-scale .needle {
+      transform-box: view-box;
+      transform-origin: 16px 20.5px;
+      animation: ic-needle 900ms ease-in-out;
+    }
+    &.icon-ice .cube {
+      transform-box: fill-box;
+      animation: ic-bob 900ms ease-in-out infinite alternate;
+    }
+    &.icon-ice .c2 {
+      animation-delay: 0.25s;
+    }
+    &.icon-ice .c3 {
+      animation-delay: 0.5s;
+    }
+    &.icon-phin .level {
+      transform-origin: 50% 100%;
+      animation: ic-fill 1s var(--ease-out);
+    }
+    :is(&.icon-pour, &.icon-dripbag, &.icon-phin) .drip {
+      animation: ic-drip 900ms ease-in infinite;
+    }
+    :is(&.icon-cup, &.icon-teapot, &.icon-khoi) .wisp {
+      animation: ic-rise 1.3s ease-in-out infinite;
+    }
+    :is(&.icon-cup, &.icon-teapot, &.icon-khoi) .w2 {
+      animation-delay: 0.22s;
+    }
+    :is(&.icon-cup, &.icon-teapot, &.icon-khoi) .w3 {
+      animation-delay: 0.44s;
+    }
+    &.icon-box {
+      animation: ic-tilt 600ms var(--ease-spring);
+    }
+    &.icon-card {
+      animation: ic-tilt 600ms var(--ease-spring) reverse;
+    }
+    &.icon-info {
+      animation: ic-beat 600ms var(--ease-spring);
+    }
+    &.icon-trash {
+      animation: ic-tilt 520ms ease-in-out;
+    }
+    &.icon-edit {
+      animation: ic-write 640ms ease-in-out;
+    }
+    &.icon-tag {
+      transform-origin: 20% 20%;
+      animation: ic-sway 700ms ease-in-out 2 alternate;
+    }
+    &.icon-chart .ln {
+      animation: ic-wipe 700ms var(--ease-out);
+    }
+    :is(&.icon-socola, &.icon-hat-de, &.icon-caramel, &.icon-cam, &.icon-sua, &.icon-trai-cay, &.icon-mountain) {
+      animation: ic-beat 700ms var(--ease-spring);
+    }
+  }
+}
+
+@keyframes ic-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes ic-sway {
+  from {
+    rotate: -9deg;
+  }
+  to {
+    rotate: 9deg;
+  }
+}
+@keyframes ic-rise {
+  0% {
+    opacity: 0.1;
+    translate: 0 2px;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    translate: 0 -4px;
+  }
+}
+@keyframes ic-drip {
+  0% {
+    opacity: 1;
+    translate: 0 -1px;
+  }
+  80%,
+  100% {
+    opacity: 0;
+    translate: 0 5px;
+  }
+}
+@keyframes ic-hop {
+  40% {
+    translate: 0 -3px;
+    rotate: -18deg;
+  }
+}
+@keyframes ic-beat {
+  40% {
+    scale: 1.16;
+  }
+}
+@keyframes ic-drive {
+  40% {
+    translate: 3px 0;
+  }
+}
+@keyframes ic-flicker {
+  from {
+    scale: 1;
+    rotate: -2deg;
+  }
+  to {
+    scale: 1.06 1.1;
+    rotate: 2deg;
+  }
+}
+@keyframes ic-core {
+  from {
+    scale: 0.9;
+  }
+  to {
+    scale: 1.12;
+  }
+}
+@keyframes ic-bow {
+  from {
+    rotate: -7deg;
+  }
+  to {
+    rotate: 7deg;
+  }
+}
+@keyframes ic-twirl {
+  50% {
+    rotate: 100deg;
+    scale: 1.15;
+  }
+  to {
+    rotate: 180deg;
+  }
+}
+@keyframes ic-pulse {
+  to {
+    scale: 1.18;
+  }
+}
+@keyframes ic-bounce {
+  35% {
+    translate: 0 -3.5px;
+  }
+  60% {
+    translate: 0 0;
+  }
+  80% {
+    translate: 0 -1px;
+  }
+}
+@keyframes ic-search {
+  30% {
+    translate: -1.5px -1.5px;
+    rotate: -10deg;
+  }
+  70% {
+    translate: 1.5px 1.5px;
+    rotate: 8deg;
+  }
+}
+@keyframes ic-fill {
+  from {
+    scale: 1 0.1;
+  }
+}
+@keyframes ic-needle {
+  25% {
+    rotate: 70deg;
+  }
+  60% {
+    rotate: -40deg;
+  }
+  to {
+    rotate: 0deg;
+  }
+}
+@keyframes ic-bob {
+  to {
+    translate: 0 -1.6px;
+  }
+}
+@keyframes ic-nudge {
+  to {
+    translate: 3px 0;
+  }
+}
+@keyframes ic-tilt {
+  40% {
+    rotate: -9deg;
+  }
+  70% {
+    rotate: 6deg;
+  }
+}
+@keyframes ic-write {
+  30% {
+    translate: -2px 2px;
+    rotate: -8deg;
+  }
+  70% {
+    translate: 2px -1px;
+    rotate: 6deg;
+  }
+}

@@ -1,0 +1,7 @@
+# Cấu hình triển khai Netlify. Cloudflare Pages dùng cùng lệnh dựng và thư mục xuất bản.
+[build]
+  command = "npm ci && npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"

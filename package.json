@@ -1,0 +1,40 @@
+{
+  "name": "sau-nut-thanh-toan",
+  "version": "1.0.0",
+  "description": "Cửa hàng Lách Tách (cà phê và trà Việt) và trang biểu diễn thanh toán điện tử đa quốc gia (Visa/Mastercard, PayPal, ví điện tử, VietQR) cho môn Thương mại điện tử",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev-all.mjs",
+    "dev:web": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "diagrams": "node scripts/docs/export-diagrams.mjs",
+    "test": "node --disable-warning=ExperimentalWarning --test tests/*.test.js",
+    "screens": "node scripts/docs/capture-screens.mjs",
+    "brand": "node scripts/assets/export-brand.mjs",
+    "font": "node scripts/fonts/export-font.mjs",
+    "finance": "node scripts/report/finance-model.mjs",
+    "design-facts": "node scripts/report/design-facts.mjs",
+    "report": "node scripts/report/build-report.mjs",
+    "report:hinh": "node scripts/assets/export-flora.mjs",
+    "nop-bai": "node scripts/docs/package-submission.mjs",
+    "api": "node --disable-warning=ExperimentalWarning server/index.js",
+    "dev:all": "node scripts/dev-all.mjs",
+    "start": "npm run build && npm run api",
+    "e2e": "node --disable-warning=ExperimentalWarning tests/e2e/smoke.mjs",
+    "slides": "node ../slides/build-all.mjs",
+    "ai:check": "node --disable-warning=ExperimentalWarning scripts/check-gemini.mjs"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^5.3.0",
+    "@fontsource-variable/noto-serif-display": "^5.3.0",
+    "@fontsource/be-vietnam-pro": "^5.3.0",
+    "marked": "^18.0.14"
+  },
+  "devDependencies": {
+    "@mermaid-js/mermaid-cli": "^12.0.0",
+    "vite": "^8.3.1"
+  }
+}

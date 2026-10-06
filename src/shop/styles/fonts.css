@@ -1,0 +1,9 @@
+/* Phông riêng của Lách Tách: nét bút bản rộng, dựng bằng mã (scripts/fonts, npm run font). Một độ đậm duy nhất,
+   nên mọi nơi dùng phải đặt font-weight 400 và tắt font-synthesis để trình duyệt không tự làm đậm hay nghiêng. */
+@font-face {
+  font-family: 'Lách Tách Display';
+  src: url('../../assets/fonts/lach-tach-display.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}

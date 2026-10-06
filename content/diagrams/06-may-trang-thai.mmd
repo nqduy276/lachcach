@@ -1,0 +1,23 @@
+stateDiagram-v2
+  direction LR
+  [*] --> CREATED: create
+  CREATED --> REQUIRES_ACTION: require_action
+  CREATED --> AUTHORIZED: authorize
+  CREATED --> FAILED: fail
+  REQUIRES_ACTION --> AUTHORIZED: authorize
+  REQUIRES_ACTION --> CAPTURED: capture
+  REQUIRES_ACTION --> FAILED: fail
+  REQUIRES_ACTION --> CANCELLED: cancel
+  AUTHORIZED --> CAPTURED: capture
+  AUTHORIZED --> CANCELLED: cancel
+  CAPTURED --> SETTLED: settle
+  SETTLED --> [*]
+  FAILED --> [*]
+  CANCELLED --> [*]
+  CREATED: Đã tạo đơn
+  REQUIRES_ACTION: Chờ khách xác thực
+  AUTHORIZED: Đã ủy quyền
+  CAPTURED: Đã ghi nhận
+  SETTLED: Đã quyết toán
+  FAILED: Thất bại
+  CANCELLED: Đã hủy

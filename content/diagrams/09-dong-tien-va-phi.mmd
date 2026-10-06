@@ -1,0 +1,16 @@
+flowchart LR
+  KH(["Khách ở Hoa Kỳ<br/>bị ghi nợ tương đương 1.000.000 ₫"])
+  ISS["Ngân hàng phát hành<br/>giữ interchange 18.000 ₫"]
+  NET{{"Mạng thẻ<br/>giữ phí 7.500 ₫"}}
+  ACQ["Acquirer + PSP<br/>giữ phí dịch vụ 11.000 ₫<br/>và chênh lệch tỷ giá 10.000 ₫"]
+  SHOP(["Cửa hàng nhận 953.500 ₫<br/>(95,35% tổng tiền)"])
+  KH ==> |"1.000.000 ₫"| ISS
+  ISS ==> |"982.000 ₫"| NET
+  NET ==> |"974.500 ₫"| ACQ
+  ACQ ==> |"953.500 ₫"| SHOP
+  classDef party fill:#FAF6EC,stroke:#2B1F17,stroke-width:1.5px,color:#2B1F17
+  classDef net fill:#E8DFEB,stroke:#7B5E86,stroke-width:1.5px,color:#2B1F17
+  classDef ok fill:#DCEBD6,stroke:#2F6B45,stroke-width:1.5px,color:#2B1F17
+  class KH,ISS,ACQ party
+  class NET net
+  class SHOP ok

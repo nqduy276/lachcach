@@ -1,0 +1,12 @@
+flowchart LR
+  DEV["Máy lập trình viên<br/>npm run dev, npm test"] -->|"git push"| REPO["Kho mã nguồn"]
+  REPO -->|"npm ci, npm run build"| CI["Dựng tự động"]
+  CI -->|"dist: HTML, JS, CSS, phông"| HOST["Một dịch vụ Node nhỏ<br/>npm start: giao diện (dist) và API cùng cổng"]
+  USER["Khách hàng<br/>trình duyệt"] -->|"HTTPS (lớp ngoài: Caddy, Nginx hoặc nền tảng)"| HOST
+  HOST -.->|"tiêu đề: nosniff, Referrer-Policy,<br/>X-Frame-Options, CSP trang chia sẻ"| USER
+  HOST --- DB[("SQLite<br/>ổ đĩa riêng, sao lưu hằng ngày")]
+  USER -->|"số thẻ nhập thẳng vào cổng"| PG["Cổng thanh toán<br/>được cấp phép"]
+  PG -->|"token và kết quả"| USER
+  HOST -.->|"giai đoạn tiếp: webhook xác nhận thanh toán"| PG
+  CDN["Phương án khác: giao diện trên CDN tĩnh<br/>(Cloudflare Pages), API riêng"] -.-> HOST
+  HOST -.->|"HTTPS, khóa GEMINI_API_KEY trong biến môi trường,<br/>tin nhắn đã che thông tin cá nhân"| GEM["Gemini API (Google)<br/>tùy chọn"]

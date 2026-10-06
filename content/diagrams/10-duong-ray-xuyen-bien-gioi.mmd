@@ -1,0 +1,32 @@
+flowchart LR
+  KH(["Khách ở nước ngoài<br/>(ví dụ Hoa Kỳ)"])
+  SHOP(["Shop ở Việt Nam<br/>nhận tiền bằng VND"])
+
+  subgraph R1["Đường ray thẻ"]
+    direction TB
+    C1["Visa / Mastercard"] --> C2["Acquirer tại Việt Nam<br/>quy đổi USD sang VND"]
+    C2 ~~~ T1["Phí: interchange quốc tế, phí xuyên biên giới, chênh lệch tỷ giá<br/>Thời gian: T+1 đến T+3<br/>Có chargeback"]
+  end
+  subgraph R2["Ví trung gian"]
+    direction TB
+    P1["PayPal ghi sổ nội bộ<br/>tiền nằm trong số dư PayPal"] --> P2["Shop rút về ngân hàng<br/>quy đổi khi rút"]
+    P2 ~~~ T2["Phí: phí giao dịch và phí quy đổi<br/>Thời gian: tức thì trong ví, vài ngày để rút<br/>Có chính sách bảo vệ người mua"]
+  end
+  subgraph R3["Chuyển khoản ngân hàng"]
+    direction TB
+    S1["Ngân hàng của khách"] --> S2["SWIFT + ngân hàng đại lý<br/>(correspondent)"] --> S3["Ngân hàng của shop"]
+    S3 ~~~ T3["Phí: phí chuyển tiền cố định và phí ngân hàng đại lý<br/>Thời gian: 1 đến 3 ngày<br/>Không có chargeback"]
+  end
+  subgraph R4["QR liên thông"]
+    direction TB
+    Q1["Hệ thống QR nước ngoài<br/>(ví dụ ThaiQR)"] --> Q2["NAPAS liên thông<br/>với nước đối tác"]
+    Q2 ~~~ T4["Phí: thấp, theo thỏa thuận hai nước<br/>Thời gian: vài giây<br/>Chỉ khi hai nước đã kết nối"]
+  end
+
+  KH --> R1 & R2 & R3 & R4
+  R1 & R2 & R3 & R4 --> SHOP
+
+  classDef party fill:#FAF6EC,stroke:#2B1F17,stroke-width:1.5px,color:#2B1F17
+  classDef note fill:#F3ECDD,stroke:#B8A98C,stroke-dasharray:4 3,color:#66554A
+  class KH,SHOP party
+  class T1,T2,T3,T4 note
