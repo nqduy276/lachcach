@@ -130,6 +130,14 @@ Tài liệu kiến trúc chi tiết: [`../tai-lieu/ARCHITECTURE.md`](../tai-lieu
 
 `npm run build` tạo `dist/` gồm các tệp tĩnh (Netlify hoặc Cloudflare Pages: `netlify.toml`, `public/_headers`). Phần máy chủ (`server/`) cần một nơi chạy Node 24 có ổ đĩa bền cho tệp SQLite (một máy ảo nhỏ, hoặc dịch vụ như Fly.io, Railway, Render); `npm run start` phục vụ cả hai trên một cổng, và `netlify.toml` có thể chuyển `/api/*` sang máy chủ ấy. Chưa triển khai công khai.
 
+### Triển khai lên Vercel
+
+Repo có sẵn `vercel.json` và hàm `api/index.js`: Vercel dựng giao diện (`npm run build` ra `dist/`) và chạy máy chủ API (`server/app.js`) thành một Vercel Function, nên nút trợ lý, gợi ý, báo giá và đặt hàng hiện và chạy được. Không có hàm này thì Vercel chỉ phát hành trang tĩnh, `/api/health` không trả lời và giao diện tự ẩn mọi tính năng cần máy chủ (kể cả nút trợ lý).
+
+Đặt trong **Project Settings > Environment Variables** rồi **Redeploy** (biến mới chỉ có hiệu lực ở lần triển khai sau): `GEMINI_API_KEY` (khóa Gemini, trống thì trợ lý trả lời bằng luật), `ADMIN_PASSWORD` (không đặt thì khu quản trị bị khóa), tùy chọn `PUBLIC_URL`, `GEMINI_MODEL`, `GEMINI_DAILY_LIMIT`, `CHAT_RETENTION_DAYS`, `CHAT_KEEP_MESSAGES`. Dự án chọn Node 24 qua `engines` trong `package.json`.
+
+**Giới hạn:** Vercel không có ổ đĩa bền nên cơ sở dữ liệu nằm trong bộ nhớ của từng phiên bản hàm. Trợ lý, gợi ý, báo giá, trang chia sẻ chạy bình thường; tài khoản, đơn hàng và lịch sử trò chuyện không được giữ lâu (mất khi hàm bị thu hồi, hoặc khi yêu cầu rơi vào phiên bản khác). Muốn lưu bền: chạy `server/` ở Render, Railway hoặc Fly.io (có ổ đĩa) và đổi `rewrites` trong `vercel.json` thành `{ "source": "/api/(.*)", "destination": "https://<máy-chủ-của-bạn>/api/$1" }` (và tương tự cho `/share/`).
+
 Đã làm: máy chủ tính lại mọi số tiền (giá từ trình duyệt bị bỏ qua), kiểm tồn kho trong giao dịch cơ sở dữ liệu, đơn gửi lại cùng mã không tạo đơn thứ hai, từ chối trường giống số thẻ (chỉ lưu 4 số cuối), mọi truy vấn có tham số, thân yêu cầu tối đa 64 KB, giới hạn tần suất theo địa chỉ và nhóm tuyến, quản trị đăng nhập bằng mật khẩu và mã phiên ngẫu nhiên hết hạn sau 8 giờ, tài khoản khách dùng mật khẩu băm scrypt và mã phiên 30 ngày (chỉ lưu SHA-256 của mã, thử sai quá 10 lần mỗi 15 phút thì tạm khóa), tra đơn và chat tra đơn đều phải đúng chủ đơn, Gemini chỉ nhận tin nhắn đã che thông tin cá nhân, khóa Gemini chỉ nằm trong `.env` và tiêu đề gửi đi, trang chia sẻ thoát ký tự HTML, tiêu đề bảo mật (CSP, HSTS, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, `X-Frame-Options`). Nội dung hiển thị luôn đi qua `textContent`. Chưa có: xác minh email, quên mật khẩu và đổi mật khẩu cho tài khoản khách (cần dịch vụ gửi email), xác thực hai lớp cho quản trị, sao lưu tự động; chi tiết ở chương 8 của báo cáo.
 
 ## Báo cáo bằng LaTeX
