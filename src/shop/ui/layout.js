@@ -195,12 +195,12 @@ function footer() {
       h('div', { class: 'footer-brand' }, logo(), h('p', null, STORE.pitch)),
       h('nav', { 'aria-label': 'Mua sắm' }, h('h2', null, 'Mua sắm'), h('ul', null, NAV.slice(0, 5).map(([label, href]) => h('li', null, h('a', { href }, label))))),
       h('nav', { 'aria-label': 'Hỗ trợ' }, h('h2', null, 'Hỗ trợ'), h('ul', null, h('li', null, h('a', { href: '#/thanh-toan-giao-hang' }, 'Thanh toán và giao hàng')), h('li', null, h('a', { href: '#/don-hang' }, 'Đơn hàng của tôi')), h('li', null, h('a', { href: '#/gioi-thieu' }, 'Câu chuyện Lách Tách')), h('li', null, h('a', { href: '#/chinh-sach' }, 'Chính sách đổi trả và bảo mật')))),
-      h('div', null, h('h2', null, 'Thanh toán an toàn'), h('ul', { class: 'pay-chips' }, METHOD_LIST.map((m) => h('li', null, m.name.split(' (')[0]))), h('p', { class: 'muted small' }, 'Giao hàng toàn quốc, thanh toán bằng đồng Việt Nam.')),
+      h('div', null, h('h2', null, 'Thanh toán an toàn'), h('ul', { class: 'pay-chips' }, METHOD_LIST.map((m) => h('li', null, m.name.split(' (')[0])))),
     ),
     h(
       'div',
       { class: 'wrap footer-base' },
-      h('p', null, `© ${new Date().getFullYear()} ${STORE.name}. Cửa hàng minh họa cho môn Thương mại điện tử, không giao hàng thật.`),
+      h('p', null, `© ${new Date().getFullYear()} ${STORE.name}.`),
       h('button', { type: 'button', class: 'footer-quiet', onClick: () => backstage.open() }, 'Hậu trường'),
     ),
   );

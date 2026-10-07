@@ -95,7 +95,6 @@ export function mount(root, { query }) {
           h('li', null, icon('gift', { size: 20 }), h('span', null, h('strong', null, 'Giới thiệu bạn bè: '), 'mỗi bạn mua lần đầu qua liên kết của bạn được giảm 30.000 ₫.')),
           h('li', null, icon('box', { size: 20 }), h('span', null, h('strong', null, 'Đơn hàng ở mọi nơi: '), 'xem lại đơn và thông tin giao hàng trên bất kỳ máy nào.')),
         ),
-        h('p', { class: 'small muted' }, 'Không có tài khoản vẫn mua được, chỉ không có ưu đãi cá nhân. Ưu đãi tính theo lịch sử mua của chính bạn và áp dụng cùng một quy tắc cho mọi khách.'),
       ),
     );
   }

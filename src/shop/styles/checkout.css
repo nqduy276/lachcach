@@ -854,11 +854,6 @@ dialog.pay-dialog::backdrop {
 }
 
 /* ── Phần phụ của trang thanh toán và đơn hàng ─────────────────── */
-.secure-line {
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
-}
 
 .demo-note {
   display: flex;

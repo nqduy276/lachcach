@@ -115,10 +115,11 @@ export async function mountChat(app) {
   }
   function renderNote() {
     const account = accountStore.get();
-    const parts = [h('span', null, account ? `Lịch sử lưu ${api.chatRetentionDays()} ngày.` : 'Chưa đăng nhập nên không lưu lịch sử.')];
-    if (account) parts.push(h('button', { type: 'button', class: 'chat-clear', onClick: clearHistory }, 'Xóa'));
+    const parts = [];
+    if (account) parts.push(h('button', { type: 'button', class: 'chat-clear', onClick: clearHistory }, 'Xóa lịch sử'));
     if (api.ai()) parts.push(h('span', null, 'Không nhập thông tin cá nhân.'));
     note.replaceChildren(...parts);
+    note.hidden = parts.length === 0;
   }
   function close() {
     panel.hidden = true;

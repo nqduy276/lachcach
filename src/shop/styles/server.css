@@ -506,6 +506,10 @@
   }
 }
 
+.chat-note[hidden] {
+  display: none;
+}
+
 .chat-clear {
   padding: 0;
   font: inherit;

@@ -75,7 +75,7 @@ export function personalNote(cart) {
     h('summary', null, p.offers.length ? 'Vì sao bạn nhận ưu đãi này?' : 'Ưu đãi thành viên'),
     reasons.length > 0 && h('ul', null, reasons.map((r) => h('li', null, r))),
     next && h('p', { class: 'small' }, next),
-    h('p', { class: 'small muted' }, `Hạng hiện tại: ${p.tier.label}. Ưu đãi tính theo lịch sử mua hàng của chính bạn; mọi khách được áp dụng cùng một quy tắc. Số tiền cuối cùng do máy chủ xác nhận khi đặt hàng.`),
+    h('p', { class: 'small muted' }, `Hạng hiện tại: ${p.tier.label}.`),
   );
 }
 

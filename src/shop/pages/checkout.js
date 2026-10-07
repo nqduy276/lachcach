@@ -198,7 +198,6 @@ export function mount(root) {
       badge,
       h('div', { class: 'field-row' }, f('expiry', 'Hạn (MM/YY)', 'expiry', { autocomplete: 'cc-exp', inputMode: 'numeric', maxLength: 5, format: formatExpiry }), f('cvc', 'CVC', 'cvc', { autocomplete: 'cc-csc', inputMode: 'numeric', maxLength: 4 })),
       f('cardname', 'Tên trên thẻ', 'name', { autocomplete: 'cc-name' }),
-      h('p', { class: 'small muted secure-line' }, icon('lock', { size: 14 }), ' Thông tin thẻ được mã hóa và gửi thẳng tới cổng thanh toán, cửa hàng không lưu số thẻ của bạn.'),
       demoNote(),
     );
   }
@@ -211,9 +210,9 @@ export function mount(root) {
   function methodBody() {
     if (pay.method === 'card') return cardPanel();
     if (pay.method === 'wallet') {
-      return h('div', { class: 'method-body' }, h('p', null, 'Bạn sẽ xác nhận bằng Face ID hoặc vân tay trên điện thoại. Thẻ trong ví được dùng thay cho số thẻ thật, nên cửa hàng không bao giờ thấy số thẻ của bạn.'), demoNote());
+      return demoNote();
     }
-    if (pay.method === 'paypal') return h('div', { class: 'method-body' }, h('p', null, 'Bạn sẽ được chuyển sang cửa sổ PayPal để đăng nhập và xác nhận. Cửa hàng không nhìn thấy thông tin thanh toán của bạn.'));
+    if (pay.method === 'paypal') return null;
     return h('div', { class: 'method-body' }, h('p', null, 'Mã QR hiện ra sau khi bạn đặt hàng. Quét bằng ứng dụng của bất kỳ ngân hàng nào ở Việt Nam và xác nhận chuyển khoản.'));
   }
 

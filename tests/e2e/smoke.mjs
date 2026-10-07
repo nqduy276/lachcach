@@ -65,7 +65,7 @@ try {
     await page.keyboard.press('Enter');
     await page.waitForFunction(() => document.querySelector('.chat-log')?.textContent.includes('miễn phí giao tiêu chuẩn'), { timeout: 6000 });
     // Khách chưa đăng nhập: khung nói rõ không lưu, và cơ sở dữ liệu không có tin nào.
-    assert.ok((await page.$eval('.chat-note', (n) => n.textContent)).includes('Chưa đăng nhập nên không lưu lịch sử'));
+    assert.equal(await page.$('.chat-clear'), null); // chưa đăng nhập: không có lịch sử để xóa
     assert.equal(storedChat(), 0);
     await page.keyboard.press('Escape');
   });
@@ -138,7 +138,7 @@ try {
 
   await step('trợ lý theo tài khoản: gọi tên, lưu lịch sử, tải lại trang vẫn thấy', async () => {
     await page.click('.chat-toggle');
-    await page.waitForFunction(() => document.querySelector('.chat-note')?.textContent.includes('Lịch sử lưu 30 ngày'), { timeout: 6000 });
+    await page.waitForFunction(() => document.querySelector('.chat-clear'), { timeout: 6000 });
     await page.type('.chat-input', 'xin chào');
     await page.keyboard.press('Enter');
     await page.waitForFunction(() => document.querySelector('.chat-log')?.textContent.includes('Chào Hai,'), { timeout: 6000 });
@@ -154,7 +154,7 @@ try {
     await page.waitForSelector('form.auth-card', { timeout: 6000 });
     // Đăng xuất thì khung trò chuyện trống: người dùng máy này không thấy cuộc trò chuyện của tài khoản vừa thoát.
     await page.click('.chat-toggle');
-    await page.waitForFunction(() => document.querySelector('.chat-note')?.textContent.includes('Chưa đăng nhập'), { timeout: 6000 });
+    await page.waitForFunction(() => !document.querySelector('.chat-clear'), { timeout: 6000 });
     assert.equal(await page.$$eval('.chat-msg.is-user', (l) => l.length), 0);
     await page.keyboard.press('Escape');
     await addToCart();
