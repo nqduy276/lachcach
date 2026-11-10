@@ -1,15 +1,16 @@
 // npm run report:hinh
 //
 // Xuất các hình vẽ tay của trang chủ (cành cà phê, cành trà) và biểu tượng thương hiệu thành PDF vector để dùng trong
-// báo cáo LaTeX (bao-cao/hinh/). Một nguồn vẽ duy nhất: src/shop/flora.js và src/shared/brand.js.
+// báo cáo LaTeX (bao-cao/hinh/). Một nguồn vẽ duy nhất: frontend/src/shop/art/flora.js và frontend/src/common/brand.js.
 // Cần `rsvg-convert` (gói librsvg, brew install librsvg). Các tệp PDF đã sinh được đưa vào kho nên dựng báo cáo
 // bằng LaTeX không cần chạy lệnh này.
 
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
-import { coffeeBranch, teaSprig } from '../../src/shop/art/flora.js';
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+import { coffeeBranch, teaSprig } from '#frontend/src/shop/art/flora.js';
+
 import { DIRS } from '../paths.mjs';
 
 const root = DIRS.web;

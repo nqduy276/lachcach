@@ -1,8 +1,10 @@
-# Cơ sở dữ liệu SQLite sinh ra khi chạy máy chủ
-server/data/
+# Cơ sở dữ liệu SQLite và bản sao lưu, sinh ra khi chạy máy chủ
+database/data/
 *.db
 *.db-wal
 *.db-shm
+
+# Bản dựng và thư viện
 dist/
 node_modules/
 
@@ -10,3 +12,8 @@ node_modules/
 .env
 .env.*
 !.env.example
+
+# Tệp rác của hệ điều hành và trình soạn thảo
+.DS_Store
+.vite/
+.vercel

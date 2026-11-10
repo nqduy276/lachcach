@@ -10,12 +10,18 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
+
 import puppeteer from 'puppeteer';
+
 import { WEB } from '../../scripts/paths.mjs';
 
-const port = 8700 + Math.floor(Math.random() * 200);
+const port = 9100 + Math.floor(Math.random() * 400);
 const dir = mkdtempSync(join(tmpdir(), 'lachtach-e2e-'));
-const server = spawn('node', ['--disable-warning=ExperimentalWarning', 'server/index.js'], { cwd: WEB, env: { ...process.env, PORT: String(port), DB_PATH: join(dir, 'e2e.db'), ADMIN_PASSWORD: 'e2e-pass', GEMINI_API_KEY: '' }, stdio: ['ignore', 'pipe', 'inherit'] });
+const server = spawn('node', ['--disable-warning=ExperimentalWarning', 'backend/server.js'], {
+  cwd: WEB,
+  env: { ...process.env, PORT: String(port), DB_PATH: join(dir, 'e2e.db'), ADMIN_PASSWORD: 'e2e-pass', GEMINI_API_KEY: '' },
+  stdio: ['ignore', 'pipe', 'inherit'],
+});
 await new Promise((resolve, reject) => {
   server.stdout.on('data', (d) => String(d).includes('http://localhost') && resolve());
   server.on('exit', (c) => reject(new Error(`server dừng mã ${c}`)));
@@ -46,7 +52,7 @@ try {
   await page.setViewport({ width: 1280, height: 900 });
   await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
   const errors = [];
-  page.on('pageerror', (e) => errors.push(String(e)));
+  page.on('pageerror', (e) => errors.push(String(e.stack ?? e)));
   page.on('console', (m) => m.type() === 'error' && !/favicon|Failed to load resource/.test(m.text()) && errors.push(m.text()));
 
   await step('trang chủ mở được và hiện nút trợ lý khi có máy chủ', async () => {
@@ -182,7 +188,10 @@ try {
     await page.keyboard.press('Enter');
     await page.waitForFunction(() => document.querySelector('.admin-gate')?.textContent.includes('Đã đăng nhập'), { timeout: 8000 });
     await page.evaluate(() => [...document.querySelectorAll('button')].find((b) => b.textContent.includes('Nạp dữ liệu mẫu'))?.click());
-    await page.waitForFunction(() => document.querySelector('.kpis')?.textContent.includes('Doanh thu') && document.body.textContent.includes('khách trong cơ sở dữ liệu'), { timeout: 20000 });
+    await page.waitForFunction(
+      () => document.querySelector('.kpis')?.textContent.includes('Doanh thu') && document.body.textContent.includes('khách trong cơ sở dữ liệu'),
+      { timeout: 20000 },
+    );
   });
 
   assert.deepEqual(errors, [], `lỗi trên trang: ${errors.join(' | ')}`);

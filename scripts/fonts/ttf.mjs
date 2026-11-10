@@ -92,30 +92,108 @@ export function buildTtf(font) {
   const now = Math.floor(Date.UTC(2026, 9, 6) / 1000) + 2082844800; // giây từ 1904
 
   const head = Buffer.concat([
-    u32(0x00010000), u32(0x00010000), u32(0), u32(0x5f0f3cf5), u16(0x0003), u16(1000),
-    u32(0), u32(now), u32(0), u32(now),
-    i16(xMin), i16(yMin), i16(xMax), i16(yMax), u16(0), u16(8), i16(2), i16(1), i16(0),
+    u32(0x00010000),
+    u32(0x00010000),
+    u32(0),
+    u32(0x5f0f3cf5),
+    u16(0x0003),
+    u16(1000),
+    u32(0),
+    u32(now),
+    u32(0),
+    u32(now),
+    i16(xMin),
+    i16(yMin),
+    i16(xMax),
+    i16(yMax),
+    u16(0),
+    u16(8),
+    i16(2),
+    i16(1),
+    i16(0),
   ]);
   const hhea = Buffer.concat([
-    u32(0x00010000), i16(font.ascent), i16(-font.descent), i16(0), u16(advMax), i16(minLsb), i16(minRsb), i16(xMax),
-    i16(1), i16(0), i16(0), i16(0), i16(0), i16(0), i16(0), i16(0), u16(n),
+    u32(0x00010000),
+    i16(font.ascent),
+    i16(-font.descent),
+    i16(0),
+    u16(advMax),
+    i16(minLsb),
+    i16(minRsb),
+    i16(xMax),
+    i16(1),
+    i16(0),
+    i16(0),
+    i16(0),
+    i16(0),
+    i16(0),
+    i16(0),
+    i16(0),
+    u16(n),
   ]);
   const maxp = Buffer.concat([
-    u32(0x00010000), u16(n), u16(maxPts), u16(maxCont), u16(0), u16(0), u16(2), u16(0), u16(0), u16(0), u16(0), u16(0), u16(0), u16(0), u16(0),
+    u32(0x00010000),
+    u16(n),
+    u16(maxPts),
+    u16(maxCont),
+    u16(0),
+    u16(0),
+    u16(2),
+    u16(0),
+    u16(0),
+    u16(0),
+    u16(0),
+    u16(0),
+    u16(0),
+    u16(0),
+    u16(0),
   ]);
 
-  const uni = glyphs.map((g, i) => ({ code: g.unicode, id: i })).filter((e) => e.code != null).sort((a, b) => a.code - b.code);
+  const uni = glyphs
+    .map((g, i) => ({ code: g.unicode, id: i }))
+    .filter((e) => e.code != null)
+    .sort((a, b) => a.code - b.code);
   const first = uni[0].code;
   const last = uni[uni.length - 1].code;
   const avgWidth = Math.round(glyphs.reduce((s, g) => s + g.advance, 0) / n);
   const os2 = Buffer.concat([
-    u16(4), i16(avgWidth), u16(600), u16(5), u16(0),
-    i16(650), i16(600), i16(0), i16(75), i16(650), i16(600), i16(0), i16(350), i16(100), i16(500), i16(0),
+    u16(4),
+    i16(avgWidth),
+    u16(600),
+    u16(5),
+    u16(0),
+    i16(650),
+    i16(600),
+    i16(0),
+    i16(75),
+    i16(650),
+    i16(600),
+    i16(0),
+    i16(350),
+    i16(100),
+    i16(500),
+    i16(0),
     Buffer.alloc(10),
-    u32((0b111 | (1 << 29) | (1 << 31)) >>> 0), u32(1 << 1), u32(0), u32(0),
-    Buffer.from('LTCH'), u16(0x00c0), u16(first), u16(last),
-    i16(font.ascent - 60), i16(-font.descent + 60), i16(0), u16(font.ascent + 60), u16(font.descent + 60),
-    u32(1), u32(0), i16(font.xHeight), i16(font.capHeight), u16(0), u16(32), u16(1),
+    u32((0b111 | (1 << 29) | (1 << 31)) >>> 0),
+    u32(1 << 1),
+    u32(0),
+    u32(0),
+    Buffer.from('LTCH'),
+    u16(0x00c0),
+    u16(first),
+    u16(last),
+    i16(font.ascent - 60),
+    i16(-font.descent + 60),
+    i16(0),
+    u16(font.ascent + 60),
+    u16(font.descent + 60),
+    u32(1),
+    u32(0),
+    i16(font.xHeight),
+    i16(font.capHeight),
+    u16(0),
+    u16(32),
+    u16(1),
   ]);
 
   // cmap định dạng 4
@@ -129,17 +207,31 @@ export function buildTtf(font) {
   const segCount = segs.length;
   const sr = 2 * 2 ** Math.floor(Math.log2(segCount));
   const f4 = Buffer.concat([
-    u16(4), u16(16 + segCount * 8), u16(0), u16(segCount * 2), u16(sr), u16(Math.log2(sr / 2)), u16(segCount * 2 - sr),
-    ...segs.map((s) => u16(s.end)), u16(0), ...segs.map((s) => u16(s.start)),
-    ...segs.map((s) => u16(s.last ? 1 : (s.startId - s.start) & 0xffff)), ...segs.map(() => u16(0)),
+    u16(4),
+    u16(16 + segCount * 8),
+    u16(0),
+    u16(segCount * 2),
+    u16(sr),
+    u16(Math.log2(sr / 2)),
+    u16(segCount * 2 - sr),
+    ...segs.map((s) => u16(s.end)),
+    u16(0),
+    ...segs.map((s) => u16(s.start)),
+    ...segs.map((s) => u16(s.last ? 1 : (s.startId - s.start) & 0xffff)),
+    ...segs.map(() => u16(0)),
   ]);
   const cmap = Buffer.concat([u16(0), u16(2), u16(0), u16(3), u32(20), u16(3), u16(1), u32(20), f4]);
 
   // name
   const utf16 = (s) => Buffer.from(s, 'utf16le').swap16();
   const strings = [
-    [0, font.copyright], [1, font.family], [2, 'Regular'], [3, `${font.family} ${font.version}`], [4, font.family],
-    [5, `Version ${font.version}`], [6, font.family.replace(/[^A-Za-z0-9]/g, '') + '-Regular'],
+    [0, font.copyright],
+    [1, font.family],
+    [2, 'Regular'],
+    [3, `${font.family} ${font.version}`],
+    [4, font.family],
+    [5, `Version ${font.version}`],
+    [6, font.family.replace(/[^A-Za-z0-9]/g, '') + '-Regular'],
   ];
   const recs = [];
   const heap = [];
@@ -200,8 +292,19 @@ export function ttfToWoff(ttf) {
   }
   const totalLen = offset;
   const header = Buffer.concat([
-    Buffer.from('wOFF'), u32(0x00010000), u32(totalLen), u16(numTables), u16(0), u32(ttf.length),
-    u16(1), u16(0), u32(0), u32(0), u32(0), u32(0), u32(0),
+    Buffer.from('wOFF'),
+    u32(0x00010000),
+    u32(totalLen),
+    u16(numTables),
+    u16(0),
+    u32(ttf.length),
+    u16(1),
+    u16(0),
+    u32(0),
+    u32(0),
+    u32(0),
+    u32(0),
+    u32(0),
   ]);
   return Buffer.concat([header, ...dir, ...bodies]);
 }

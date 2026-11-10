@@ -11,6 +11,7 @@
 
 import { execFileSync } from 'node:child_process';
 import { join } from 'node:path';
+
 import { DIRS } from '../paths.mjs';
 
 const root = DIRS.web;

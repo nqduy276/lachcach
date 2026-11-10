@@ -9,7 +9,9 @@ import { spawn } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+
 import puppeteer from 'puppeteer';
+
 import { DIRS } from '../paths.mjs';
 
 const root = DIRS.web;
@@ -26,7 +28,7 @@ for (const f of readdirSync(out)) if (/\.(jpg|png)$/.test(f)) rmSync(join(out, f
 // Có GEMINI_API_KEY trong môi trường (hoặc web/.env) thì ảnh trợ lý là câu trả lời thật của Gemini cho hai câu hỏi cố định; không có thì là trợ lý theo luật.
 const PORT = 4174;
 const tmp = mkdtempSync(join(tmpdir(), 'lachtach-anh-chup-'));
-const apiServer = spawn('node', ['--disable-warning=ExperimentalWarning', 'server/index.js'], { cwd: root, env: { ...process.env, PORT: String(PORT), DB_PATH: join(tmp, 'anh-chup.db'), ADMIN_PASSWORD: 'anh-chup' }, stdio: ['ignore', 'pipe', 'inherit'] });
+const apiServer = spawn('node', ['--disable-warning=ExperimentalWarning', 'backend/server.js'], { cwd: root, env: { ...process.env, PORT: String(PORT), DB_PATH: join(tmp, 'anh-chup.db'), ADMIN_PASSWORD: 'anh-chup' }, stdio: ['ignore', 'pipe', 'inherit'] });
 await new Promise((resolve, reject) => {
   apiServer.stdout.on('data', (d) => String(d).includes('http://localhost') && resolve());
   apiServer.on('exit', (c) => reject(new Error(`Máy chủ dừng, mã ${c}`)));
@@ -141,7 +143,7 @@ const guest = await newPage({ state: { ...CART_STATE, promo: '' }, isolated: tru
 await go(guest, '/gio-hang');
 await guest.waitForSelector('.personal-invite', { timeout: 8000 });
 await shot(guest, 'cua-hang-gio-hang-khach');
-// Trợ lý với khách chưa đăng nhập: khung ghi rõ không lưu lịch sử (khách đã đăng nhập thì có lịch sử theo tài khoản, ảnh "cua-hang-tro-ly")
+// Trợ lý với khách chưa đăng nhập: không lưu lịch sử, khung không có nút xóa (khách đã đăng nhập thì có lịch sử theo tài khoản, ảnh "cua-hang-tro-ly")
 await go(guest, '/');
 await guest.waitForSelector('.chat-toggle', { timeout: 8000 });
 await guest.click('.chat-toggle');

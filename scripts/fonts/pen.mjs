@@ -15,7 +15,12 @@ const NIB = (() => {
   const v = [-Math.sin(a), Math.cos(a)];
   const hl = PEN.length / 2;
   const ht = PEN.thickness / 2;
-  return [[1, 1], [-1, 1], [-1, -1], [1, -1]].map(([i, j]) => [u[0] * hl * i + v[0] * ht * j, u[1] * hl * i + v[1] * ht * j]);
+  return [
+    [1, 1],
+    [-1, 1],
+    [-1, -1],
+    [1, -1],
+  ].map(([i, j]) => [u[0] * hl * i + v[0] * ht * j, u[1] * hl * i + v[1] * ht * j]);
 })();
 
 /** Nửa kích thước ngòi bút theo hai trục: dùng để biết đường viền nở ra bao nhiêu quanh xương chữ. */
@@ -88,11 +93,12 @@ export const bounds = (polys) => {
   let y0 = Infinity;
   let x1 = -Infinity;
   let y1 = -Infinity;
-  for (const poly of polys) for (const [x, y] of poly) {
-    x0 = Math.min(x0, x);
-    y0 = Math.min(y0, y);
-    x1 = Math.max(x1, x);
-    y1 = Math.max(y1, y);
-  }
+  for (const poly of polys)
+    for (const [x, y] of poly) {
+      x0 = Math.min(x0, x);
+      y0 = Math.min(y0, y);
+      x1 = Math.max(x1, x);
+      y1 = Math.max(y1, y);
+    }
   return { x0, y0, x1, y1 };
 };

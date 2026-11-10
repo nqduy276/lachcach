@@ -1,0 +1,367 @@
+/* ── Ảnh thật trong ô sản phẩm ─────────────────────────────────────
+   Ô giữ nguyên khung tem giấy (viền mực, lớp màu lệch); ảnh được cắt vuông và phủ kín khung. */
+.art-tile.has-photo {
+  background: var(--tint, var(--paper-2));
+}
+
+.tile-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  transition: transform 420ms var(--ease-out);
+}
+
+@media (hover: hover) {
+  a:hover > .art-tile.has-photo .tile-photo {
+    transform: scale(1.04);
+  }
+}
+
+/* ── Thư viện ảnh ở trang chi tiết ─────────────────────────────── */
+.media-main {
+  position: relative;
+}
+
+.gallery {
+  margin-top: 1.1rem;
+}
+
+.thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.thumb {
+  width: 4.25rem;
+  height: 4.25rem;
+  padding: 0;
+  border: 1.5px solid var(--line-strong, var(--ink));
+  border-radius: 5px;
+  background: var(--paper-2);
+  overflow: hidden;
+  cursor: pointer;
+  opacity: 0.75;
+  transition:
+    opacity 160ms,
+    transform 160ms var(--ease-out),
+    box-shadow 160ms;
+}
+
+.thumb:hover,
+.thumb:focus-visible {
+  opacity: 1;
+}
+
+.thumb[aria-pressed='true'] {
+  opacity: 1;
+  box-shadow: 3px 3px 0 var(--clay);
+  transform: translate(-1px, -1px);
+}
+
+.thumb img,
+.thumb-art,
+.thumb-art svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.thumb-art {
+  display: grid;
+  place-items: center;
+}
+
+.thumb-art svg {
+  width: 88%;
+  height: 88%;
+}
+
+.gallery-credit {
+  min-height: 1.2rem;
+  margin-top: 0.55rem;
+}
+
+.photo-credit {
+  color: var(--ink-soft, var(--muted));
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.photo-credit a {
+  color: inherit;
+  text-underline-offset: 2px;
+}
+
+/* ── Sao và đánh giá ────────────────────────────────────────────── */
+.stars {
+  display: inline-block;
+  vertical-align: -0.12em;
+}
+
+.stars-off path {
+  fill: var(--line, #d9ccb4);
+}
+
+.stars-on path {
+  fill: var(--honey, #d49b35);
+}
+
+.rating-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0.2rem 0 0.4rem;
+  font-size: 0.875rem;
+}
+
+.rating-line .sold {
+  margin-left: 0.4rem;
+  padding-left: 0.6rem;
+  border-left: 1px solid var(--line, #d9ccb4);
+  color: var(--ink-soft, var(--muted));
+}
+
+.rating-link {
+  display: inline-block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.sku {
+  margin: 0.15rem 0 0.6rem;
+}
+
+.reviews {
+  margin-top: 3.5rem;
+  max-width: 52rem;
+}
+
+.reviews-summary {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2rem;
+  align-items: center;
+  margin: 1.2rem 0 1.6rem;
+}
+
+.reviews-score {
+  display: grid;
+  justify-items: start;
+  gap: 0.25rem;
+}
+
+.reviews-score strong {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  line-height: 1;
+}
+
+.reviews-bars {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+}
+
+.reviews-bars li {
+  display: grid;
+  grid-template-columns: 3.2rem 1fr 2rem;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.reviews-bars .bar {
+  height: 0.5rem;
+  border-radius: 99px;
+  background: var(--line, #e4d9c3);
+  overflow: hidden;
+}
+
+.reviews-bars .bar > span {
+  display: block;
+  height: 100%;
+  background: var(--honey, #d49b35);
+}
+
+.review-list {
+  display: grid;
+  gap: 1.2rem;
+  margin: 0 0 2rem;
+  padding: 0;
+  list-style: none;
+}
+
+.review {
+  padding-bottom: 1.2rem;
+  border-bottom: 1px dashed var(--line, #d9ccb4);
+}
+
+.review-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.review p {
+  margin: 0.35rem 0 0;
+}
+
+.tag-sample {
+  padding: 0.1rem 0.5rem;
+  border: 1px dashed var(--ink-soft, #6a665c);
+  border-radius: 99px;
+  font-size: 0.75rem;
+  color: var(--ink-soft, #6a665c);
+}
+
+.review-form {
+  display: grid;
+  gap: 0.9rem;
+  max-width: 34rem;
+  padding: 1.2rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 6px;
+  background: var(--paper-2);
+}
+
+.review-form h3 {
+  margin: 0;
+}
+
+.review-gate {
+  margin: 0;
+}
+
+@media (max-width: 640px) {
+  .reviews-summary {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+
+/* Con dấu ngày rang đóng lên ảnh thật: nền đặc để không bị "nhân" với màu ảnh và chìm đi */
+.media-main:has(.art-tile.has-photo) .date-stamp {
+  background: var(--card, #faf6ec);
+  box-shadow: 0 0 0 3px var(--card, #faf6ec);
+  mix-blend-mode: normal;
+}
+
+/* ── Đơn hàng khi bán thật: hướng dẫn chuyển khoản và mã VietQR ──── */
+.bank-grid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1.4rem;
+  align-items: start;
+  margin: 1.1rem 0;
+}
+
+.bank-qr {
+  width: 13.75rem;
+  height: 13.75rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 6px;
+  background: #fff;
+  object-fit: contain;
+}
+
+.bank-facts > div {
+  align-items: center;
+}
+
+.bank-facts dd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.timeline .is-cancelled .tl-dot {
+  background: var(--clay);
+  border-color: var(--clay);
+  color: var(--paper);
+}
+
+.live-order .banner {
+  margin-bottom: 1rem;
+}
+
+@media (max-width: 640px) {
+  .bank-grid {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+
+  .bank-facts {
+    justify-self: stretch;
+  }
+}
+
+/* ── Quản trị: đơn thật, danh sách tin nhắn và đánh giá, ảnh sản phẩm ── */
+.ad-actions-col {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  min-width: 11rem;
+}
+
+.admin-list {
+  display: grid;
+  gap: 0.9rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.admin-list .is-off {
+  opacity: 0.7;
+}
+
+.is-bad-text {
+  color: var(--clay);
+  font-weight: 600;
+}
+
+.mini-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo-edit {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0.4rem 0 0.7rem;
+  padding: 0;
+  list-style: none;
+}
+
+.photo-edit li {
+  display: grid;
+  gap: 0.3rem;
+  justify-items: start;
+  width: 4.5rem;
+}
+
+.photo-edit img {
+  width: 4.5rem;
+  height: 4.5rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 5px;
+  object-fit: cover;
+}
+
+.photo-edit li > div {
+  display: grid;
+  gap: 0.1rem;
+}

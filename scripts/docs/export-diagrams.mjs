@@ -1,28 +1,23 @@
 // npm run diagrams
 //
 // 1. Sinh các file .mmd từ dữ liệu của ứng dụng (luồng thanh toán, máy trạng thái, bảng phí).
-// 2. Sinh content/WORKFLOWS.md (bảng từng bước của mọi luồng).
-// 3. Dùng Mermaid CLI xuất mọi .mmd trong content/diagrams/ ra .svg và .png.
+// 2. Sinh docs/WORKFLOWS.md (bảng từng bước của mọi luồng).
+// 3. Dùng Mermaid CLI xuất mọi .mmd trong docs/diagrams/ ra .svg và .png.
 //
 // Các sơ đồ viết tay (01, 07, 08, 10, 11, 12, 13) không bị ghi đè.
 
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { join } from 'node:path';
 
-import { sampleContext } from '../../src/domain/context.js';
-import { computeFees } from '../../src/domain/fees.js';
-import { formatMoney } from '../../src/domain/money.js';
-import { simulate } from '../../src/engine/player.js';
-import { getFlow } from '../../src/flows/index.js';
-import {
-  HAPPY_ANSWERS,
-  buildWorkflowsMarkdown,
-  flowToSequence,
-  stateMachineToMermaid,
-} from './mermaid-generators.mjs';
+import { sampleContext } from '#shared/domain/context.js';
+import { computeFees } from '#shared/domain/fees.js';
+import { formatMoney } from '#shared/domain/money.js';
+import { simulate } from '#shared/engine/player.js';
+import { getFlow } from '#shared/flows/index.js';
+
 import { DIRS } from '../paths.mjs';
+import { buildWorkflowsMarkdown, flowToSequence, HAPPY_ANSWERS, stateMachineToMermaid } from './mermaid-generators.mjs';
 
 const root = DIRS.web;
 const diagramsDir = DIRS.diagrams;
@@ -81,8 +76,8 @@ write('06-may-trang-thai.mmd', stateMachineToMermaid());
 }
 
 // ── 2. Workflow dạng bảng ───────────────────────────────────────────
-console.log('Sinh content/WORKFLOWS.md');
-writeFileSync(join(DIRS.content, 'WORKFLOWS.md'), await buildWorkflowsMarkdown(['card', 'wallet', 'paypal', 'vietqr']));
+console.log('Sinh docs/WORKFLOWS.md');
+writeFileSync(join(DIRS.mechanisms, 'WORKFLOWS.md'), await buildWorkflowsMarkdown(['card', 'wallet', 'paypal', 'vietqr']));
 
 // ── 3. Xuất SVG + PNG ───────────────────────────────────────────────
 console.log('Xuất SVG và PNG bằng Mermaid CLI');
@@ -121,4 +116,4 @@ if (failed) {
   console.error(`\n${failed} lần xuất bị lỗi.`);
   process.exit(1);
 }
-console.log(`\nXong: ${files.length} sơ đồ trong content/diagrams/`);
+console.log(`\nXong: ${files.length} sơ đồ trong docs/diagrams/`);

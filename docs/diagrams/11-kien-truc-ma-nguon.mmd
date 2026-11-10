@@ -1,0 +1,34 @@
+flowchart TB
+  subgraph FE["frontend: giao diện Vite (trình duyệt)"]
+    direction LR
+    F1["shop<br/>pages, state, logic, ui, art<br/>(cửa hàng, giỏ, thanh toán,<br/>đơn hàng, tài khoản, quản trị)"] ~~~ F2["explainer<br/>trang Cách hoạt động<br/>(sơ đồ tuần tự, cơ chế, phí)"] ~~~ F3["common<br/>dựng DOM, cổng xác thực,<br/>logo hạt và lá"]
+  end
+
+  subgraph API["api: cổng vào HTTP"]
+    direction LR
+    A1["index.js<br/>Vercel Function"] ~~~ A2["README.md<br/>hợp đồng 54 tuyến<br/>(có test đối chiếu với mã)"]
+  end
+
+  subgraph BE["backend: máy chủ Node, chỉ dùng mô-đun có sẵn"]
+    direction LR
+    B1["http<br/>router, kiểm tra dữ liệu vào,<br/>giới hạn tần suất, routes/"] ~~~ B2["services<br/>tài khoản, đơn hàng, đánh giá,<br/>giá cá nhân hóa, gợi ý, trợ lý,<br/>Gemini, chia sẻ, SEO, cài đặt"] ~~~ B3["jobs<br/>dọn dữ liệu, hủy đơn quá hạn,<br/>sao lưu hằng ngày"]
+  end
+
+  subgraph DB["database: SQLite 15 bảng"]
+    direction LR
+    D1["repositories<br/>mọi câu SQL có tham số"] ~~~ D2["schema, migrations,<br/>seeds, backup"] ~~~ D3[("lachtach.db<br/>ổ đĩa bền")]
+  end
+
+  subgraph SH["shared: mã thuần dùng chung hai phía, có test"]
+    direction LR
+    S1["domain<br/>máy trạng thái, phí, rủi ro,<br/>thẻ, tiền tệ, mã QR"] ~~~ S2["flows, engine<br/>mỗi phương thức một luồng,<br/>Player phát từng bước"] ~~~ S3["commerce<br/>tính giá, gợi ý, phân tích"] ~~~ S4["data<br/>danh mục, vị, biểu phí"]
+  end
+
+  FE -->|"HTTP /api (khi có máy chủ)"| API
+  API --> BE
+  BE --> DB
+  FE --> SH
+  BE --> SH
+  DB --> SH
+  GEM(["Gemini 3.5 Flash-Lite<br/>(Google, tùy chọn)"])
+  BE -->|"HTTPS, tin nhắn đã che<br/>thông tin cá nhân"| GEM

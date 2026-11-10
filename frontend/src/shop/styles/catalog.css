@@ -1,0 +1,784 @@
+/* ── Lưới sản phẩm và ô sản phẩm ───────────────────────────────── */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr));
+  gap: 2.75rem 1.75rem;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.card-link {
+  position: relative;
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Nhãn dán lệch một chút, như tem dán tay lên góc hình */
+.badge {
+  position: absolute;
+  left: 0.7rem;
+  top: 0.7rem;
+  z-index: 2;
+  padding: 0.22rem 0.65rem;
+  background: var(--clay);
+  color: var(--paper);
+  border-radius: 4px;
+  box-shadow: 2px 2px 0 var(--ink);
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  font-stretch: 78%;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  rotate: -3deg;
+}
+
+.badge-new {
+  background: var(--leaf);
+}
+
+.badge-out {
+  background: var(--ink-2);
+}
+
+.wish {
+  position: absolute;
+  top: 0.7rem;
+  right: 0.7rem;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  background: var(--card);
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+  border-radius: 6px;
+  transition:
+    transform 160ms var(--ease-spring),
+    background 160ms;
+}
+
+.wish-small {
+  width: 2.3rem;
+  height: 2.3rem;
+}
+
+.wish:hover {
+  transform: scale(1.08) rotate(-4deg);
+}
+
+.wish.is-on {
+  color: var(--clay);
+  background: var(--honey-soft);
+}
+
+.wish.is-on .icon {
+  --spot: var(--honey);
+}
+
+.product-media .wish {
+  display: none;
+}
+
+.card-body {
+  display: grid;
+  gap: 0.35rem;
+  flex: 1;
+  align-content: start;
+}
+
+.card-cat {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--accent, var(--ink-2));
+  font-family: var(--font-label);
+  font-size: 0.8125rem;
+  font-stretch: 78%;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.card h3 {
+  font-size: 1.28rem;
+  line-height: 1.2;
+}
+
+.card h3 a {
+  text-decoration: none;
+}
+
+.card h3 a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--clay);
+  text-decoration-thickness: 2px;
+}
+
+.card-blurb {
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.card-origin {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--ink-2);
+  font-size: 0.8125rem;
+}
+
+.card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+  padding-top: 0.75rem;
+  border-top: 1.5px dashed var(--rule-strong);
+}
+
+.price {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.btn-add {
+  background: var(--card);
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.btn-add:hover:not(:disabled) {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+.btn-add:hover:not(:disabled) .icon {
+  --spot: var(--honey);
+}
+
+/* ── Trang cửa hàng ────────────────────────────────────────────── */
+.catalog {
+  padding-block: 2.5rem 1rem;
+}
+
+.catalog-head {
+  display: grid;
+  gap: 0.6rem;
+  margin-bottom: 1.75rem;
+}
+
+.catalog-head p:not(.muted) {
+  max-width: 40rem;
+  color: var(--ink-2);
+  font-size: 1.0625rem;
+}
+
+.catalog-grid {
+  display: grid;
+  grid-template-columns: 14rem minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.filters {
+  position: sticky;
+  top: 6.5rem;
+  display: grid;
+  gap: 1.5rem;
+}
+
+.filters h2 {
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+}
+
+.filter-link {
+  display: block;
+  padding: 0.3rem 0.65rem;
+  border-radius: 8px;
+  font-size: 0.9375rem;
+  text-decoration: none;
+}
+
+.filter-link:hover {
+  background: color-mix(in srgb, var(--kraft) 35%, transparent);
+}
+
+.filter-link.is-on {
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 600;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.active-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.chip-x {
+  display: inline-block;
+  padding: 0.2rem 0.7rem;
+  background: var(--leaf-soft);
+  border: 1px solid var(--leaf);
+  border-radius: 4px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: auto;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.sort select {
+  padding: 0.4rem 0.75rem;
+  background: var(--card);
+  border: 1.5px solid var(--rule-strong);
+  border-radius: 8px;
+}
+
+.empty-state,
+.empty-page {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  padding: 4rem 1rem;
+  text-align: center;
+}
+
+.empty-page {
+  padding-block: 6rem;
+}
+
+/* ── Trang sản phẩm ────────────────────────────────────────────── */
+.product {
+  padding-block: 1.5rem 1rem;
+}
+
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.875rem;
+  color: var(--ink-2);
+}
+
+.crumbs a {
+  text-decoration: none;
+}
+.crumbs a:hover {
+  text-decoration: underline;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 3rem;
+  align-items: start;
+}
+
+.product-media {
+  position: sticky;
+  top: 6.5rem;
+}
+
+.art-hero {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition:
+    transform 160ms ease-out,
+    translate 240ms var(--ease-out),
+    box-shadow 240ms var(--ease-out);
+}
+
+.product-media .badge {
+  left: 1rem;
+  top: 1rem;
+  font-size: 0.875rem;
+}
+
+/* Con dấu ngày rang đóng lên góc hình sản phẩm */
+.date-stamp {
+  position: absolute;
+  right: 0.9rem;
+  bottom: 0.9rem;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 6.5rem;
+  height: 6.5rem;
+  padding: 0.5rem;
+  background: color-mix(in srgb, var(--card) 88%, transparent);
+  color: var(--clay);
+  border: 4px double var(--clay);
+  border-radius: 50%;
+  mix-blend-mode: multiply;
+  filter: url(#ink-rough);
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+  transform: rotate(-9deg);
+}
+
+.date-stamp small {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 0.6875rem;
+  font-weight: 500;
+}
+
+.date-stamp strong {
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+}
+
+.product-info {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+}
+
+.product-info h1 {
+  font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+}
+
+.origin {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+}
+
+.origin svg {
+  color: var(--ink);
+}
+
+.price-lg {
+  font-family: var(--font-display);
+  font-size: 2.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.lead {
+  font-size: 1.125rem;
+  line-height: 1.55;
+}
+
+.stock-note {
+  color: var(--clay);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.variant {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.variant legend {
+  padding: 0;
+  margin-bottom: 0.5rem;
+}
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.pill input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pill span {
+  display: inline-block;
+  padding: 0.45rem 1.1rem;
+  border: 1.5px solid var(--rule-strong);
+  background: var(--card);
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 160ms,
+    border-color 160ms,
+    color 160ms;
+}
+
+.pill:hover span {
+  border-color: var(--ink);
+}
+
+.pill input:checked + span {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+.pill input:focus-visible + span {
+  outline: 3px solid var(--leaf);
+  outline-offset: 2px;
+}
+
+.buy-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.buy-row .btn-lg {
+  flex: 1;
+  min-width: 10rem;
+}
+
+.buy-row .wish {
+  position: static;
+  width: 3.25rem;
+  height: 3.25rem;
+}
+
+.delivery-note,
+.secure-note {
+  display: flex;
+  gap: 0.85rem;
+  align-items: flex-start;
+  padding: 0.9rem 1rem;
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.delivery-note svg,
+.secure-note svg {
+  margin-top: 0.15rem;
+  color: var(--ink);
+}
+
+/* ── Nhãn thông tin trên gói: vùng trồng, mức rang, gu, mùi vị ──── */
+.label-card {
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem 1.35rem;
+  background: var(--panel);
+  border: 1.5px dashed var(--rule-strong);
+  border-radius: var(--radius-lg);
+}
+
+.label-card h2 {
+  font-size: 1.1rem;
+}
+
+.label-facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.5rem 1.25rem;
+  align-items: center;
+  font-size: 0.9375rem;
+}
+
+.label-facts dt {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--ink-2);
+}
+
+.label-facts dt svg {
+  color: var(--ink);
+}
+
+.label-facts dd {
+  margin: 0;
+  font-weight: 500;
+}
+
+.roast {
+  display: inline-flex;
+  gap: 0.15rem;
+  color: var(--rule-strong);
+}
+
+.roast-bean.is-on {
+  color: var(--bean);
+}
+
+.taste-meter {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.55rem 1.25rem;
+  align-items: center;
+  margin: 0;
+  font-size: 0.9375rem;
+}
+
+.taste-meter dt {
+  color: var(--ink-2);
+}
+
+.taste-meter dd {
+  display: flex;
+  gap: 0.3rem;
+  margin: 0;
+}
+
+.taste-meter i {
+  width: 1.6rem;
+  height: 0.55rem;
+  background: var(--rule);
+  border-radius: 2px;
+  transition: background 300ms;
+}
+
+.taste-meter i.is-on {
+  background: var(--leaf);
+}
+
+.flavors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.flavors li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.8rem 0.3rem 0.55rem;
+  background: var(--leaf-soft);
+  border: 1px solid var(--leaf);
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.flavors svg {
+  color: var(--ink);
+}
+
+.accordion {
+  display: grid;
+  margin-top: 0.5rem;
+  border-top: 1.5px solid var(--ink);
+}
+
+.accordion details {
+  padding-block: 0.15rem;
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+.accordion summary {
+  padding: 0.85rem 0;
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+}
+
+.accordion summary::-webkit-details-marker {
+  display: none;
+}
+
+.accordion summary::after {
+  content: '+';
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.accordion details[open] summary::after {
+  content: '−';
+}
+
+.accordion details > p,
+.accordion details > dl {
+  padding-bottom: 1rem;
+  line-height: 1.65;
+}
+
+.spec {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.4rem 1.25rem;
+}
+
+.spec dt {
+  color: var(--ink-2);
+}
+
+.spec dd {
+  margin: 0;
+}
+
+/* ── Công thức pha ─────────────────────────────────────────────── */
+.how {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 3.5rem;
+}
+
+.brew-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1rem;
+}
+
+.brew-card {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  padding: 1.25rem;
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-lg);
+  transition:
+    transform 240ms var(--ease-out),
+    box-shadow 240ms;
+}
+
+.brew-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--lift);
+}
+
+.brew-card .brew-ic {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  color: var(--ink);
+}
+
+.brew-tip {
+  margin: 0.2rem 0 0.6rem;
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.brew-facts {
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.875rem;
+}
+
+.brew-facts li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.brew-facts svg {
+  color: var(--ink);
+}
+
+.related {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 4rem;
+}
+
+@media (max-width: 900px) {
+  .catalog-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+  .filters {
+    position: static;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .product-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+  }
+  .product-media {
+    position: relative;
+    top: auto;
+    max-width: 30rem;
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 560px) {
+  .filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem 0.9rem;
+  }
+  .card-blurb,
+  .card-origin {
+    display: none;
+  }
+  .card-foot {
+    flex-wrap: wrap;
+  }
+  .card h3 {
+    font-size: 1.05rem;
+  }
+}
+
+/* Quy cách ngắn cạnh tên sản phẩm: khối lượng, mức rang, số món */
+.card-spec,
+.product-spec {
+  color: var(--ink-2);
+  font: 600 0.8125rem / 1.3 var(--font-label);
+  font-stretch: 78%;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.card-spec {
+  margin-top: -0.15rem;
+}
+
+.product-spec {
+  margin-top: 0.35rem;
+  font-size: 0.9375rem;
+}

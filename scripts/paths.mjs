@@ -1,5 +1,5 @@
 // Vị trí các thư mục của dự án, để mọi công cụ trong scripts/ dùng chung và không phải tự đếm "../".
-//   web/        mã nguồn chạy được (giao diện, máy chủ, kiểm thử, công cụ dựng)
+//   web/        mã nguồn chạy được: frontend/ backend/ api/ database/ shared/ docs/ tests/ scripts/
 //   bao-cao/    báo cáo LaTeX và PDF
 //   slides/     bộ slide (PPTX, PDF, mã dựng)
 //   tai-lieu/   ảnh chụp giao diện, checklist, kịch bản video, tài liệu kiến trúc
@@ -19,6 +19,6 @@ export const DIRS = {
   docs: join(REPO, 'tai-lieu'),
   shots: join(REPO, 'tai-lieu', 'anh-chup'),
   submission: join(REPO, 'nop-bai'),
-  content: join(WEB, 'content'),
-  diagrams: join(WEB, 'content', 'diagrams'),
+  mechanisms: join(WEB, 'docs'),
+  diagrams: join(WEB, 'docs', 'diagrams'),
 };

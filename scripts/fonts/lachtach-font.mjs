@@ -1,8 +1,8 @@
 // Lắp bộ glyph của phông Lách Tách Display từ xương chữ (glyphs.mjs) và ngòi bút (pen.mjs):
 // tính khoảng cách chữ, dựng toàn bộ chữ cái tiếng Việt có dấu, chữ số, dấu câu, rồi ghi TTF/WOFF.
 
-import { BASE, VIET_TONES, VIET_VOWELS, compose, toneName } from './glyphs.mjs';
-import { FRAME, bounds, strokesToPolygons } from './pen.mjs';
+import { BASE, compose, toneName, VIET_TONES, VIET_VOWELS } from './glyphs.mjs';
+import { bounds, FRAME, strokesToPolygons } from './pen.mjs';
 import { buildTtf, ttfToWoff } from './ttf.mjs';
 
 export const FAMILY = 'Lách Tách Display';
@@ -81,7 +81,13 @@ export function buildGlyphSet() {
   }
   for (const [ch, { strokes, core }] of viet) set.set(ch, makeGlyph(ch, strokes, core));
   // ₫: đ có gạch chân
-  const dong = [...BASE['đ'], [[-30, -96], [380, -96]]];
+  const dong = [
+    ...BASE['đ'],
+    [
+      [-30, -96],
+      [380, -96],
+    ],
+  ];
   set.set('₫', makeGlyph('₫', dong, BASE['đ']));
   return set;
 }
@@ -89,13 +95,32 @@ export function buildGlyphSet() {
 function fontObject(set) {
   const glyphs = [];
   glyphs.push({
-    name: '.notdef', advance: 520,
-    contours: [[[60, 0], [60, 700], [460, 700], [460, 0]], [[120, 60], [400, 60], [400, 640], [120, 640]]],
+    name: '.notdef',
+    advance: 520,
+    contours: [
+      [
+        [60, 0],
+        [60, 700],
+        [460, 700],
+        [460, 0],
+      ],
+      [
+        [120, 60],
+        [400, 60],
+        [400, 640],
+        [120, 640],
+      ],
+    ],
   });
   glyphs.push({ name: 'space', unicode: 32, advance: 280, contours: [] });
   const entries = [...set.entries()].filter(([ch]) => ch !== ' ').sort((a, b) => a[0].codePointAt(0) - b[0].codePointAt(0));
   for (const [ch, g] of entries) {
-    glyphs.push({ name: `uni${ch.codePointAt(0).toString(16).toUpperCase().padStart(4, '0')}`, unicode: ch.codePointAt(0), advance: g.advance, contours: g.polys });
+    glyphs.push({
+      name: `uni${ch.codePointAt(0).toString(16).toUpperCase().padStart(4, '0')}`,
+      unicode: ch.codePointAt(0),
+      advance: g.advance,
+      contours: g.polys,
+    });
   }
   return {
     glyphs,

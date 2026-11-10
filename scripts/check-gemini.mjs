@@ -2,8 +2,10 @@
 // Dùng để biết khóa, tên mô hình và mạng có ổn không trước khi bật trợ lý; không in khóa, không gửi dữ liệu khách.
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
+
+import { geminiFromEnv } from '#backend/services/gemini.js';
+
 import { WEB } from './paths.mjs';
-import { geminiFromEnv } from '../server/services/gemini.js';
 
 const envFile = join(WEB, '.env');
 if (existsSync(envFile)) process.loadEnvFile(envFile);
@@ -16,7 +18,12 @@ if (!gemini.enabled) {
 console.log(`Đang thử mô hình ${gemini.model} ...`);
 const started = Date.now();
 try {
-  const out = await gemini.generateJson({ system: 'Chỉ trả JSON.', messages: [{ role: 'user', text: 'Trả về đúng JSON {"ok": true, "loi_chao": "một câu chào ngắn bằng tiếng Việt"}' }], maxOutputTokens: 100, temperature: 0 });
+  const out = await gemini.generateJson({
+    system: 'Chỉ trả JSON.',
+    messages: [{ role: 'user', text: 'Trả về đúng JSON {"ok": true, "loi_chao": "một câu chào ngắn bằng tiếng Việt"}' }],
+    maxOutputTokens: 100,
+    temperature: 0,
+  });
   console.log(`OK sau ${Date.now() - started} ms:`, JSON.stringify(out));
 } catch (error) {
   console.log(`LỖI (${error.code}${error.status ? `, HTTP ${error.status}` : ''}): ${error.message}`);

@@ -10,14 +10,14 @@
 // Cần TeX Live (latexmk, xelatex) và Chrome của Puppeteer (đã có trong cây phụ thuộc).
 
 import { execFileSync } from 'node:child_process';
-import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, symlinkSync, unlinkSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, symlinkSync, unlinkSync, writeFileSync } from 'node:fs';
 import { basename, join, relative } from 'node:path';
+
 import { DIRS } from '../paths.mjs';
 
 const { web, report, slides: slidesSrc, docs, shots, diagrams, submission: out } = DIRS;
 const sh = (cmd, args, opts = {}) => execFileSync(cmd, args, { stdio: 'inherit', ...opts });
 const step = (t) => console.log(`\n• ${t}`);
-const ARTIFACT = 'https://claude.ai/artifact/Lfou56JsGWoHD4huv6rJ4b';
 
 rmSync(out, { recursive: true, force: true });
 for (const d of ['1-bao-cao-pdf', '2-bao-cao-latex', '3-ma-nguon', '4-slides', '5-video']) mkdirSync(join(out, d), { recursive: true });
@@ -37,14 +37,14 @@ cpSync(report, join(tex, 'bao-cao'), {
 });
 cpSync(shots, join(tex, 'anh-chup'), { recursive: true, filter: skip() });
 cpSync(diagrams, join(tex, 'so-do'), { recursive: true, filter: skip() });
-// Trong bản làm việc báo cáo gọi ảnh ở tai-lieu/ và web/content/; trong gói nộp chúng nằm ngay cạnh thư mục bao-cao
+// Trong bản làm việc báo cáo gọi ảnh ở tai-lieu/ và web/docs/; trong gói nộp chúng nằm ngay cạnh thư mục bao-cao
 const rewrite = (dir) => {
   for (const name of readdirSync(dir)) {
     const p = join(dir, name);
     if (statSync(p).isDirectory()) rewrite(p);
     else if (/\.(tex|sty)$/.test(name)) {
       const s = readFileSync(p, 'utf8');
-      const t = s.replaceAll('../tai-lieu/anh-chup/', '../anh-chup/').replaceAll('../web/content/diagrams/', '../so-do/');
+      const t = s.replaceAll('../tai-lieu/anh-chup/', '../anh-chup/').replaceAll('../web/docs/diagrams/', '../so-do/');
       if (t !== s) writeFileSync(p, t);
     }
   }
@@ -83,7 +83,7 @@ for (const f of ['build', ...REPORTS.flatMap((n) => [`${n}.pdf`, `${n}.synctex.g
 // ── 3. Mã nguồn ───────────────────────────────────────────────────
 step('3-ma-nguon: sao chép web/, slides/ (mã dựng) và tai-lieu/');
 const code = join(out, '3-ma-nguon');
-const inData = (src) => relative(web, src).split('/').slice(0, 2).join('/') === 'server/data';
+const inData = (src) => relative(web, src).split('/').slice(0, 2).join('/') === 'database/data';
 cpSync(web, join(code, 'web'), { recursive: true, filter: (src) => clean()(src) && !inData(src) });
 // Slide: chỉ mã và tài nguyên, không lấy các tệp sinh ra (chúng nằm ở 4-slides)
 cpSync(slidesSrc, join(code, 'slides'), { recursive: true, filter: (src) => clean()(src) && !/\.(pdf|pptx)$/.test(src) && !['Ghi-chu-thuyet-trinh.md', 'Speaker-notes-EN.md'].includes(basename(src)) });
@@ -124,8 +124,8 @@ npm run start     # dựng bản tĩnh rồi phục vụ cả giao diện lẫn 
 - Khách hàng: nút người ở đầu trang (\`#/tai-khoan\`) để tạo tài khoản và đăng nhập; ưu đãi theo hạng và "Chào bạn mới" chỉ có khi đã đăng nhập.
 - Trang quản trị: \`#/quan-tri\`, mật khẩu mặc định \`lachtach-demo\` (chỉ để chạy thử; đặt biến môi trường \`ADMIN_PASSWORD\` khi đưa lên mạng). Nút "Nạp dữ liệu mẫu" trong Tổng quan tạo 90 ngày đơn hàng để dashboard có số liệu.
 - Trợ lý và gợi ý bằng lời dùng Gemini nếu có khóa: sao chép \`web/.env.example\` thành \`web/.env\`, điền \`GEMINI_API_KEY\` (khóa miễn phí ở https://aistudio.google.com/apikey), chạy \`npm run ai:check\` để thử. Không có khóa thì trợ lý trả lời bằng luật. **Gói nộp này không chứa khóa nào.**
-- Trợ lý trò chuyện: lịch sử chỉ lưu cho khách đã đăng nhập, theo tài khoản (giữ 30 ngày và 50 tin, đổi bằng \`CHAT_RETENTION_DAYS\`, \`CHAT_KEEP_MESSAGES\`; khách tự xóa được); khách chưa đăng nhập không được lưu gì. Việc dọn dữ liệu cũ chạy nền mỗi giờ (\`server/retention.js\`).
-- Cơ sở dữ liệu là một tệp SQLite tự tạo ở \`web/server/data/lachtach.db\` (đổi bằng \`DB_PATH\`). Lược đồ và danh sách API: \`tai-lieu/API.md\`, \`tai-lieu/ARCHITECTURE.md\`.
+- Trợ lý trò chuyện: lịch sử chỉ lưu cho khách đã đăng nhập, theo tài khoản (giữ 30 ngày và 50 tin, đổi bằng \`CHAT_RETENTION_DAYS\`, \`CHAT_KEEP_MESSAGES\`; khách tự xóa được); khách chưa đăng nhập không được lưu gì. Việc dọn dữ liệu cũ chạy nền mỗi giờ (\`backend/jobs/retention.js\`).
+- Cơ sở dữ liệu là một tệp SQLite tự tạo ở \`web/database/data/lachtach.db\` (đổi bằng \`DB_PATH\`). Lược đồ và danh sách API: \`web/api/README.md\`, \`tai-lieu/ARCHITECTURE.md\`.
 - Không có máy chủ (\`npm run dev:web\`) thì cửa hàng vẫn chạy ở chế độ trình duyệt (dữ liệu trong \`localStorage\`); khi đó gợi ý theo hành vi, chatbot, tài khoản, giá cá nhân hóa, chia sẻ và dashboard từ cơ sở dữ liệu sẽ tắt.
 - Các lệnh còn lại (xuất logo, dựng phông, chụp ảnh giao diện, dựng báo cáo và slide) ở \`web/README.md\`. Báo cáo, slide và ảnh chụp là các thư mục anh em của \`web/\` trong bản làm việc đầy đủ; trong gói này mã dựng slide ở \`slides/\`, còn mã LaTeX ở \`2-bao-cao-latex/\`.
 `,
@@ -156,7 +156,6 @@ writeFileSync(
 
 - **\`Slides-Lach-Tach.pptx\`** (tiếng Việt) và **\`Slides-Lach-Tach-EN.pptx\`** (tiếng Anh): bản PowerPoint sửa được (${deck.order.length} slide, 16:9). Chữ, bảng, ảnh và liên kết nguồn đều là đối tượng PowerPoint thật; cài các phông trong \`phong-chu/\` trước khi mở (xem \`phong-chu/README.md\`).
 - **\`Slides-Lach-Tach.pdf\`** và **\`Slides-Lach-Tach-EN.pdf\`**: bản PDF (${deck.order.length} trang, liên kết nguồn bấm được).
-- **Bản trực tuyến tiếng Việt** (trình chiếu, xuất PowerPoint hoặc PDF từ menu của trang): ${ARTIFACT}
 - \`Ghi-chu-thuyet-trinh.md\` (Việt) và \`Speaker-notes-EN.md\` (Anh): lời dẫn gợi ý cho từng slide.
 - \`nguon-slide/\` và \`nguon-slide-en/\`: tệp \`deck.json\` và HTML từng slide đúng như đã đăng.
 - Mã dựng slide: \`3-ma-nguon/slides/\` (\`build.mjs\`; số liệu lấy trực tiếp từ mô hình tài chính trong \`3-ma-nguon/web\`).

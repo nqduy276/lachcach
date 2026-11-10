@@ -1,0 +1,7 @@
+node_modules
+dist
+database/data
+docs
+frontend/public
+frontend/src/common/wordmark.generated.js
+package-lock.json

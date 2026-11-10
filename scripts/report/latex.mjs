@@ -54,7 +54,12 @@ export function inline(tokens = []) {
 
 // ── Bảng ─────────────────────────────────────────────────────────
 const NUMERIC = /^[−\-–+]?\d[\d.,]*(\s?(₫|%|tr|đ|đơn|điểm|ms|kB|px|ngày|tháng|năm|triệu|tỷ|g|ml|°C|USD|VND|M|×|: ?1))?$/;
-const plain = (cell) => cell.tokens.map((t) => t.text ?? t.raw ?? '').join('').replace(/\*\*/g, '').trim();
+const plain = (cell) =>
+  cell.tokens
+    .map((t) => t.text ?? t.raw ?? '')
+    .join('')
+    .replace(/\*\*/g, '')
+    .trim();
 
 /** Chọn kiểu cột cho từng cột: `r` cho số, `l` cho chữ ngắn, `X` (co giãn, có trọng số) cho chữ dài. */
 function columnPlan(header, rows) {
@@ -63,7 +68,12 @@ function columnPlan(header, rows) {
     const numeric = cells.length > 0 && cells.every((c) => NUMERIC.test(c));
     const longest = Math.max(plain(h).length * 0.8, ...cells.map((c) => c.length));
     const average = cells.length ? cells.reduce((a, c) => a + c.length, 0) / cells.length : 0;
-    const word = Math.max(0, ...plain(h).split(/\s+/).map((w) => w.length));
+    const word = Math.max(
+      0,
+      ...plain(h)
+        .split(/\s+/)
+        .map((w) => w.length),
+    );
     return { numeric, longest, average, word, head: plain(h).length };
   });
   // Cột có tiêu đề dài không đặt cố định, để tiêu đề được xuống dòng thay vì chiếm hết bề rộng của các cột chữ.

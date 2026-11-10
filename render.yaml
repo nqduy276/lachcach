@@ -1,0 +1,22 @@
+# Cấu hình Render: dịch vụ web chạy bằng Docker, kèm ổ đĩa bền cho cơ sở dữ liệu SQLite.
+# Dùng: tạo Blueprint từ kho mã này, rồi điền ADMIN_PASSWORD (dài ít nhất 12 ký tự) và PUBLIC_URL khi được hỏi.
+# Ổ đĩa bền cần gói trả phí của Render; gói miễn phí không giữ dữ liệu giữa các lần chạy lại.
+
+services:
+  - type: web
+    name: lach-tach
+    runtime: docker
+    healthCheckPath: /api/health
+    disk:
+      name: lachtach-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: STORE_MODE
+        value: live
+      - key: DB_PATH
+        value: /data/lachtach.db
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: PUBLIC_URL
+        sync: false

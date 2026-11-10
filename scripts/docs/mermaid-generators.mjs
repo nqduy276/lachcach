@@ -1,10 +1,10 @@
-// Sinh mã Mermaid và tài liệu workflow TỪ CHÍNH dữ liệu của ứng dụng (src/flows, src/domain/payment.js),
+// Sinh mã Mermaid và tài liệu workflow TỪ CHÍNH dữ liệu của ứng dụng (shared/flows, shared/domain/payment.js),
 // để sơ đồ luôn khớp với những gì demo chạy.
 
-import { sampleContext } from '../../src/domain/context.js';
-import { STATE_LABELS, TRANSITIONS } from '../../src/domain/payment.js';
-import { simulate } from '../../src/engine/player.js';
-import { getFlow } from '../../src/flows/index.js';
+import { sampleContext } from '#shared/domain/context.js';
+import { STATE_LABELS, TRANSITIONS } from '#shared/domain/payment.js';
+import { simulate } from '#shared/engine/player.js';
+import { getFlow } from '#shared/flows/index.js';
 
 // Câu trả lời của khách để đi hết đường thành công.
 export const HAPPY_ANSWERS = {
@@ -89,9 +89,9 @@ export async function buildWorkflowsMarkdown(methods) {
   const out = [
     '# Workflow của từng phương thức thanh toán',
     '',
-    '> Tài liệu này được SINH TỰ ĐỘNG từ `src/flows/*` bằng `npm run diagrams`. Đừng sửa tay: hãy sửa luồng trong mã nguồn rồi chạy lại.',
+    '> Tài liệu này được SINH TỰ ĐỘNG từ `shared/flows/*` bằng `npm run diagrams`. Đừng sửa tay: hãy sửa luồng trong mã nguồn rồi chạy lại.',
     '',
-    'Mỗi bảng là một đường đi từ lúc khách bấm "Thanh toán" đến lúc tiền về tài khoản cửa hàng. Sơ đồ tuần tự tương ứng nằm trong `content/diagrams/`.',
+    'Mỗi bảng là một đường đi từ lúc khách bấm "Thanh toán" đến lúc tiền về tài khoản cửa hàng. Sơ đồ tuần tự tương ứng nằm trong `docs/diagrams/`.',
     '',
   ];
 
