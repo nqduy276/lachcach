@@ -33,3 +33,13 @@ test('trang giao diện do máy chủ phục vụ có CSP, nosniff và HSTS khi 
     await t.close();
   }
 });
+
+test('vercel.json gửi cùng CSP với máy chủ cho các trang tĩnh, không chồng lên các đường dẫn do hàm trả lời', () => {
+  const config = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8'));
+  const rule = config.headers.find((h) => h.headers.some((x) => x.key === 'Content-Security-Policy'));
+  assert.equal(rule.headers.find((x) => x.key === 'Content-Security-Policy').value, PAGE_CSP);
+  const pages = new RegExp(`^${rule.source}$`);
+  for (const path of ['/', '/index.html', '/cach-hoat-dong.html', '/products/ca-phe-robusta-1.jpg']) assert.ok(pages.test(path), `${path} phải có CSP`);
+  for (const path of ['/api/health', '/share/ca-phe-robusta', '/san-pham/ca-phe-robusta', '/uploads/0123456789abcdef', '/sitemap.xml', '/robots.txt'])
+    assert.ok(!pages.test(path), `${path} do hàm trả lời, không thêm CSP chồng lên`);
+});
