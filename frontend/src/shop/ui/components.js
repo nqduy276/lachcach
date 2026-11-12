@@ -130,7 +130,7 @@ export function categoryChips(activeId, hrefFor) {
   );
 }
 
-// ── Thông báo nhanh ────────────────────────────────────────────────
+// Thông báo nhanh
 let host;
 export function toast(message, { action } = {}) {
   if (!host) {

@@ -7,6 +7,7 @@ import { join } from 'node:path';
 import test from 'node:test';
 
 import { runMaintenance } from '#backend/jobs/retention.js';
+import { PRODUCTS } from '#shared/data/catalog.js';
 
 import { CUSTOMER, IDENTITY, order, signup, start, startLive } from './helpers.js';
 
@@ -424,7 +425,7 @@ test('trang cho công cụ tìm kiếm: trang sản phẩm có dữ liệu có c
     assert.equal((await s.call('GET', '/san-pham/khong-co')).status, 404);
 
     const map = await s.call('GET', '/sitemap.xml');
-    assert.equal((map.text.match(/<url>/g) ?? []).length, 14); // trang chủ và 13 sản phẩm
+    assert.equal((map.text.match(/<url>/g) ?? []).length, PRODUCTS.length + 1); // trang chủ và từng sản phẩm
     const robots = await s.call('GET', '/robots.txt');
     assert.match(robots.text, /Disallow: \/api\//);
     assert.match(robots.text, /Sitemap: http:\/\/127\.0\.0\.1:\d+\/sitemap\.xml/);
@@ -469,6 +470,30 @@ test('cửa hàng mới chưa điền thông tin định danh thì chưa nhận 
     await s.call('PUT', '/api/admin/settings', IDENTITY, await s.adminHeaders());
     assert.equal((await s.call('GET', '/api/store')).json.ready, true);
     assert.equal((await s.call('POST', '/api/orders', order('ORD-DA-DIEN', { payment: { method: 'cod' } }))).status, 201);
+  } finally {
+    await s.close();
+  }
+});
+
+test('dashboard bán thật: COD và chuyển khoản được tính vào doanh thu khi đã thu tiền, không có phí cổng thanh toán', async () => {
+  const s = await startLive();
+  try {
+    const admin = await s.adminHeaders();
+    await s.call('PUT', '/api/admin/settings', BANK, admin);
+    await s.call('POST', '/api/orders', order('ORD-DASH01', { payment: { method: 'bank' } }));
+    await s.call('POST', '/api/orders', order('ORD-DASH02'));
+    await s.call('POST', '/api/orders', order('ORD-DASH03'));
+    const act = (id, action) => s.call('PATCH', `/api/admin/orders/${id}`, { action }, admin);
+    await act('ORD-DASH01', 'capture');
+    await act('ORD-DASH02', 'ship');
+    await act('ORD-DASH02', 'deliver');
+
+    const res = await s.call('GET', '/api/admin/analytics?days=7', undefined, admin);
+    assert.equal(res.status, 200, res.text);
+    assert.equal(res.json.orders, 2); // đơn ORD-DASH03 chưa thu tiền
+    assert.equal(res.json.feesVnd, 0);
+    assert.deepEqual(Object.keys(res.json.byMethod).sort(), ['bank', 'cod']);
+    assert.equal((await s.call('POST', '/api/admin/demo', {}, admin)).status, 409); // không nạp đơn giả vào cửa hàng thật
   } finally {
     await s.close();
   }

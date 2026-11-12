@@ -26,7 +26,7 @@ const root = DIRS.web;
 const outDirFor = (lang) => join(DIRS.report, lang === 'en' ? 'du-lieu-en' : 'du-lieu');
 mkdirSync(outDirFor('vi'), { recursive: true });
 
-// ── Giả định ──────────────────────────────────────────────────────
+// Giả định
 export const ASSUMPTIONS = {
   packagingPerOrder: 8_000, // túi, hộp, băng keo, tem, thiệp
   carrierDomestic: 28_000, // phí đơn vị vận chuyển trả cho một đơn nội địa (cửa hàng trả, khách trả phí giao riêng)
@@ -89,7 +89,7 @@ export const STARTUP = [
   { label: 'Dự phòng', labelEn: 'Contingency', vnd: 15_000_000 },
 ];
 
-// ── Đơn vị kinh tế trên một đơn ───────────────────────────────────
+// Đơn vị kinh tế trên một đơn
 export function unitEconomics() {
   const { orders } = sampleData({ products: PRODUCTS, today: new Date(2026, 9, 5) });
   const byId = Object.fromEntries(PRODUCTS.map((p) => [p.id, p]));
@@ -118,7 +118,7 @@ export function unitEconomics() {
   };
 }
 
-// ── Dự báo ────────────────────────────────────────────────────────
+// Dự báo
 // `holdCosts`: kịch bản thận trọng giữ nguyên chi phí năm 1 (đóng băng tuyển dụng và tăng ngân sách) vì doanh thu chưa đạt.
 const SCENARIOS = {
   conservative: { label: 'Thận trọng', labelEn: 'Conservative', organicGrowth: 0.1, crFactor: 0.75, later: [0.04, 0.015], holdCosts: true },
@@ -168,7 +168,7 @@ export function project(scenarioKey, ue = unitEconomics()) {
   return { key: scenarioKey, label: s.label, labelEn: s.labelEn, months, yearly, bep, payback };
 }
 
-// ── Bảng (viết dạng Markdown rồi chuyển sang LaTeX bằng scripts/report/latex.mjs) ────────────────────────────────────────────────
+// Bảng (viết dạng Markdown rồi chuyển sang LaTeX bằng scripts/report/latex.mjs)
 // Mỗi chuỗi viết dạng t('tiếng Việt', 'English') để cùng một mô hình sinh ra bảng cho báo cáo tiếng Việt và tiếng Anh.
 const CATEGORY_EN = { 'ca-phe': 'Coffee', tra: 'Tea', 'dung-cu': 'Brewing tools', qua: 'Gift boxes' };
 const METHOD_EN = { card: 'Visa / Mastercard card', paypal: 'PayPal', wallet: 'Apple Pay / Google Pay', vietqr: 'VietQR (instant bank transfer)' };

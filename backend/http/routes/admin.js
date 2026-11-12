@@ -12,8 +12,8 @@ import { HttpError } from '../core.js';
 import { productInput } from '../product-input.js';
 import { clean } from '../validate.js';
 
-export function registerAdminRoutes({ route, db, now, auth }) {
-  // ── Quản trị ─────────────────────────────────────────────────────
+export function registerAdminRoutes({ route, db, now, auth, config }) {
+  // Quản trị
   route('POST', '/api/admin/login', ({ body }) => auth.login(body.password), { bucket: 'login', max: 8 });
   route(
     'POST',
@@ -80,6 +80,14 @@ export function registerAdminRoutes({ route, db, now, auth }) {
     { admin: true },
   );
 
-  route('POST', '/api/admin/demo', () => seedDemo(db, { today: now() }), { admin: true });
+  route(
+    'POST',
+    '/api/admin/demo',
+    () => {
+      if (config.live) throw new HttpError(409, 'live_mode', 'Cửa hàng đang bán thật, không nạp dữ liệu mẫu');
+      return seedDemo(db, { today: now() });
+    },
+    { admin: true },
+  );
   route('DELETE', '/api/admin/demo', () => clearDemo(db), { admin: true });
 }

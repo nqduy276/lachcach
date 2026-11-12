@@ -34,6 +34,17 @@ test('nạp danh mục: ảnh do quản trị đặt không bị ghi đè', () =
   assert.deepEqual(getProduct(db, 'tra-sen').photos, mine);
 });
 
+test('nạp danh mục: ảnh đóng gói sẵn đã đổi thì được thay mới, ảnh quản trị tải lên vẫn đứng đầu', () => {
+  const db = openDb(':memory:');
+  seedProducts(db, PRODUCTS);
+  const sen = PRODUCTS.find((p) => p.id === 'tra-sen');
+  const mine = { src: '/uploads/0123456789abcdef', alt: 'ảnh của tôi' };
+  saveProduct(db, { ...getProduct(db, 'tra-sen'), photos: [mine, { src: 'products/da-xoa.jpg', alt: 'ảnh cũ' }] });
+
+  seedProducts(db, PRODUCTS);
+  assert.deepEqual(getProduct(db, 'tra-sen').photos, [mine, ...sen.photos]);
+});
+
 test('dữ liệu mẫu: đánh giá mẫu mang cờ sample, hiện điểm trên danh sách, và xóa sạch cùng dữ liệu mẫu', async () => {
   const s = await start();
   try {

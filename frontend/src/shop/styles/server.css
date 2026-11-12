@@ -1,7 +1,7 @@
 /* Tính năng cần máy chủ: trợ lý trò chuyện, thanh chia sẻ, giải thích ưu đãi cá nhân, khối giới thiệu bạn bè, đăng nhập quản trị.
    Cùng ngôn ngữ "tem giấy": viền mực, lớp màu đất nung in lệch phía sau. */
 
-/* ── Trợ lý trò chuyện ─────────────────────────────────────────── */
+/* Trợ lý trò chuyện */
 .chat-toggle {
   position: fixed;
   right: max(1rem, env(safe-area-inset-right));
@@ -183,7 +183,7 @@
   outline-offset: 1px;
 }
 
-/* ── Chia sẻ và gợi ý mua kèm ──────────────────────────────────── */
+/* Chia sẻ và gợi ý mua kèm */
 .share-bar {
   display: flex;
   flex-wrap: wrap;
@@ -220,7 +220,7 @@
   align-content: start;
 }
 
-/* ── Ưu đãi dành riêng ─────────────────────────────────────────── */
+/* Ưu đãi dành riêng */
 .personal-note {
   margin-top: 0.9rem;
   padding: 0.7rem 0.9rem;
@@ -252,7 +252,7 @@
   margin-top: 0.8rem;
 }
 
-/* ── Đăng nhập quản trị ────────────────────────────────────────── */
+/* Đăng nhập quản trị */
 .admin-gate {
   margin-bottom: 1rem;
 }
@@ -292,7 +292,7 @@
   }
 }
 
-/* ── Tài khoản khách ───────────────────────────────────────────── */
+/* Tài khoản khách */
 .account-link {
   position: relative;
   display: none;

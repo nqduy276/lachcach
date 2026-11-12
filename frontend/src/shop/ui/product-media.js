@@ -1,7 +1,6 @@
-// Ảnh sản phẩm: lấy đường dẫn an toàn, ô ảnh có thể thay bằng hình minh họa, thư viện ảnh nhỏ ở trang chi tiết, dòng ghi nguồn và sao đánh giá.
+// Ảnh sản phẩm: lấy đường dẫn an toàn, ô ảnh, thư viện ảnh nhỏ ở trang chi tiết, dòng ghi nguồn và sao đánh giá.
 
-import { fromHtml, h, svg } from '../../common/dom.js';
-import { artSvg } from '../art/art.js';
+import { h, svg } from '../../common/dom.js';
 import { api } from '../state/api.js';
 
 /** Chỉ nhận ảnh đã tải lên máy chủ hoặc ảnh đóng gói sẵn trong thư mục products; máy chủ kiểm tra cùng quy tắc này khi lưu. */
@@ -32,32 +31,28 @@ export function tilePhoto(product, photo, { eager = false } = {}) {
 }
 
 /**
- * Thư viện ảnh ở trang chi tiết: các ảnh thật cộng hình minh họa của thương hiệu. Bấm ảnh nhỏ thì ô lớn (`tile`) đổi theo,
- * giữ nguyên chính phần tử `tile` vì hiệu ứng nghiêng và bay vào giỏ đang bám vào nó.
+ * Thư viện ảnh ở trang chi tiết. Bấm ảnh nhỏ thì ô lớn (`tile`) đổi theo, giữ nguyên chính phần tử `tile`
+ * vì hiệu ứng nghiêng và bay vào giỏ đang bám vào nó. Sản phẩm chỉ có một ảnh thì không hiện dải ảnh nhỏ.
  */
 export function gallery(product, tile) {
   const photos = productPhotos(product);
   if (!photos.length) return null;
   const credit = h('div', { class: 'gallery-credit' });
-  const items = [...photos.map((photo) => ({ photo })), { art: true }];
-  const buttons = items.map((item, i) =>
+  const buttons = photos.map((photo, i) =>
     h(
       'button',
-      { type: 'button', class: 'thumb', 'aria-label': item.art ? 'Hình minh họa bao bì' : `Ảnh ${i + 1} của ${photos.length}`, onClick: () => show(i) },
-      item.photo
-        ? h('img', { src: photoUrl(item.photo.src), alt: '', loading: 'lazy', decoding: 'async', draggable: false })
-        : h('span', { class: 'thumb-art' }, fromHtml(artSvg(product.art, ''))),
+      { type: 'button', class: 'thumb', 'aria-label': `Ảnh ${i + 1} của ${photos.length}`, onClick: () => show(i) },
+      h('img', { src: photoUrl(photo.src), alt: '', loading: 'lazy', decoding: 'async', draggable: false }),
     ),
   );
   function show(i) {
-    const item = items[i];
-    tile.classList.toggle('has-photo', Boolean(item.photo));
-    tile.replaceChildren(item.photo ? tilePhoto(product, item.photo, { eager: true }) : fromHtml(artSvg(product.art, product.name)));
+    tile.classList.add('has-photo');
+    tile.replaceChildren(tilePhoto(product, photos[i], { eager: true }));
     buttons.forEach((b, n) => b.setAttribute('aria-pressed', String(n === i)));
-    credit.replaceChildren(...[item.photo && photoCredit(item.photo)].filter(Boolean));
+    credit.replaceChildren(...[photoCredit(photos[i])].filter(Boolean));
   }
   show(0);
-  return h('div', { class: 'gallery' }, h('div', { class: 'thumbs', role: 'group', 'aria-label': 'Ảnh sản phẩm' }, buttons), credit);
+  return h('div', { class: 'gallery' }, photos.length > 1 && h('div', { class: 'thumbs', role: 'group', 'aria-label': 'Ảnh sản phẩm' }, buttons), credit);
 }
 
 const STAR = 'M12 2.6l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.4l-5.9 3.3 1.3-6.6L2.5 9.5l6.6-.8z';

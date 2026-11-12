@@ -20,7 +20,7 @@ import { qtyStepper } from './components.js';
 import { icon } from './icons.js';
 import { photoUrl, productPhotos } from './product-media.js';
 
-// ── Logo: hạt cà phê mang nửa chiếc lá, chữ Lách Tách ──────────────
+// Logo: hạt cà phê mang nửa chiếc lá, chữ Lách Tách
 export function logo() {
   const mark = h('span', { class: 'logo-mark' });
   mark.innerHTML = markSvg({ size: 44 });
@@ -29,7 +29,7 @@ export function logo() {
   return h('a', { class: 'logo', href: '#/', 'aria-label': `${STORE.name}, về trang chủ` }, mark, word);
 }
 
-// ── Thanh trên cùng ───────────────────────────────────────────────
+// Thanh trên cùng
 function topbar() {
   const note = h('p', { class: 'topbar-note' });
   const paint = () => {
@@ -45,7 +45,7 @@ function topbar() {
   );
 }
 
-// ── Tìm kiếm có gợi ý ─────────────────────────────────────────────
+// Tìm kiếm có gợi ý
 function searchBox() {
   const input = h('input', {
     type: 'search',
@@ -119,7 +119,7 @@ function searchBox() {
   return form;
 }
 
-// ── Ngăn kéo giỏ hàng ─────────────────────────────────────────────
+// Ngăn kéo giỏ hàng
 const drawer = h('dialog', { class: 'drawer', 'aria-label': 'Giỏ hàng' });
 const drawerBody = h('div', { class: 'drawer-body' });
 drawer.append(drawerBody);
@@ -229,7 +229,7 @@ export function openDrawer() {
   if (!drawer.open) drawer.showModal();
 }
 
-// ── Đầu trang ─────────────────────────────────────────────────────
+// Đầu trang
 const NAV = [
   ['Cà phê', '#/cua-hang?cat=ca-phe', 'bean'],
   ['Trà', '#/cua-hang?cat=tra', 'leaf'],
@@ -325,7 +325,7 @@ function header() {
   return headerEl;
 }
 
-// ── Chân trang ────────────────────────────────────────────────────
+// Chân trang
 const link = (label, href) => h('li', null, h('a', { href }, label));
 const social = (profile) =>
   [

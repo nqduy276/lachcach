@@ -1,8 +1,8 @@
 // Vòng đời đơn hàng ở chế độ bán thật (thanh toán khi nhận hàng và chuyển khoản), do chủ cửa hàng điều khiển ở khu quản trị:
 //
-//   đặt hàng ──► (chuyển khoản) nhận được tiền ──► giao cho vận chuyển (mã vận đơn) ──► đã giao
+// đặt hàng ► (chuyển khoản) nhận được tiền ► giao cho vận chuyển (mã vận đơn) ► đã giao
 //        │                                              ▲
-//        └────────────── (COD) giao hàng, thu tiền ─────┘ khi giao thì thu tiền và quyết toán
+// └ (COD) giao hàng, thu tiền ┘ khi giao thì thu tiền và quyết toán
 //   Hủy: trước khi giao. Hủy trả lại tồn kho; đơn đã nhận tiền được đánh dấu cần hoàn tiền thủ công.
 //   Đơn chuyển khoản không thấy tiền sau ORDER_EXPIRE_HOURS giờ thì tự hủy (expireUnpaidOrders).
 //

@@ -1,4 +1,4 @@
-/* ── Lưới sản phẩm và ô sản phẩm ───────────────────────────────── */
+/* Lưới sản phẩm và ô sản phẩm */
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr));
@@ -174,7 +174,7 @@
   --spot: var(--honey);
 }
 
-/* ── Trang cửa hàng ────────────────────────────────────────────── */
+/* Trang cửa hàng */
 .catalog {
   padding-block: 2.5rem 1rem;
 }
@@ -283,7 +283,7 @@
   padding-block: 6rem;
 }
 
-/* ── Trang sản phẩm ────────────────────────────────────────────── */
+/* Trang sản phẩm */
 .product {
   padding-block: 1.5rem 1rem;
 }
@@ -497,7 +497,7 @@
   color: var(--ink);
 }
 
-/* ── Nhãn thông tin trên gói: vùng trồng, mức rang, gu, mùi vị ──── */
+/* Nhãn thông tin trên gói: vùng trồng, mức rang, gu, mùi vị */
 .label-card {
   display: grid;
   gap: 1rem;
@@ -654,7 +654,7 @@
   margin: 0;
 }
 
-/* ── Công thức pha ─────────────────────────────────────────────── */
+/* Công thức pha */
 .how {
   display: grid;
   gap: 1.25rem;

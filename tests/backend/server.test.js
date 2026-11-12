@@ -6,10 +6,11 @@ import { join } from 'node:path';
 import test from 'node:test';
 
 import { createApp } from '#backend/app.js';
-import { fold, parseTaste } from '#backend/services/chatbot.js';
+import { fold, parseTaste } from '#backend/services/taste-text.js';
 import { quote, tierFor } from '#backend/services/pricing.js';
 import { openDb } from '#database/connection.js';
 import { customerByEmail } from '#database/repositories/index.js';
+import { PRODUCTS } from '#shared/data/catalog.js';
 
 const CUSTOMER = { email: 'Minh.Anh@Example.com', fullName: 'Nguyễn Minh Anh', phone: '0901234567', address: '25 Lê Lợi, Quận 1', city: 'TP. Hồ Chí Minh' };
 const PAID = { method: 'card', state: 'AUTHORIZED', last4: '4242' };
@@ -59,9 +60,9 @@ test('sức khỏe và danh mục: không lộ giá vốn, sản phẩm lấy t�
   try {
     const health = await s.call('GET', '/api/health');
     assert.equal(health.json.ok, true);
-    assert.equal(health.json.products, 13);
+    assert.equal(health.json.products, PRODUCTS.length);
     const list = await s.call('GET', '/api/products');
-    assert.equal(list.json.products.length, 13);
+    assert.equal(list.json.products.length, PRODUCTS.length);
     assert.ok(list.json.products.every((p) => !('costVnd' in p)));
     assert.equal(health.headers.get('x-content-type-options'), 'nosniff');
     assert.equal((await s.call('GET', '/api/products/khong-co')).status, 404);
@@ -436,7 +437,7 @@ test('gợi ý: món hay mua kèm lấy từ đơn thật khi đủ dữ liệu,
 
 test('trợ lý: hiểu tiếng Việt có và không dấu, gợi ý theo gu, báo phí giao, tra đơn đúng chủ, chuyển người thật', async () => {
   assert.equal(fold('Cà phê ĐẬM, đắng'), 'ca phe dam, dang');
-  assert.deepEqual(parseTaste(fold('ca phe dam duoi 200k')), { kind: 'ca-phe', body: 5, maxPriceVnd: 200000 });
+  assert.deepEqual(parseTaste('cà phê đậm dưới 200k'), { kind: 'ca-phe', body: 5, maxPriceVnd: 200000 });
 
   const s = await start();
   try {
@@ -594,7 +595,7 @@ test('mạng xã hội: trang chia sẻ có thẻ Open Graph, thoát ký tự HT
     assert.equal(page.status, 200);
     assert.match(page.text, /property="og:title" content="Robusta Buôn Ma Thuột · Lách Tách"/);
     // Ảnh xem trước là ảnh đầu của sản phẩm; sản phẩm chưa có ảnh thì dùng ảnh thương hiệu (tệp có thật trong public/brand).
-    assert.match(page.text, /og:image" content="https:\/\/lachtach\.example\/products\/ca-phe-robusta-1\.jpg"/);
+    assert.ok(page.text.includes(`og:image" content="https://lachtach.example/${PRODUCTS.find((p) => p.id === 'ca-phe-robusta').photos[0].src}"`));
     assert.ok(existsSync(new URL('../../frontend/public/brand/og-lach-tach.png', import.meta.url)));
     assert.match(page.text, /#\/san-pham\/ca-phe-robusta\?ref=LT-ABC234/);
     // Mã giới thiệu sai định dạng bị bỏ, không thể chèn mã vào trang.
@@ -610,10 +611,10 @@ test('mạng xã hội: trang chia sẻ có thẻ Open Graph, thoát ký tự HT
 
     const csv = await s.call('GET', '/api/feeds/facebook.csv');
     assert.match(csv.headers.get('content-type'), /text\/csv/);
-    assert.equal(csv.text.trim().split('\r\n').length, 14); // tiêu đề + 13 sản phẩm
+    assert.equal(csv.text.trim().split('\r\n').length, PRODUCTS.length + 1); // tiêu đề và từng sản phẩm
     assert.match(csv.text, /"in stock","new","\d+ VND","https:\/\/lachtach\.example\/share\//);
     const json = await s.call('GET', '/api/feeds/products.json');
-    assert.equal(json.json.items.length, 13);
+    assert.equal(json.json.items.length, PRODUCTS.length);
 
     assert.equal((await s.call('POST', '/api/share', { productId: 'ca-phe-robusta', channel: 'facebook' })).status, 200);
     assert.equal((await s.call('POST', '/api/share', { productId: 'khong-co', channel: 'facebook' })).status, 404);

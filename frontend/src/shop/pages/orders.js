@@ -96,7 +96,7 @@ function methodLine(order) {
   return METHODS[method]?.name ?? method;
 }
 
-// ── Danh sách ─────────────────────────────────────────────────────
+// Danh sách
 function mountList(root) {
   const holder = h('section', { class: 'wrap orders' });
   root.append(holder);
@@ -137,7 +137,7 @@ function mountList(root) {
   );
 }
 
-// ── Chi tiết ──────────────────────────────────────────────────────
+// Chi tiết
 function timeline(current) {
   const idx = FULFILLMENT.indexOf(current);
   const labels = ['Đã đặt hàng', 'Đang chuẩn bị', 'Đã giao vận', 'Đã giao'];

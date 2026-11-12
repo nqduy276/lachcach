@@ -24,7 +24,7 @@ export const cardFlow = {
     const { ids, risk, card, amount, network, behaviour, fees } = ctx;
     const s = [];
 
-    // ── Chuẩn bị ──────────────────────────────────────────────
+    // Chuẩn bị
     s.push(
       step('create-order', 'prepare', 'buyer', 'merchant', 'Bấm "Thanh toán"', {
         why: 'Website tạo đơn hàng và xác định số tiền cần thu. Đến đây chưa có giao dịch thanh toán nào tồn tại.',
@@ -80,7 +80,7 @@ export const cardFlow = {
       return s;
     }
 
-    // ── Xác thực 3-D Secure ───────────────────────────────────
+    // Xác thực 3-D Secure
     s.push(
       step('3ds-areq', 'authenticate', 'psp', 'network', 'Gửi yêu cầu xác thực 3-D Secure (AReq)', {
         why: 'PSP gửi cho Directory Server của mạng thẻ thông tin thiết bị, email, địa chỉ và số tiền. Directory Server định tuyến tới máy chủ xác thực (ACS) của đúng ngân hàng phát hành.',
@@ -159,7 +159,7 @@ export const cardFlow = {
       );
     }
 
-    // ── Ủy quyền ───────────────────────────────────────────────
+    // Ủy quyền
     s.push(
       step('auth-request', 'authorize', 'psp', 'acquirer', 'Yêu cầu ủy quyền kèm bằng chứng 3DS', {
         why: 'PSP chuyển yêu cầu cho ngân hàng thanh toán (acquirer), nơi cửa hàng mở tài khoản merchant. CAVV đi kèm để ngân hàng phát hành biết khách đã được xác thực.',
@@ -263,7 +263,7 @@ export const cardFlow = {
         payload: { order_id: ctx.orderId, status: 'paid_pending_shipment' },
       }),
 
-      // ── Capture ──────────────────────────────────────────────
+      // Capture
       step('capture', 'capture', 'merchant', 'psp', 'Đã giao hàng: yêu cầu capture', {
         event: 'capture',
         why: 'Cửa hàng chỉ thu tiền khi đã giao hàng. Nếu hủy đơn, cửa hàng gọi "void" và khoản giữ chỗ được nhả ra. Khoản ủy quyền không giữ mãi được: thường hết hạn sau vài ngày đến khoảng một tuần, tùy mạng thẻ.',
@@ -274,7 +274,7 @@ export const cardFlow = {
         payload: { batch_id: ids.batchId, transactions: 1, total: ctx.amountText },
       }),
 
-      // ── Clearing & settlement ─────────────────────────────────
+      // Clearing & settlement
       step('clearing', 'settle', 'acquirer', 'network', 'Clearing: gửi lô giao dịch đã capture', {
         why: 'Clearing là bước đối chiếu: acquirer báo cho mạng thẻ những giao dịch đã capture. Chưa có tiền nào di chuyển.',
         payload: { batch_id: ids.batchId, transactions: 1, gross: vnd(ctx.settle.minor) },

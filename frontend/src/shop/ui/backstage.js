@@ -23,7 +23,7 @@ const TABS = [
   ['order', 'Đơn hàng'],
 ];
 
-// ── Thẻ "Kịch bản" ────────────────────────────────────────────────
+// Thẻ "Kịch bản"
 function scenarioTab() {
   const options = SCENARIOS.map((s) => {
     const input = h('input', { type: 'radio', name: 'bs-scenario', value: s.id, onChange: () => backstage.setScenario(s.id) });
@@ -79,7 +79,7 @@ function scenarioTab() {
   };
 }
 
-// ── Thẻ "Nhật ký" ─────────────────────────────────────────────────
+// Thẻ "Nhật ký"
 const STATUS_LABELS = { running: 'Đang chạy', done: 'Hoàn tất phần của khách', failed: 'Không thành công' };
 
 function logTab() {
@@ -151,7 +151,7 @@ function logTab() {
   };
 }
 
-// ── Thẻ "Đơn hàng" ────────────────────────────────────────────────
+// Thẻ "Đơn hàng"
 function currentOrder() {
   const id = /^#\/don-hang\/([^/?]+)/.exec(location.hash)?.[1];
   const { orders } = store.get();
@@ -229,7 +229,7 @@ function orderTab() {
   };
 }
 
-// ── Khung ─────────────────────────────────────────────────────────
+// Khung
 export function mountBackstage(parent) {
   const toggle = h(
     'button',

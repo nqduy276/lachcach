@@ -24,7 +24,7 @@ let counter = 0;
 const f = (n) => Number(n.toFixed(2));
 const pt = (p) => `${f(p[0])} ${f(p[1])}`;
 
-// ── Hình học (hệ trục của hình giọt, gốc ở giữa, y hướng xuống, chưa xoay) ─────────────────────────────────────────
+// Hình học (hệ trục của hình giọt, gốc ở giữa, y hướng xuống, chưa xoay)
 const bez = (a, b, c, d, t) => {
   const m = 1 - t;
   return [

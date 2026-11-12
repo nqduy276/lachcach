@@ -6,7 +6,7 @@ export const prefersReducedMotion = () => reduceQuery.matches;
 
 const REVEAL = '.card, .cat-tile, .section-head, .story-steps li, .brew-tile, .gift-tile, .promise li, .values li, .order-card, .related h2, .brew-card';
 
-// ── Hiện dần khi cuộn tới ─────────────────────────────────────────
+// Hiện dần khi cuộn tới
 let observer;
 
 /** Đánh dấu các khối ở dưới màn hình để chúng hiện dần khi cuộn tới. Khối đã nhìn thấy sẵn thì giữ nguyên. */
@@ -38,7 +38,7 @@ export function revealWithin(root) {
   }
 }
 
-// ── Con trỏ: nghiêng ô sản phẩm, ánh sáng trên nút, hero trôi theo chuột ─
+// Con trỏ: nghiêng ô sản phẩm, ánh sáng trên nút, hero trôi theo chuột ─
 let frame = 0;
 let lastEvent = null;
 let activeTile = null;
@@ -129,7 +129,7 @@ function onLeaveWindow() {
   activeHero = null;
 }
 
-// ── Thanh tiến độ cuộn ────────────────────────────────────────────
+// Thanh tiến độ cuộn
 function initScrollProgress() {
   const header = document.querySelector('.site-header');
   if (!header) return;
@@ -160,7 +160,7 @@ function initScrollProgress() {
   update();
 }
 
-// ── Mực loang khi bấm nút (như giọt mực đóng dấu), và chuyển trang loang ra từ chỗ vừa bấm ──
+// Mực loang khi bấm nút (như giọt mực đóng dấu), và chuyển trang loang ra từ chỗ vừa bấm
 function initInk() {
   document.addEventListener(
     'pointerdown',
@@ -186,7 +186,7 @@ function initInk() {
   );
 }
 
-// ── Số đếm lên khi hiện ra (dashboard) ────────────────────────────
+// Số đếm lên khi hiện ra (dashboard)
 let countObserver;
 function animateNumber(el) {
   const text = el.textContent;
@@ -223,7 +223,7 @@ export function countUpWithin(root) {
   for (const el of root.querySelectorAll('.kpi-value, [data-count]')) countObserver.observe(el);
 }
 
-// ── Chuyển trang: ô sản phẩm bay thành ảnh lớn ở trang chi tiết ───
+// Chuyển trang: ô sản phẩm bay thành ảnh lớn ở trang chi tiết
 function initSharedElement() {
   document.addEventListener(
     'click',
@@ -293,7 +293,7 @@ export async function withTransition(update) {
   }
 }
 
-// ── Hình bay vào giỏ ──────────────────────────────────────────────
+// Hình bay vào giỏ
 /** Nhân đôi ô sản phẩm, cho bay theo đường cong tới biểu tượng giỏ rồi thu nhỏ. Trả về Promise khi hạ cánh. */
 export function flyToCart(tile) {
   const cart = document.querySelector('.cart-btn');
@@ -321,7 +321,7 @@ export function flyToCart(tile) {
   return animation.finished.catch(() => {}).finally(() => clone.remove());
 }
 
-// ── Tim bắn ra khi bấm yêu thích ──────────────────────────────────
+// Tim bắn ra khi bấm yêu thích
 export function burstHearts(button) {
   if (prefersReducedMotion() || !button.animate) return;
   for (let i = 0; i < 9; i++) {
@@ -345,7 +345,7 @@ export function burstHearts(button) {
   }
 }
 
-// ── Hạt cà phê bắn ra từ giỏ khi hình sản phẩm hạ cánh ────────────
+// Hạt cà phê bắn ra từ giỏ khi hình sản phẩm hạ cánh
 export function burstBeans(target) {
   if (!target || prefersReducedMotion() || !target.animate) return;
   const r = target.getBoundingClientRect();

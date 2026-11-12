@@ -78,6 +78,7 @@ export async function mountChat(app) {
       if (answer.source === 'gemini') msg.classList.add('is-ai');
       const cards = addCards(answer.cards ?? []);
       if (cards) msg.append(cards);
+      if (answer.handoff) msg.append(h('a', { class: 'btn btn-quiet btn-small', href: '#/lien-he', onClick: hide }, 'Gửi tin nhắn cho nhân viên'));
       log.append(msg);
       setChips(answer.suggestions ?? START);
     } catch (error) {

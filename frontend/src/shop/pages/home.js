@@ -4,7 +4,7 @@ import { BREWS } from '#shared/data/taste.js';
 
 import { fromHtml, h } from '../../common/dom.js';
 import { artSvg } from '../art/art.js';
-import { coffeeBranch, stampSeal, teaSprig } from '../art/flora.js';
+import { stampSeal } from '../art/stamp.js';
 import { productById, products } from '../state/catalog-store.js';
 import { productArt, productCard, toast } from '../ui/components.js';
 import { icon } from '../ui/icons.js';
@@ -19,93 +19,35 @@ const dayMonth = (sep) => {
 const head = (eyebrow, title, lead) =>
   h('header', { class: 'section-head' }, eyebrow && h('p', { class: 'eyebrow' }, eyebrow), h('h2', null, ...title), lead && h('p', null, lead));
 
-// ── Hero chia hai vùng: Cà phê (tờ giấy kraft) và Trà (tờ giấy lá) gặp nhau ở đường rãnh của hạt cà phê ──
-// Nửa Trà được cắt bằng mặt nạ có đường cong chữ S; con trỏ lệch về phía nào thì nửa đó nở rộng ra một chút.
-const BEAN_SPOTS = [
-  [5, 16, 30],
-  [12, 74, 22],
-  [34, 10, 24],
-  [40, 84, 26],
-];
-const LEAF_SPOTS = [
-  [62, 12, 30],
-  [88, 70, 22],
-  [70, 86, 24],
-  [94, 18, 26],
-];
-
-function particles(kind, spots) {
-  return h(
-    'div',
-    { class: 'hero-pts', 'aria-hidden': 'true' },
-    spots.map(([x, y, size], i) => {
-      const el = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-      el.setAttribute('viewBox', '0 0 24 24');
-      el.setAttribute('class', `hero-pt hero-pt-${kind}`);
-      el.setAttribute('style', `--x:${x}%;--y:${y}%;--s:${size}px;--r:${(i * 47) % 360}deg;--d:${9 + (i % 4) * 2.5}s;--dl:${-i * 1.7}s`);
-      const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
-      use.setAttribute('href', `#bd-${kind}`);
-      el.append(use);
-      return el;
-    }),
-  );
-}
-
-function heroArt(id, cls) {
-  const product = productById(id);
-  const link = h('a', { class: `hero-art ${cls}`, href: `#/san-pham/${id}`, 'aria-label': product.name });
-  link.append(fromHtml(artSvg(product.art, '', { floor: false })));
-  return link;
-}
-
+// Hero chia hai nửa bằng ảnh: Cà phê bên trái, Trà bên phải, gặp nhau ở đường cong chữ S.
+// Con trỏ lệch về nửa nào thì nửa đó nở rộng ra một chút.
 const CROP = `<svg class="hero-crop" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="12" cy="12" r="5.600"/><path d="M12 1v22M1 12h22"/></g></svg>`;
 
-function hero() {
-  const dateText = dayMonth('.');
-  const hat = h(
+const half = (cls, word, sub, href, label) =>
+  h(
     'div',
-    { class: 'hero-layer hero-hat' },
-    particles('bean', BEAN_SPOTS),
-    h('div', { class: 'hs hs-branch hs-coffee', style: { '--k': '-12px' } }, fromHtml(coffeeBranch())),
+    { class: `hero-layer ${cls}` },
     h(
       'div',
       { class: 'hero-pane' },
       h(
         'div',
         { class: 'hero-text' },
-        h('p', { class: 'hero-word', 'aria-hidden': 'true' }, 'Cà phê'),
-        h('p', { class: 'hero-sub' }, 'Cà phê Robusta và Arabica, rang mộc theo mẻ nhỏ. Mỗi gói in rõ ngày rang.'),
-        h('a', { class: 'btn btn-primary btn-lg btn-magnetic', href: '#/cua-hang?cat=ca-phe' }, 'Chọn cà phê', icon('arrow', { size: 18 })),
-      ),
-      heroArt('ca-phe-robusta', 'hs hs-bag'),
-    ),
-  );
-  const la = h(
-    'div',
-    { class: 'hero-layer hero-la' },
-    particles('leaf', LEAF_SPOTS),
-    h('div', { class: 'hs hs-branch hs-tea', style: { '--k': '14px' } }, fromHtml(teaSprig())),
-    h(
-      'div',
-      { class: 'hero-pane' },
-      heroArt('tra-o-long', 'hs hs-tin'),
-      h(
-        'div',
-        { class: 'hero-text' },
-        h('p', { class: 'hero-word', 'aria-hidden': 'true' }, 'Trà'),
-        h('p', { class: 'hero-sub' }, 'Ô long, shan tuyết, trà xanh. Sao tay, đóng hộp kín, giao tươi trong 48 giờ.'),
-        h('a', { class: 'btn btn-primary btn-lg btn-magnetic', href: '#/cua-hang?cat=tra' }, 'Chọn trà', icon('arrow', { size: 18 })),
+        h('p', { class: 'hero-word', 'aria-hidden': 'true' }, word),
+        h('p', { class: 'hero-sub' }, sub),
+        h('a', { class: 'btn btn-primary btn-lg btn-magnetic', href }, label, icon('arrow', { size: 18 })),
       ),
     ),
   );
 
+function hero() {
   const el = h(
     'section',
     { class: 'hero', 'aria-labelledby': 'hero-title' },
-    hat,
-    la,
+    half('hero-hat', 'Cà phê', 'Cà phê Robusta và Arabica, rang mộc theo mẻ nhỏ. Mỗi gói in rõ ngày rang.', '#/cua-hang?cat=ca-phe', 'Chọn cà phê'),
+    half('hero-la', 'Trà', 'Ô long, shan tuyết, trà xanh. Sao tay, đóng hộp kín, giao tươi trong 48 giờ.', '#/cua-hang?cat=tra', 'Chọn trà'),
     h('div', { class: 'hero-seam', 'aria-hidden': 'true' }),
-    h('div', { class: 'hs hs-stamp', style: { '--k': '-22px' } }, fromHtml(stampSeal(dateText))),
+    h('div', { class: 'hs hs-stamp', style: { '--k': '-22px' } }, fromHtml(stampSeal(dayMonth('.')))),
     h(
       'div',
       { class: 'hero-head' },
@@ -127,7 +69,7 @@ function hero() {
   return el;
 }
 
-// ── Dải cam kết ───────────────────────────────────────────────────
+// Dải cam kết
 function promise() {
   const items = [
     ['flame', `Ngày rang ${dayMonth('/')}`, 'In rõ trên từng gói'],
@@ -145,7 +87,7 @@ function promise() {
   );
 }
 
-// ── Dải chữ chạy ──────────────────────────────────────────────────
+// Dải chữ chạy
 const TICKER = [
   'Ngày rang, ngày sao in trên từng gói',
   'Giao tươi trong 48 giờ',
@@ -166,7 +108,7 @@ function ticker() {
   return h('div', { class: 'ticker', role: 'group', 'aria-label': 'Điểm nổi bật của Lách Tách' }, h('div', { class: 'tk-belt' }, track(false), track(true)));
 }
 
-// ── Chọn nhanh theo gu ────────────────────────────────────────────
+// Chọn nhanh theo gu
 const QUICK = [
   { id: 'dam', label: 'Đậm đà', note: 'Đắng sâu, hậu ngọt', prefs: { body: 5, edge: 1 }, icon: 'flame' },
   { id: 'thanh', label: 'Thanh nhẹ', note: 'Thơm hoa, dịu êm', prefs: { body: 2, aroma: 5 }, icon: 'la-tuoi' },
@@ -208,7 +150,7 @@ function quickPick() {
   );
 }
 
-// ── Nhóm hàng ─────────────────────────────────────────────────────
+// Nhóm hàng
 function categories() {
   const cats = ['ca-phe', 'tra', 'dung-cu', 'qua'].map(categoryById);
   return h(
@@ -261,7 +203,7 @@ function featured() {
   );
 }
 
-// ── Từ vườn: ảnh thật của hai vùng nguyên liệu ───────────────────
+// Từ vườn: ảnh thật của hai vùng nguyên liệu
 function terroir() {
   return h(
     'section',
@@ -277,7 +219,7 @@ function terroir() {
   );
 }
 
-// ── Cách pha ──────────────────────────────────────────────────────
+// Cách pha
 function brewing() {
   const iconOf = { phin: 'phin', pour: 'pour', am: 'teapot' };
   const picks = ['phin', 'pour', 'am'];
@@ -309,7 +251,7 @@ function brewing() {
   );
 }
 
-// ── Từ lửa rang tới tách của bạn ──────────────────────────────────
+// Từ lửa rang tới tách của bạn
 function story() {
   const steps = [
     ['flame', 'Rang xay, sao tay theo mẻ nhỏ', 'Mỗi mẻ chỉ vài chục ký, rang xay hoặc sao tay ngay trong tuần giao đi để hương còn nguyên.'],
@@ -341,7 +283,7 @@ function story() {
   );
 }
 
-// ── Hộp quà ───────────────────────────────────────────────────────
+// Hộp quà
 function gifts() {
   const picks = products()
     .filter((p) => p.category === 'qua')

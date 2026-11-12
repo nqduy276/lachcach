@@ -1,4 +1,4 @@
-/* ── Trang "Phí và so sánh" và "Sơ đồ" ─────────────────────────── */
+/* Trang "Phí và so sánh" và "Sơ đồ" */
 
 .page {
   display: grid;
@@ -164,7 +164,7 @@
   background: var(--paper);
 }
 
-/* ── Thư viện sơ đồ ────────────────────────────────────────────── */
+/* Thư viện sơ đồ */
 
 .diagram-grid {
   display: grid;
@@ -250,7 +250,7 @@
   max-width: 62ch;
 }
 
-/* ── Cửa sổ xem sơ đồ lớn ──────────────────────────────────────── */
+/* Cửa sổ xem sơ đồ lớn */
 
 dialog.zoom {
   width: min(1200px, calc(100vw - 2rem));

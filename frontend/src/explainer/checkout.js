@@ -82,7 +82,7 @@ export function createCheckout({ onPay, initial }) {
     h('p', { class: 'sim-note' }, 'Đây là mô phỏng. Không có tiền thật nào di chuyển và dữ liệu nhập ở đây không rời khỏi trình duyệt của bạn.'),
   );
 
-  // ── Vẽ từng phần ────────────────────────────────────────────────
+  // Vẽ từng phần
   function renderLines() {
     const shown = PRODUCTS.filter((p) => (state.cart[p.id] ?? 0) > 0 || DEMO_PRODUCT_IDS.includes(p.id));
     linesEl.replaceChildren(

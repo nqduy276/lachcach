@@ -56,7 +56,7 @@ export function stateMachineToMermaid() {
   return lines.join('\n') + '\n';
 }
 
-// ── Workflow dạng bảng ──────────────────────────────────────────────
+// Workflow dạng bảng
 
 const cell = (text) => String(text ?? '').replace(/\|/g, '\\|').replace(/\n/g, ' ');
 

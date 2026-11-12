@@ -16,4 +16,3 @@ node_modules/
 # Tệp rác của hệ điều hành và trình soạn thảo
 .DS_Store
 .vite/
-.vercel

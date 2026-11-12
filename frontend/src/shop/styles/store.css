@@ -1,4 +1,4 @@
-/* ── Ảnh thật trong ô sản phẩm ─────────────────────────────────────
+/* Ảnh thật trong ô sản phẩm
    Ô giữ nguyên khung tem giấy (viền mực, lớp màu lệch); ảnh được cắt vuông và phủ kín khung. */
 .art-tile.has-photo {
   background: var(--tint, var(--paper-2));
@@ -11,6 +11,8 @@
   height: 100%;
   object-fit: cover;
   user-select: none;
+  /* Ảnh từ nhiều nguồn: đưa về cùng tông ấm, độ tương phản vừa phải */
+  filter: saturate(1.04) contrast(1.04) sepia(0.06);
   transition: transform 420ms var(--ease-out);
 }
 
@@ -20,7 +22,7 @@
   }
 }
 
-/* ── Thư viện ảnh ở trang chi tiết ─────────────────────────────── */
+/* Thư viện ảnh ở trang chi tiết */
 .media-main {
   position: relative;
 }
@@ -97,7 +99,7 @@
   text-underline-offset: 2px;
 }
 
-/* ── Sao và đánh giá ────────────────────────────────────────────── */
+/* Sao và đánh giá */
 .stars {
   display: inline-block;
   vertical-align: -0.12em;
@@ -255,7 +257,7 @@
   mix-blend-mode: normal;
 }
 
-/* ── Đơn hàng khi bán thật: hướng dẫn chuyển khoản và mã VietQR ──── */
+/* Đơn hàng khi bán thật: hướng dẫn chuyển khoản và mã VietQR */
 .bank-grid {
   display: grid;
   grid-template-columns: auto 1fr;
@@ -305,7 +307,7 @@
   }
 }
 
-/* ── Quản trị: đơn thật, danh sách tin nhắn và đánh giá, ảnh sản phẩm ── */
+/* Quản trị: đơn thật, danh sách tin nhắn và đánh giá, ảnh sản phẩm */
 .ad-actions-col {
   display: flex;
   flex-wrap: wrap;

@@ -11,7 +11,7 @@ import { tierFor } from '../../services/pricing.js';
 import { HttpError } from '../core.js';
 import { clean } from '../validate.js';
 
-export function registerAssistantRoutes({ route, db, now, gemini, keep }) {
+export function registerAssistantRoutes({ route, db, now, gemini, keep, storeInfo }) {
   // Trợ lý. Khách đã đăng nhập: lịch sử nằm trong cơ sở dữ liệu theo tài khoản (hạn lưu và số tin tối đa ở backend/jobs/retention.js).
   // Khách chưa đăng nhập: máy chủ không lưu gì; trình duyệt tự giữ vài lượt gần nhất trong bộ nhớ trang và gửi kèm (`context`) để câu hỏi
   // nối tiếp vẫn hiểu được. Chỉ có số đếm ẩn danh (chat_stats) cho cả hai trường hợp.
@@ -39,6 +39,7 @@ export function registerAssistantRoutes({ route, db, now, gemini, keep }) {
           account: account ? { ...account, tier: tierFor(customerStats(db, account.email).spendVnd) } : null,
           history,
           ip: req.socket.remoteAddress ?? 'x',
+          store: storeInfo(),
         },
         { gemini },
       );

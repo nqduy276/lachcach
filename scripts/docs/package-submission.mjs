@@ -22,13 +22,13 @@ const step = (t) => console.log(`\n• ${t}`);
 rmSync(out, { recursive: true, force: true });
 for (const d of ['1-bao-cao-pdf', '2-bao-cao-latex', '3-ma-nguon', '4-slides', '5-video']) mkdirSync(join(out, d), { recursive: true });
 
-const IGNORED = new Set(['.DS_Store', 'node_modules', 'dist', '.git', '.claude', '.vscode', 'skills-lock.json', 'out', 'out-en', 'out-local', 'out-local-en', 'shots', 'build', 'nop-bai']);
+const IGNORED = new Set(['.DS_Store', 'node_modules', 'dist', '.git', '.claude', '.vscode', 'out', 'out-en', 'out-local', 'out-local-en', 'shots', 'build', 'nop-bai']);
 const skip = (...names) => (src) => !names.includes(basename(src)) && basename(src) !== '.DS_Store' && !/^tmp-/.test(basename(src));
 // Tệp .env chứa khóa (Gemini) và mật khẩu: tuyệt đối không đưa vào bài nộp; chỉ .env.example (không có giá trị thật) được kèm theo.
 const isSecret = (src) => /^\.env(\..+)?$/.test(basename(src)) && basename(src) !== '.env.example';
 const clean = (...extra) => (src) => skip(...IGNORED, ...extra)(src) && !isSecret(src);
 
-// ── 2. LaTeX ──────────────────────────────────────────────────────
+// 2. LaTeX
 step('2-bao-cao-latex: sao chép mã LaTeX, ảnh chụp và sơ đồ');
 const tex = join(out, '2-bao-cao-latex');
 cpSync(report, join(tex, 'bao-cao'), {
@@ -80,7 +80,7 @@ for (const name of REPORTS) {
 }
 for (const f of ['build', ...REPORTS.flatMap((n) => [`${n}.pdf`, `${n}.synctex.gz`])]) rmSync(join(tex, 'bao-cao', f), { recursive: true, force: true });
 
-// ── 3. Mã nguồn ───────────────────────────────────────────────────
+// 3. Mã nguồn
 step('3-ma-nguon: sao chép web/, slides/ (mã dựng) và tai-lieu/');
 const code = join(out, '3-ma-nguon');
 const inData = (src) => relative(web, src).split('/').slice(0, 2).join('/') === 'database/data';
@@ -94,7 +94,7 @@ const codeWeb = join(code, 'web');
 symlinkSync(join(web, 'node_modules'), join(codeWeb, 'node_modules'), 'dir');
 let passed = '?';
 try {
-  const log = execFileSync('node', ['--disable-warning=ExperimentalWarning', '--test', '--test-reporter=tap', ...readdirSync(join(codeWeb, 'tests')).filter((f) => f.endsWith('.test.js')).map((f) => join('tests', f))], { cwd: codeWeb, encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'] });
+  const log = execFileSync('node', ['--disable-warning=ExperimentalWarning', '--test', '--test-reporter=tap', 'tests/**/*.test.js'], { cwd: codeWeb, encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'] });
   const m = log.match(/# pass (\d+)/);
   const failed = log.match(/# fail (\d+)/);
   if (failed && failed[1] !== '0') throw new Error(`kiểm thử trong bản sao có ${failed[1]} bài hỏng`);
@@ -131,7 +131,7 @@ npm run start     # dựng bản tĩnh rồi phục vụ cả giao diện lẫn 
 `,
 );
 
-// ── 4. Slides ─────────────────────────────────────────────────────
+// 4. Slides
 step('4-slides: dựng lại slide (Việt, Anh), xuất PPTX, PDF và ghi chú trình bày');
 const slides = join(out, '4-slides');
 const DECKS = [
@@ -164,12 +164,12 @@ Còn phải điền ở slide bìa (hai bản): tên nhóm, thành viên, ngày 
 `,
 );
 
-// ── 5. Video ──────────────────────────────────────────────────────
+// 5. Video
 step('5-video: kịch bản');
 cpSync(join(docs, 'KICH-BAN-VIDEO.md'), join(out, '5-video/KICH-BAN-VIDEO.md'));
 writeFileSync(join(out, '5-video/README.md'), '# Video giới thiệu\n\n**Chưa quay.** Đề yêu cầu video giới thiệu sản phẩm và dịch vụ (không phải video demo phần mềm). Kịch bản 85 giây, lời dẫn và danh sách cảnh cần quay nằm ở `KICH-BAN-VIDEO.md`. Khi có video, đặt tệp vào thư mục này.\n');
 
-// ── Gốc ───────────────────────────────────────────────────────────
+// Gốc
 cpSync(join(docs, 'KIEM-TRA-YEU-CAU-GIAO-VIEN.md'), join(out, 'KIEM-TRA-YEU-CAU.md'));
 // Rà lần cuối: không được có khóa API hay tệp .env nào lọt vào gói nộp.
 function scan(dir) {

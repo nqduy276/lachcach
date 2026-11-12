@@ -48,7 +48,7 @@ export function mountDemo(root) {
   const replay = readReplay();
   const checkout = createCheckout({ onPay: start, initial: replay });
 
-  // ── Điều khiển phía trên sơ đồ ──────────────────────────────────
+  // Điều khiển phía trên sơ đồ
   const nextBtn = h('button', { type: 'button', class: 'btn btn-small', disabled: true, onClick: () => player?.next() }, 'Bước tiếp');
   const resetBtn = h('button', { type: 'button', class: 'btn btn-small btn-quiet', disabled: true, onClick: () => reset() }, 'Làm lại');
   const modeButtons = [
@@ -69,7 +69,7 @@ export function mountDemo(root) {
     player?.setMode(mode);
   }
 
-  // ── Hiển thị một bước ───────────────────────────────────────────
+  // Hiển thị một bước
   const phaseTitle = (id) => flow?.phases.find((p) => p.id === id)?.title ?? '';
 
   function showStep(i) {
@@ -107,7 +107,7 @@ export function mountDemo(root) {
     nextBtn.disabled = true;
   }
 
-  // ── Vòng đời một lần thanh toán ─────────────────────────────────
+  // Vòng đời một lần thanh toán
   function reset() {
     player?.stop();
     player = null;
@@ -156,7 +156,7 @@ export function mountDemo(root) {
     await run.run();
   }
 
-  // ── Bố cục ──────────────────────────────────────────────────────
+  // Bố cục
   root.replaceChildren(
     h(
       'section',

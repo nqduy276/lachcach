@@ -52,7 +52,7 @@ export function inline(tokens = []) {
     .join('');
 }
 
-// ── Bảng ─────────────────────────────────────────────────────────
+// Bảng
 const NUMERIC = /^[−\-–+]?\d[\d.,]*(\s?(₫|%|tr|đ|đơn|điểm|ms|kB|px|ngày|tháng|năm|triệu|tỷ|g|ml|°C|USD|VND|M|×|: ?1))?$/;
 const plain = (cell) =>
   cell.tokens

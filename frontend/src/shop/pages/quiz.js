@@ -114,7 +114,7 @@ export function mount(root) {
     );
   }
 
-  // ── Kể bằng lời (cần máy chủ) ────────────────────────────────
+  // Kể bằng lời (cần máy chủ)
   let freeError = '';
   let freeBusy = false;
   function freeText() {

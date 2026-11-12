@@ -45,7 +45,7 @@ function ask({ title, origin, cancelResult, render }) {
   });
 }
 
-// ── OTP 3-D Secure ────────────────────────────────────────────────
+// OTP 3-D Secure
 function otpGate(ctx, { hints = true } = {}) {
   return ask({
     title: 'Xác thực thanh toán',
@@ -98,7 +98,7 @@ function otpGate(ctx, { hints = true } = {}) {
   });
 }
 
-// ── Đăng nhập PayPal ──────────────────────────────────────────────
+// Đăng nhập PayPal
 const FUNDING = [
   { id: 'balance', label: 'Số dư PayPal', note: 'Ghi sổ nội bộ, không qua ngân hàng' },
   { id: 'bank', label: 'Tài khoản ngân hàng ••6789', note: 'PayPal rút tiền qua chuyển khoản' },
@@ -152,7 +152,7 @@ function paypalGate(ctx) {
   });
 }
 
-// ── Face ID / vân tay ─────────────────────────────────────────────
+// Face ID / vân tay
 function faceIcon() {
   const stroke = { fill: 'none', stroke: 'currentColor', 'stroke-width': 3, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' };
   return svg(
@@ -189,7 +189,7 @@ function biometricGate(ctx) {
   });
 }
 
-// ── Quét VietQR ───────────────────────────────────────────────────
+// Quét VietQR
 /** Ma trận trông giống mã QR nhưng chỉ là họa tiết: CỐ Ý không quét được để không ai chuyển tiền nhầm. */
 function pseudoQr(seed, size = 25) {
   const rnd = mulberry32(hash32(seed));

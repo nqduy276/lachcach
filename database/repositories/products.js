@@ -16,6 +16,7 @@ const rowToProduct = (row) => ({
 /**
  * Nạp danh mục gốc vào bảng sản phẩm. Món đã có (do quản trị sửa) được giữ nguyên, chỉ bổ sung những trường mới của danh mục gốc
  * mà bản đã lưu còn thiếu (mã SKU, ảnh), để cơ sở dữ liệu cũ nhận được ảnh mà không mất chỉnh sửa của quản trị.
+ * Ảnh đóng gói sẵn (products/...) mà danh mục không còn dùng thì được thay bằng bộ ảnh hiện tại; ảnh quản trị tải lên luôn được giữ.
  */
 export function seedProducts(db, products) {
   const insert = db.prepare('INSERT OR IGNORE INTO products (id, name, category, price_vnd, cost_vnd, stock, active, data) VALUES (?, ?, ?, ?, ?, ?, ?, ?)');
@@ -27,6 +28,9 @@ export function seedProducts(db, products) {
       if (inserted) continue;
       const data = JSON.parse(find.get(p.id).data);
       const missing = Object.fromEntries(['sku', 'photos'].filter((k) => p[k] !== undefined && data[k] === undefined).map((k) => [k, p[k]]));
+      const own = (data.photos ?? []).filter((ph) => !ph.src.startsWith('products/'));
+      const outdated = (data.photos ?? []).some((ph) => ph.src.startsWith('products/') && !p.photos?.some((q) => q.src === ph.src));
+      if (outdated) missing.photos = [...own, ...(p.photos ?? [])];
       if (Object.keys(missing).length) patch.run(JSON.stringify({ ...data, ...missing }), p.id);
     }
   });

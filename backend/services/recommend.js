@@ -9,7 +9,7 @@ import { pairWith, rankByTaste } from '#shared/commerce/recommend.js';
 import { BREWS } from '#shared/data/taste.js';
 
 import { redact, stripLinks } from './gemini.js';
-import { fold, parseTaste } from './taste-text.js';
+import { parseTaste } from './taste-text.js';
 
 const brief = (p) => ({
   id: p.id,
@@ -72,7 +72,7 @@ export function recommendByTaste(db, { prefs = {}, email = '', limit = 3 }) {
   return { method: 'taste+behaviour', personalized: owned.length > 0, items: scored.slice(0, limit) };
 }
 
-// ── Hiểu yêu cầu bằng lời ────────────────────────────────────────
+// Hiểu yêu cầu bằng lời
 const PARSE_SYSTEM = `Bạn đọc yêu cầu mua cà phê hoặc trà của khách và chuyển thành thông số gu. Chỉ trả JSON đúng dạng:
 {"prefs": {"kind": "ca-phe" | "tra" | null, "body": 1-5 | null, "edge": 1-5 | null, "sweet": 1-5 | null, "aroma": 1-5 | null, "brew": "phin" | "pour" | "lanh" | "loc" | "am" | null, "maxPriceVnd": số nguyên | null}, "summary": "một câu tiếng Việt xưng \"bạn\", tối đa 25 từ, tóm tắt gu của khách (ví dụ: Bạn thích cà phê đậm, ít chua)"}
 Thang điểm: body là độ đậm (1 nhẹ, 5 rất đậm); edge là độ chua với cà phê hoặc độ chát với trà (1 gần như không, 5 rất rõ); sweet là hậu ngọt; aroma là độ thơm.
@@ -105,7 +105,7 @@ export function cleanPrefs(raw) {
  */
 export async function interpretRequest(text, { gemini = null, ip = 'local' } = {}) {
   const raw = String(text ?? '').slice(0, 300);
-  const byRules = (aiError) => ({ prefs: parseTaste(fold(raw)), summary: '', source: 'rules', ...(aiError ? { aiError } : {}) });
+  const byRules = (aiError) => ({ prefs: parseTaste(raw), summary: '', source: 'rules', ...(aiError ? { aiError } : {}) });
   if (!gemini?.enabled) return byRules();
   try {
     const out = await gemini.generateJson({

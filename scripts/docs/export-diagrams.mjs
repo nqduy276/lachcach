@@ -28,7 +28,7 @@ const write = (name, text) => {
   console.log(`  ghi ${name}`);
 };
 
-// ── 1. Sơ đồ sinh từ mã nguồn ───────────────────────────────────────
+// 1. Sơ đồ sinh từ mã nguồn
 console.log('Sinh file .mmd từ dữ liệu ứng dụng');
 
 const SEQUENCES = [
@@ -75,11 +75,11 @@ write('06-may-trang-thai.mmd', stateMachineToMermaid());
   write('09-dong-tien-va-phi.mmd', lines.join('\n') + '\n');
 }
 
-// ── 2. Workflow dạng bảng ───────────────────────────────────────────
+// 2. Workflow dạng bảng
 console.log('Sinh docs/WORKFLOWS.md');
 writeFileSync(join(DIRS.mechanisms, 'WORKFLOWS.md'), await buildWorkflowsMarkdown(['card', 'wallet', 'paypal', 'vietqr']));
 
-// ── 3. Xuất SVG + PNG ───────────────────────────────────────────────
+// 3. Xuất SVG + PNG
 console.log('Xuất SVG và PNG bằng Mermaid CLI');
 const mmdc = join(root, 'node_modules', '.bin', 'mmdc');
 if (!existsSync(mmdc)) {

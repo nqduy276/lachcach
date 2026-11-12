@@ -73,6 +73,15 @@ export const PRODUCTS = [
     sku: 'LT-CF-001',
     photos: [
       {
+        src: 'products/ca-phe-robusta-s1.jpg',
+        alt: 'Cốc đầy hạt cà phê rang đặt giữa lớp hạt, nhìn từ trên xuống',
+        credit: {
+          author: 'Negative Space',
+          license: 'CC0 1.0',
+          page: 'https://stocksnap.io/photo/coffee-beans-LQ33FE82WJ',
+        },
+      },
+      {
         src: 'products/ca-phe-robusta-1.jpg',
         alt: 'Hạt cà phê rang đậm bóng nhìn gần',
         credit: {
@@ -95,7 +104,12 @@ export const PRODUCTS = [
     altitude: '500 đến 600 m',
     process: 'Phơi nguyên quả',
     roast: 4,
-    profile: { body: 5, edge: 1, sweet: 3, aroma: 3 },
+    profile: {
+      body: 5,
+      edge: 1,
+      sweet: 3,
+      aroma: 3,
+    },
     notes: ['socola', 'hat-de', 'caramel'],
     brew: ['phin', 'lanh'],
     blurb: 'Đậm, đắng, hậu ngọt. Hợp pha phin với sữa đặc.',
@@ -105,7 +119,10 @@ export const PRODUCTS = [
       ['Khối lượng', '500 g'],
       ['Bảo quản', 'Nơi khô mát, dùng ngon nhất trong 3 tháng sau ngày rang'],
     ],
-    variant: { label: 'Dạng', options: ['Hạt nguyên', 'Xay pha phin', 'Xay pha máy'] },
+    variant: {
+      label: 'Dạng',
+      options: ['Hạt nguyên', 'Xay pha phin', 'Xay pha máy'],
+    },
     badge: 'Bán chạy',
     featured: true,
     stock: 120,
@@ -123,12 +140,12 @@ export const PRODUCTS = [
     sku: 'LT-CF-002',
     photos: [
       {
-        src: 'products/ca-phe-arabica-1.jpg',
-        alt: 'Hạt cà phê rang vừa rải trên mặt bàn, cạnh túi giấy',
+        src: 'products/ca-phe-arabica-s1.jpg',
+        alt: 'Hạt cà phê rang đựng trong bát gỗ',
         credit: {
-          author: 'Shusei Toda',
+          author: 'Matthew Henry',
           license: 'CC0 1.0',
-          page: 'https://wordpress.org/photos/photo/203627f31f/',
+          page: 'https://stocksnap.io/photo/coffee-beans-C8TMCA51LI',
         },
       },
       {
@@ -145,7 +162,12 @@ export const PRODUCTS = [
     altitude: '1.500 m',
     process: 'Sơ chế ướt',
     roast: 2,
-    profile: { body: 3, edge: 4, sweet: 3, aroma: 5 },
+    profile: {
+      body: 3,
+      edge: 4,
+      sweet: 3,
+      aroma: 5,
+    },
     notes: ['hoa', 'cam', 'caramel'],
     brew: ['pour', 'phin'],
     blurb: 'Chua thanh, thơm hoa và trái chín. Hợp pha thủ công.',
@@ -155,7 +177,10 @@ export const PRODUCTS = [
       ['Khối lượng', '250 g'],
       ['Bảo quản', 'Nơi khô mát, dùng ngon nhất trong 3 tháng sau ngày rang'],
     ],
-    variant: { label: 'Dạng', options: ['Hạt nguyên', 'Xay pha phin', 'Xay pha máy'] },
+    variant: {
+      label: 'Dạng',
+      options: ['Hạt nguyên', 'Xay pha phin', 'Xay pha máy'],
+    },
     featured: true,
     stock: 80,
     active: true,
@@ -181,6 +206,15 @@ export const PRODUCTS = [
         },
       },
       {
+        src: 'products/ca-phe-phin-blend-p1.jpg',
+        alt: 'Bộ phin, ấm sứ và tách cà phê bày trên khay tre',
+        credit: {
+          author: 'P. Hughes',
+          license: 'CC BY 4.0',
+          page: 'https://commons.wikimedia.org/wiki/File:Vietnam_-_preparing_coffee.jpg',
+        },
+      },
+      {
         src: 'products/ca-phe-phin-blend-2.jpg',
         alt: 'Vài hạt cà phê rang đậm trên nền trắng',
         credit: {
@@ -194,7 +228,12 @@ export const PRODUCTS = [
     altitude: '500 đến 1.500 m',
     process: 'Phối hai vùng',
     roast: 3,
-    profile: { body: 4, edge: 2, sweet: 4, aroma: 4 },
+    profile: {
+      body: 4,
+      edge: 2,
+      sweet: 4,
+      aroma: 4,
+    },
     notes: ['caramel', 'socola', 'mat'],
     brew: ['phin', 'lanh'],
     blurb: 'Phối bảy phần Robusta, ba phần Arabica. Đậm mà không gắt.',
@@ -204,7 +243,10 @@ export const PRODUCTS = [
       ['Khối lượng', '500 g'],
       ['Bảo quản', 'Nơi khô mát, dùng ngon nhất trong 3 tháng sau ngày rang'],
     ],
-    variant: { label: 'Dạng', options: ['Hạt nguyên', 'Xay pha phin'] },
+    variant: {
+      label: 'Dạng',
+      options: ['Hạt nguyên', 'Xay pha phin'],
+    },
     stock: 100,
     active: true,
   },
@@ -242,7 +284,12 @@ export const PRODUCTS = [
     altitude: '1.500 m',
     process: 'Sơ chế ướt',
     roast: 3,
-    profile: { body: 3, edge: 3, sweet: 3, aroma: 4 },
+    profile: {
+      body: 3,
+      edge: 3,
+      sweet: 3,
+      aroma: 4,
+    },
     notes: ['cam', 'caramel'],
     brew: ['loc'],
     blurb: 'Treo lên cốc, rót nước, đợi ba phút. Không cần dụng cụ.',
@@ -257,6 +304,322 @@ export const PRODUCTS = [
     active: true,
   },
   {
+    id: 'ca-phe-espresso',
+    name: 'Espresso Sài Gòn',
+    short: 'Espresso Sài Gòn',
+    spec: '500 g · rang vừa đậm',
+    category: 'ca-phe',
+    priceVnd: 195000,
+    costVnd: 102000,
+    art: 'bag-blend',
+    sku: 'LT-CF-005',
+    photos: [
+      {
+        src: 'products/ca-phe-espresso-s1.jpg',
+        alt: 'Tách sứ trắng đầy hạt cà phê rang đặt trên nền hạt cà phê',
+        credit: {
+          author: 'Negative Space',
+          license: 'CC0 1.0',
+          page: 'https://stocksnap.io/photo/coffeebeans-espresso-QSN2WIEZCI',
+        },
+      },
+      {
+        src: 'products/ca-phe-espresso-s2.jpg',
+        alt: 'Tay cầm máy pha espresso đựng đầy hạt cà phê rang',
+        credit: {
+          author: 'Chevanon',
+          license: 'CC0 1.0',
+          page: 'https://stocksnap.io/photo/coffee-bean-YZQEQD4SBN',
+        },
+      },
+      {
+        src: 'products/ca-phe-espresso-p1.jpg',
+        alt: 'Tách espresso màu xám đặt trên đĩa, cạnh thìa và chiếc bánh nhỏ',
+        credit: {
+          author: 'Friedrich Haag',
+          license: 'CC BY-SA 4.0',
+          page: 'https://commons.wikimedia.org/wiki/File:Gray_espresso_cup_with_amaretto_1.jpg',
+        },
+      },
+    ],
+    active: true,
+    origin: 'Đắk Lắk và Lâm Đồng',
+    altitude: '500 đến 1.500 m',
+    process: 'Phối Robusta và Arabica',
+    roast: 4,
+    profile: {
+      body: 5,
+      edge: 2,
+      sweet: 3,
+      aroma: 4,
+    },
+    notes: ['socola', 'caramel', 'hat-de'],
+    brew: ['pour', 'phin'],
+    blurb: 'Phối Robusta và Arabica, crema dày, vị socola đậm.',
+    description:
+      'Phối 60% Robusta Đắk Lắk với 40% Arabica Lâm Đồng, rang vừa đậm để có lớp crema dày và hậu socola kéo dài. Hợp pha máy espresso, bình moka và cả phin khi muốn một ly đậm gọn.',
+    details: [
+      ['Khối lượng', '500 g'],
+      ['Phối', '60% Robusta, 40% Arabica'],
+      ['Bảo quản', 'Nơi khô mát, dùng ngon nhất trong 3 tháng sau ngày rang'],
+    ],
+    variant: {
+      label: 'Dạng',
+      options: ['Hạt nguyên', 'Xay pha máy', 'Xay pha phin'],
+    },
+    badge: 'Mới',
+    featured: true,
+    stock: 90,
+  },
+  {
+    id: 'ca-phe-culi',
+    name: 'Culi Gia Lai',
+    short: 'Culi Gia Lai',
+    spec: '250 g · rang vừa',
+    category: 'ca-phe',
+    priceVnd: 135000,
+    costVnd: 70000,
+    art: 'bag-robusta',
+    sku: 'LT-CF-006',
+    photos: [
+      {
+        src: 'products/ca-phe-culi-s1.jpg',
+        alt: 'Hạt cà phê rang bóng phủ kín khung hình',
+        credit: {
+          author: 'Matt Bango',
+          license: 'CC0 1.0',
+          page: 'https://stocksnap.io/photo/coffee-beans-SRE9CWE7SW',
+        },
+      },
+      {
+        src: 'products/ca-phe-culi-p1.jpg',
+        alt: 'Những hạt cà phê rang to nhìn rất gần',
+        credit: {
+          author: 'Daniel Schwen',
+          license: 'CC BY 3.0',
+          page: 'https://commons.wikimedia.org/wiki/File:Coffee_Beans_macro_2.jpg',
+        },
+      },
+      {
+        src: 'products/ca-phe-culi-p3.jpg',
+        alt: 'Hàng hạt cà phê rang xếp dọc trên nền xám',
+        credit: {
+          author: 'Rolf Dietrich Brecher from Germany',
+          license: 'CC BY 2.0',
+          page: 'https://commons.wikimedia.org/wiki/File:Waiting_for_the_mill_(46981766511).jpg',
+        },
+      },
+    ],
+    active: true,
+    origin: 'Chư Păh, Gia Lai',
+    altitude: '700 đến 800 m',
+    process: 'Phơi nguyên quả',
+    roast: 3,
+    profile: {
+      body: 4,
+      edge: 2,
+      sweet: 4,
+      aroma: 3,
+    },
+    notes: ['socola', 'mat'],
+    brew: ['phin', 'lanh'],
+    blurb: 'Hạt tròn đặc, đắng dịu, hậu ngọt như mật.',
+    description:
+      'Culi là những quả cà phê chỉ có một hạt tròn, rang chín đều nên vị gọn và đậm hơn hạt thường. Bản rang vừa của Lách Tách giữ độ đắng dịu và hậu ngọt như mật, uống thuần hay pha sữa đều hợp.',
+    details: [
+      ['Khối lượng', '250 g'],
+      ['Bảo quản', 'Nơi khô mát, dùng ngon nhất trong 3 tháng sau ngày rang'],
+    ],
+    variant: {
+      label: 'Dạng',
+      options: ['Hạt nguyên', 'Xay pha phin', 'Xay pha máy'],
+    },
+    stock: 80,
+  },
+  {
+    id: 'ca-phe-moka',
+    name: 'Moka Cầu Đất',
+    short: 'Moka Cầu Đất',
+    spec: '250 g · rang nhạt',
+    category: 'ca-phe',
+    priceVnd: 245000,
+    costVnd: 128000,
+    art: 'bag-arabica',
+    sku: 'LT-CF-007',
+    photos: [
+      {
+        src: 'products/ca-phe-moka-s1.jpg',
+        alt: 'Tay khuấy ly cà phê thủy tinh trên bàn có bát hạt cà phê',
+        credit: {
+          author: 'Matthew Henry',
+          license: 'CC0 1.0',
+          page: 'https://stocksnap.io/photo/coffee-beans-IQV87P70CC',
+        },
+      },
+      {
+        src: 'products/ca-phe-moka-p1.jpg',
+        alt: 'Hạt cà phê rang đổ từ muỗng vào bao tải vải',
+        credit: {
+          author: 'Pasi Mämmelä from Göteborg, Sweden',
+          license: 'CC BY-SA 2.0',
+          page: 'https://commons.wikimedia.org/wiki/File:Beans_in_motion_-_Flickr_-_Pasi_Mammela.jpg',
+        },
+      },
+    ],
+    active: true,
+    origin: 'Cầu Đất, Đà Lạt',
+    altitude: '1.500 m',
+    process: 'Rửa',
+    roast: 2,
+    profile: {
+      body: 3,
+      edge: 4,
+      sweet: 4,
+      aroma: 5,
+    },
+    notes: ['hoa', 'cam', 'mat'],
+    brew: ['pour', 'phin'],
+    blurb: 'Thơm hoa, chua thanh như cam, hậu ngọt sạch.',
+    description:
+      'Moka trồng ở độ cao 1.500 mét, sơ chế rửa nên vị sạch và sáng. Rang nhạt để giữ hương hoa, vị chua thanh như cam quýt và hậu ngọt. Hợp pha phễu hoặc phin pha loãng tay.',
+    details: [
+      ['Khối lượng', '250 g'],
+      ['Bảo quản', 'Nơi khô mát, dùng ngon nhất trong 3 tháng sau ngày rang'],
+    ],
+    variant: {
+      label: 'Dạng',
+      options: ['Hạt nguyên', 'Xay pha phin', 'Xay pha máy'],
+    },
+    badge: 'Mới',
+    stock: 60,
+  },
+  {
+    id: 'ca-phe-honey',
+    name: 'Arabica Honey Lâm Đồng',
+    short: 'Arabica Honey',
+    spec: '250 g · rang vừa',
+    category: 'ca-phe',
+    priceVnd: 225000,
+    costVnd: 118000,
+    art: 'bag-arabica',
+    sku: 'LT-CF-008',
+    photos: [
+      {
+        src: 'products/ca-phe-honey-s1.jpg',
+        alt: 'Bàn tay vốc hạt cà phê nhân xanh trong chiếc rổ',
+        credit: {
+          author: 'Joshua Newton',
+          license: 'CC0 1.0',
+          page: 'https://stocksnap.io/photo/coffee-bean-418RUBKWQR',
+        },
+      },
+      {
+        src: 'products/ca-phe-honey-p1.jpg',
+        alt: 'Muỗng đầy hạt cà phê rang trên nền nâu mờ',
+        credit: {
+          author: 'Jameswasswa',
+          license: 'CC BY-SA 4.0',
+          page: 'https://commons.wikimedia.org/wiki/File:Macro_close_up_look_of_roasted_coffee_beans.jpg',
+        },
+      },
+      {
+        src: 'products/ca-phe-honey-p2.jpg',
+        alt: 'Đồi cà phê xanh bên mặt hồ ở Việt Nam',
+        credit: {
+          author: 'P. Hughes',
+          license: 'CC BY 4.0',
+          page: 'https://commons.wikimedia.org/wiki/File:Vietnam_-_coffee_plantation.jpg',
+        },
+      },
+    ],
+    active: true,
+    origin: 'Lạc Dương, Lâm Đồng',
+    altitude: '1.400 đến 1.600 m',
+    process: 'Honey, giữ lại lớp nhớt khi phơi',
+    roast: 3,
+    profile: {
+      body: 3,
+      edge: 3,
+      sweet: 5,
+      aroma: 4,
+    },
+    notes: ['mat', 'trai-cay', 'caramel'],
+    brew: ['pour', 'phin'],
+    blurb: 'Ngọt như mật ong, thoảng trái chín và caramel.',
+    description:
+      'Quả cà phê được bóc vỏ nhưng giữ lớp nhớt khi phơi nên hạt ngọt hơn hẳn bản rửa. Rang vừa cho vị mật ong, trái chín và caramel, ít chua. Hợp người thích cà phê ngọt hậu mà không cần thêm đường.',
+    details: [
+      ['Khối lượng', '250 g'],
+      ['Bảo quản', 'Nơi khô mát, dùng ngon nhất trong 3 tháng sau ngày rang'],
+    ],
+    variant: {
+      label: 'Dạng',
+      options: ['Hạt nguyên', 'Xay pha phin', 'Xay pha máy'],
+    },
+    stock: 55,
+  },
+  {
+    id: 'ca-phe-cold-brew',
+    name: 'Cà phê ủ lạnh túi ngâm',
+    short: 'Cà phê ủ lạnh',
+    spec: '8 túi ngâm · 35 g',
+    category: 'ca-phe',
+    priceVnd: 169000,
+    costVnd: 85000,
+    art: 'drip-box',
+    sku: 'LT-CF-009',
+    photos: [
+      {
+        src: 'products/ca-phe-cold-brew-s1.jpg',
+        alt: 'Rót sữa vào ly cà phê đá trên nền trắng',
+        credit: {
+          author: 'Rawpixel',
+          license: 'CC0 1.0',
+          page: 'https://www.rawpixel.com/image/5928100/photo-image-background-public-domain-glass',
+        },
+      },
+      {
+        src: 'products/ca-phe-cold-brew-s2.jpg',
+        alt: 'Ly cà phê đen với đá đặt trên đĩa xanh ngọc',
+        credit: {
+          author: 'Rawpixel',
+          license: 'CC0 1.0',
+          page: 'https://www.rawpixel.com/image/5927781/photo-image-public-domain-gold-wooden',
+        },
+      },
+      {
+        src: 'products/ca-phe-cold-brew-s3.jpg',
+        alt: 'Ly cà phê sữa đá loang lớp sữa',
+        credit: {
+          author: 'Rawpixel',
+          license: 'CC0 1.0',
+          page: 'https://www.rawpixel.com/image/3283433/free-photo-image-coffee-iced-drink',
+        },
+      },
+    ],
+    active: true,
+    origin: 'Đắk Lắk và Lâm Đồng',
+    roast: 3,
+    profile: {
+      body: 3,
+      edge: 2,
+      sweet: 4,
+      aroma: 3,
+    },
+    notes: ['socola', 'caramel'],
+    brew: ['lanh'],
+    blurb: 'Thả túi vào nước lạnh, 12 giờ sau có cà phê ủ lạnh mượt.',
+    description:
+      'Mỗi túi chứa 35 g cà phê xay thô phối Arabica và Robusta, thả vào 600 ml nước lạnh rồi để tủ lạnh 12 đến 16 giờ. Cà phê ra mượt, ít chua, uống với đá hoặc thêm sữa. Không cần dụng cụ gì khác.',
+    details: [
+      ['Bộ gồm', '8 túi ngâm, mỗi túi 35 g'],
+      ['Cách dùng', '1 túi cho 600 ml nước lạnh, ủ 12 đến 16 giờ'],
+      ['Bảo quản', 'Nơi khô mát, dùng trong 3 tháng'],
+    ],
+    badge: 'Mới',
+    stock: 70,
+  },
+  {
     id: 'tra-o-long',
     name: 'Ô long Mộc Châu',
     short: 'Ô long Mộc Châu',
@@ -268,6 +631,15 @@ export const PRODUCTS = [
     sku: 'LT-TR-001',
     photos: [
       {
+        src: 'products/tra-o-long-p1.jpg',
+        alt: 'Trà ô long vo viên trong chiếc bát kim loại',
+        credit: {
+          author: 'Usernet123u',
+          license: 'CC BY-SA 4.0',
+          page: 'https://commons.wikimedia.org/wiki/File:Oolong_Tea_wrapped_tea_balls.jpg',
+        },
+      },
+      {
         src: 'products/tra-o-long-1.jpg',
         alt: 'Lá trà ô long khô trong chén, bên cạnh nắp chén sứ',
         credit: {
@@ -276,20 +648,16 @@ export const PRODUCTS = [
           page: 'https://www.flickr.com/photos/82689255@N08/33946340663',
         },
       },
-      {
-        src: 'products/tra-o-long-2.jpg',
-        alt: 'Chén trà vàng nhạt và lá trà nở trong chén lọc',
-        credit: {
-          author: 'joebeone',
-          license: 'CC BY 2.0',
-          page: 'https://www.flickr.com/photos/71753172@N00/7096251311',
-        },
-      },
     ],
     origin: 'Mộc Châu, Sơn La',
     altitude: '1.050 m',
     process: 'Bán lên men, sao lửa nhẹ',
-    profile: { body: 2, edge: 1, sweet: 4, aroma: 5 },
+    profile: {
+      body: 2,
+      edge: 1,
+      sweet: 4,
+      aroma: 5,
+    },
     notes: ['sua', 'hoa', 'mat'],
     brew: ['am'],
     blurb: 'Hương sữa nhẹ, vị ngọt hậu, đóng hộp thiếc kín.',
@@ -328,7 +696,12 @@ export const PRODUCTS = [
     origin: 'Hoàng Su Phì, Hà Giang',
     altitude: '1.200 đến 1.600 m',
     process: 'Sao thủ công trên chảo gang',
-    profile: { body: 3, edge: 3, sweet: 5, aroma: 4 },
+    profile: {
+      body: 3,
+      edge: 3,
+      sweet: 5,
+      aroma: 4,
+    },
     notes: ['mat', 'la-tuoi', 'khoi'],
     brew: ['am'],
     blurb: 'Lá phủ lông tơ trắng, nước vàng sáng, hậu ngọt sâu.',
@@ -356,6 +729,24 @@ export const PRODUCTS = [
     sku: 'LT-TR-003',
     photos: [
       {
+        src: 'products/tra-thai-nguyen-s1.jpg',
+        alt: 'Lá trà xanh khô rải kín, bên cạnh ly trà vàng',
+        credit: {
+          author: 'Rawpixel',
+          license: 'CC0 1.0',
+          page: 'https://www.rawpixel.com/image/5902483/photo-image-background-public-domain-food',
+        },
+      },
+      {
+        src: 'products/tra-thai-nguyen-p1.jpg',
+        alt: 'Trà xanh khô vo sợi đặt trên đĩa sứ trắng',
+        credit: {
+          author: 'Binh Giang',
+          license: 'Phạm vi công cộng',
+          page: 'https://commons.wikimedia.org/wiki/File:Vietnamese_green_tea.jpg',
+        },
+      },
+      {
         src: 'products/tra-thai-nguyen-0.jpg',
         alt: 'Đồi chè xanh thành hàng ở Thái Nguyên',
         credit: {
@@ -364,20 +755,16 @@ export const PRODUCTS = [
           page: 'https://commons.wikimedia.org/wiki/File:Tea_hill_in_Thai_Nguyen.jpg',
         },
       },
-      {
-        src: 'products/tra-thai-nguyen-1.jpg',
-        alt: 'Ly thủy tinh trà xanh với lá trà nở bên trong',
-        credit: {
-          author: 'buechertiger',
-          license: 'CC BY-SA 2.0',
-          page: 'https://www.flickr.com/photos/27109274@N06/4585933359',
-        },
-      },
     ],
     origin: 'Tân Cương, Thái Nguyên',
     altitude: '100 đến 200 m',
     process: 'Sao chảo, vò cuộn',
-    profile: { body: 3, edge: 4, sweet: 3, aroma: 3 },
+    profile: {
+      body: 3,
+      edge: 4,
+      sweet: 3,
+      aroma: 3,
+    },
     notes: ['la-tuoi', 'hat-de'],
     brew: ['am'],
     blurb: 'Búp xanh tôm nõn, chát dịu, hậu ngọt, uống hằng ngày.',
@@ -403,15 +790,6 @@ export const PRODUCTS = [
     sku: 'LT-TR-004',
     photos: [
       {
-        src: 'products/tra-sen-1.jpg',
-        alt: 'Bông sen trắng hồng nở rộ',
-        credit: {
-          author: 'fredwlangjr',
-          license: 'CC BY 2.0',
-          page: 'https://www.flickr.com/photos/44156646@N06/26560025693',
-        },
-      },
-      {
         src: 'products/tra-sen-2.jpg',
         alt: 'Ấm và chén sứ xanh trắng rót trà',
         credit: {
@@ -420,11 +798,25 @@ export const PRODUCTS = [
           page: 'https://www.flickr.com/photos/56278354@N00/3647538158',
         },
       },
+      {
+        src: 'products/tra-sen-1.jpg',
+        alt: 'Bông sen trắng hồng nở rộ',
+        credit: {
+          author: 'fredwlangjr',
+          license: 'CC BY 2.0',
+          page: 'https://www.flickr.com/photos/44156646@N06/26560025693',
+        },
+      },
     ],
     origin: 'Tây Hồ, Hà Nội',
     altitude: 'Trà Thái Nguyên, sen Hồ Tây',
     process: 'Ướp tay qua nhiều đêm',
-    profile: { body: 2, edge: 2, sweet: 4, aroma: 5 },
+    profile: {
+      body: 2,
+      edge: 2,
+      sweet: 4,
+      aroma: 5,
+    },
     notes: ['hoa', 'mat'],
     brew: ['am'],
     blurb: 'Trà xanh ướp nhụy sen, thơm dịu và thanh.',
@@ -438,6 +830,182 @@ export const PRODUCTS = [
     badge: 'Quà tặng',
     stock: 35,
     active: true,
+  },
+  {
+    id: 'tra-hong',
+    name: 'Hồng trà Tân Cương',
+    short: 'Hồng trà Tân Cương',
+    spec: '100 g · lên men trọn',
+    category: 'tra',
+    priceVnd: 159000,
+    costVnd: 78000,
+    art: 'tin-tea',
+    sku: 'LT-TR-005',
+    photos: [
+      {
+        src: 'products/tra-hong-s2.jpg',
+        alt: 'Hàng chén trà nhỏ đựng hồng trà đặt trên bàn gỗ tối',
+        credit: {
+          author: 'Rawpixel',
+          license: 'CC0 1.0',
+          page: 'https://www.rawpixel.com/image/5922113/photo-image-public-domain-free-chinese',
+        },
+      },
+      {
+        src: 'products/tra-hong-s1.jpg',
+        alt: 'Lá hồng trà khô màu nâu đen phủ kín khung hình',
+        credit: {
+          author: 'Rawpixel',
+          license: 'CC0 1.0',
+          page: 'https://www.rawpixel.com/image/3296169/free-photo-image-animal-beverage-cc0',
+        },
+      },
+      {
+        src: 'products/tra-hong-p1.jpg',
+        alt: 'Hồng trà trong ấm thủy tinh và tách trong suốt trên nền trắng',
+        credit: {
+          author: 'soultea.de/André Helbig',
+          license: 'CC BY-SA 3.0',
+          page: 'https://commons.wikimedia.org/wiki/File:Frisch_aufgebr%C3%BChter_EarlGrey_Tee.jpg',
+        },
+      },
+    ],
+    active: true,
+    origin: 'Tân Cương, Thái Nguyên',
+    altitude: '100 đến 200 m',
+    process: 'Héo, vò, lên men và sấy',
+    profile: {
+      body: 4,
+      edge: 2,
+      sweet: 4,
+      aroma: 3,
+    },
+    notes: ['mat', 'trai-cay', 'khoi'],
+    brew: ['am'],
+    blurb: 'Nước đỏ hổ phách, vị ngọt mật, chát nhẹ.',
+    description:
+      'Búp chè Tân Cương lên men trọn rồi sấy nên nước đỏ hổ phách, vị ngọt mật và thoảng trái chín. Pha nóng uống thuần, hoặc ủ lạnh với lát chanh vào mùa hè.',
+    details: [
+      ['Khối lượng', '100 g'],
+      ['Cách pha', '4 g trà cho 200 ml nước 95 °C, hãm 2 đến 3 phút'],
+      ['Bảo quản', 'Tránh ẩm và ánh nắng'],
+    ],
+    badge: 'Mới',
+    stock: 65,
+  },
+  {
+    id: 'tra-bach-tra',
+    name: 'Bạch trà Suối Giàng',
+    short: 'Bạch trà Suối Giàng',
+    spec: '50 g · búp cổ thụ',
+    category: 'tra',
+    priceVnd: 420000,
+    costVnd: 215000,
+    art: 'box-tea',
+    sku: 'LT-TR-006',
+    photos: [
+      {
+        src: 'products/tra-bach-tra-p1.jpg',
+        alt: 'Búp bạch trà phủ lông tơ trắng trong bát thủy tinh',
+        credit: {
+          author: 'Pannet',
+          license: 'CC BY-SA 4.0',
+          page: 'https://commons.wikimedia.org/wiki/File:%D0%91%D0%B0%D0%B9%D1%85%D0%B0%D0%BE_%D0%98%D0%BD%D1%8C%D1%87%D0%B6%D1%8D%D0%BD%D1%8C.jpg',
+        },
+      },
+      {
+        src: 'products/tra-bach-tra-p2.jpg',
+        alt: 'Rót bạch trà từ ấm thủy tinh nắp tre ra tách',
+        credit: {
+          author: 'Pannet',
+          license: 'CC BY-SA 4.0',
+          page: 'https://commons.wikimedia.org/wiki/File:%D0%91%D0%B0%D0%B9%D1%85%D0%B0%D0%BE_%D0%98%D0%BD%D1%8C%D1%87%D0%B6%D1%8D%D0%BD%D1%8C_%D0%B2_%D0%B7%D0%B0%D0%B2%D0%B0%D1%80%D0%BD%D0%B8%D0%BA%D0%B5.jpg',
+        },
+      },
+    ],
+    active: true,
+    origin: 'Suối Giàng, Yên Bái',
+    altitude: '1.400 đến 1.800 m',
+    process: 'Héo tự nhiên, sấy nhẹ',
+    profile: {
+      body: 1,
+      edge: 1,
+      sweet: 4,
+      aroma: 4,
+    },
+    notes: ['hoa', 'mat', 'la-tuoi'],
+    brew: ['am'],
+    blurb: 'Búp phủ lông tơ bạc, nước vàng nhạt, ngọt thanh.',
+    description:
+      'Chỉ hái búp non phủ lông tơ trắng từ cây shan tuyết cổ thụ, để héo tự nhiên rồi sấy nhẹ nên giữ trọn hương hoa và vị ngọt thanh. Nước vàng nhạt, gần như không chát. Một món quà trà sang cho người sành.',
+    details: [
+      ['Khối lượng', '50 g'],
+      ['Cách pha', '3 g trà cho 150 ml nước 80 đến 85 °C, hãm 2 phút'],
+      ['Bảo quản', 'Hộp kín, tránh ẩm'],
+    ],
+    badge: 'Quà tặng',
+    featured: true,
+    stock: 30,
+  },
+  {
+    id: 'tra-lai',
+    name: 'Trà lài ướp hoa nhài',
+    short: 'Trà lài',
+    spec: '100 g · ướp hoa tươi',
+    category: 'tra',
+    priceVnd: 139000,
+    costVnd: 68000,
+    art: 'pouch-tea',
+    sku: 'LT-TR-007',
+    photos: [
+      {
+        src: 'products/tra-lai-s1.jpg',
+        alt: 'Trà vo viên bày trong đĩa lá sen, cạnh chén trà trắng',
+        credit: {
+          author: 'Rawpixel',
+          license: 'CC0 1.0',
+          page: 'https://www.rawpixel.com/image/6017287/tea-leaves-free-public-domain-cc0-image',
+        },
+      },
+      {
+        src: 'products/tra-lai-s2.jpg',
+        alt: 'Tách trà có cánh hoa nhỏ nổi trên mặt nước, ánh nắng nghiêng',
+        credit: {
+          author: 'Rawpixel',
+          license: 'CC0 1.0',
+          page: 'https://www.rawpixel.com/image/5926082/photo-image-public-domain-free-tea',
+        },
+      },
+      {
+        src: 'products/tra-lai-p1.jpg',
+        alt: 'Trà hoa nhài nở trong ly thủy tinh, cầm trên tay',
+        credit: {
+          author: 'fotologic',
+          license: 'CC BY 2.0',
+          page: 'https://commons.wikimedia.org/wiki/File:Jasmine_Flower_Tea.jpg',
+        },
+      },
+    ],
+    active: true,
+    origin: 'Thái Nguyên',
+    process: 'Ướp hoa nhài tươi nhiều lần, sấy khô',
+    profile: {
+      body: 2,
+      edge: 2,
+      sweet: 3,
+      aroma: 5,
+    },
+    notes: ['hoa'],
+    brew: ['am'],
+    blurb: 'Hương nhài đậm, nước xanh vàng, dễ uống.',
+    description:
+      'Chè xanh Thái Nguyên ướp với hoa nhài tươi qua nhiều lượt cho thấm hương, sau đó sấy khô. Nước xanh vàng, thơm đậm mùi nhài, chát nhẹ. Dễ uống, hợp tiếp khách và uống sau bữa ăn.',
+    details: [
+      ['Khối lượng', '100 g'],
+      ['Cách pha', '4 g trà cho 200 ml nước 85 °C, hãm 1 đến 2 phút'],
+      ['Bảo quản', 'Hộp kín, tránh ẩm và mùi lạ'],
+    ],
+    stock: 85,
   },
   {
     id: 'phin-inox',
@@ -580,6 +1148,174 @@ export const PRODUCTS = [
     active: true,
   },
   {
+    id: 'coi-xay-tay',
+    name: 'Cối xay cà phê tay',
+    short: 'Cối xay tay',
+    spec: 'Gỗ sồi, lưỡi thép',
+    category: 'dung-cu',
+    priceVnd: 590000,
+    costVnd: 310000,
+    art: 'cups',
+    sku: 'LT-DC-004',
+    photos: [
+      {
+        src: 'products/coi-xay-tay-p1.jpg',
+        alt: 'Cối xay cà phê tay bằng gỗ có tay quay, hạt cà phê rơi bên cạnh',
+        credit: {
+          author: 'Friedrich Haag',
+          license: 'CC BY-SA 4.0',
+          page: 'https://commons.wikimedia.org/wiki/File:Kuechengeraet_004_2022_05_18.jpg',
+        },
+      },
+      {
+        src: 'products/coi-xay-tay-p2.jpg',
+        alt: 'Cối xay cà phê tay bằng gỗ đặt trên nền hạt cà phê',
+        credit: {
+          author: 'Benjamin Hell (User:Siebengang)',
+          license: 'CC BY-SA 3.0',
+          page: 'https://commons.wikimedia.org/wiki/File:Coffee_Grinder_Zassenhaus.jpg',
+        },
+      },
+    ],
+    active: true,
+    origin: 'Gỗ sồi và thép không gỉ',
+    blurb: 'Xay hạt tươi trước khi pha, chỉnh được độ mịn.',
+    description:
+      'Cối xay tay hộp gỗ sồi, lưỡi thép chỉnh được độ mịn từ pha phin đến pha phễu. Xay vừa đủ cho mỗi ly ngay trước khi pha để giữ hương. Ngăn kéo hứng bột, vặn tay nhẹ.',
+    details: [
+      ['Chất liệu', 'Gỗ sồi, lưỡi thép không gỉ'],
+      ['Dung tích', 'Khoảng 30 g hạt mỗi lần'],
+      ['Vệ sinh', 'Chải khô, không rửa nước'],
+    ],
+    badge: 'Mới',
+    stock: 25,
+  },
+  {
+    id: 'binh-moka',
+    name: 'Bình moka nhôm 3 cốc',
+    short: 'Bình moka',
+    spec: 'Nhôm, 150 ml',
+    category: 'dung-cu',
+    priceVnd: 360000,
+    costVnd: 180000,
+    art: 'teapot',
+    sku: 'LT-DC-005',
+    photos: [
+      {
+        src: 'products/binh-moka-s1.jpg',
+        alt: 'Bình moka đặt trên bàn gỗ cạnh tách trắng',
+        credit: {
+          author: 'Rawpixel',
+          license: 'CC0 1.0',
+          page: 'https://www.rawpixel.com/image/5926339/photo-image-iphone-phone-public-domain',
+        },
+      },
+      {
+        src: 'products/binh-moka-p1.jpg',
+        alt: 'Bình moka nhôm tay cầm đen trên nền xám',
+        credit: {
+          author: 'Coyau',
+          license: 'CC BY-SA 3.0',
+          page: 'https://commons.wikimedia.org/wiki/File:Moka_KILT._01.jpg',
+        },
+      },
+      {
+        src: 'products/binh-moka-p2.jpg',
+        alt: 'Bình moka nhôm vành đồng tay cầm đen',
+        credit: {
+          author: 'Coyau',
+          license: 'CC BY-SA 3.0',
+          page: 'https://commons.wikimedia.org/wiki/File:Moka_Nova_Espress_fondo_elettrico_01.jpg',
+        },
+      },
+    ],
+    active: true,
+    origin: 'Nhôm đúc, tay cầm chịu nhiệt',
+    blurb: 'Pha cà phê đậm kiểu Ý trên bếp, không cần máy.',
+    description:
+      'Bình moka nhôm đúc ba cốc, đặt trực tiếp lên bếp gas hoặc bếp hồng ngoại. Nước sôi đẩy qua bột cà phê cho ly đậm, gần với espresso. Dùng với Espresso Sài Gòn xay vừa là hợp nhất.',
+    details: [
+      ['Dung tích', '3 cốc, khoảng 150 ml'],
+      ['Chất liệu', 'Nhôm, tay cầm nhựa chịu nhiệt'],
+      ['Vệ sinh', 'Rửa nước, không dùng nước rửa chén mạnh'],
+    ],
+    stock: 40,
+  },
+  {
+    id: 'phieu-loc-v60',
+    name: 'Phễu lọc V60 sứ',
+    short: 'Phễu lọc V60',
+    spec: 'Sứ trắng, cỡ 02',
+    category: 'dung-cu',
+    priceVnd: 320000,
+    costVnd: 160000,
+    art: 'cups',
+    sku: 'LT-DC-006',
+    photos: [
+      {
+        src: 'products/phieu-loc-v60-p1.jpg',
+        alt: 'Phễu lọc có giấy lọc đựng cà phê xay, nhìn từ trên xuống',
+        credit: {
+          author: 'Alanthebox',
+          license: 'CC0 1.0',
+          page: 'https://commons.wikimedia.org/wiki/File:Slow_drip_coffee.jpg',
+        },
+      },
+      {
+        src: 'products/phieu-loc-v60-s1.jpg',
+        alt: 'Bộ pha cà phê phễu nhìn từ trên xuống, cạnh tách đen, thìa và bình sữa',
+        credit: {
+          author: 'Rawpixel',
+          license: 'CC0 1.0',
+          page: 'https://www.rawpixel.com/image/5919289/image-public-domain-hand-person',
+        },
+      },
+    ],
+    active: true,
+    origin: 'Sứ trắng',
+    blurb: 'Pha cà phê phễu sạch vị, kèm 40 giấy lọc.',
+    description:
+      'Phễu lọc sứ trắng cỡ 02 có rãnh xoắn giúp nước chảy đều, cho ly cà phê sạch và sáng vị. Kèm 40 tờ giấy lọc. Hợp với Moka Cầu Đất hay Arabica Honey.',
+    details: [
+      ['Bộ gồm', 'Phễu sứ cỡ 02, 40 giấy lọc'],
+      ['Dùng cho', '1 đến 4 cốc'],
+      ['Vệ sinh', 'Rửa nước ấm'],
+    ],
+    stock: 45,
+  },
+  {
+    id: 'am-thuy-tinh',
+    name: 'Ấm thủy tinh nắp tre',
+    short: 'Ấm thủy tinh',
+    spec: '600 ml, lõi lọc inox',
+    category: 'dung-cu',
+    priceVnd: 290000,
+    costVnd: 140000,
+    art: 'teapot',
+    sku: 'LT-DC-007',
+    photos: [
+      {
+        src: 'products/am-thuy-tinh-p1.jpg',
+        alt: 'Ấm thủy tinh nắp tre đang rót trà ra tách',
+        credit: {
+          author: 'Pannet',
+          license: 'CC BY-SA 4.0',
+          page: 'https://commons.wikimedia.org/wiki/File:%D0%91%D0%B0%D0%B9%D1%85%D0%B0%D0%BE_%D0%98%D0%BD%D1%8C%D1%87%D0%B6%D1%8D%D0%BD%D1%8C_%D0%B2_%D0%B7%D0%B0%D0%B2%D0%B0%D1%80%D0%BD%D0%B8%D0%BA%D0%B5.jpg',
+        },
+      },
+    ],
+    active: true,
+    origin: 'Thủy tinh chịu nhiệt, nắp tre',
+    blurb: 'Nhìn thấy lá trà nở, có lõi lọc tháo rời.',
+    description: 'Ấm thủy tinh chịu nhiệt 600 ml, nắp tre, lõi lọc inox tháo rời. Nhìn rõ búp trà nở trong nước, hợp hãm bạch trà, trà lài và trà hoa.',
+    details: [
+      ['Dung tích', '600 ml'],
+      ['Chất liệu', 'Thủy tinh chịu nhiệt, nắp tre, lõi lọc inox'],
+      ['Sử dụng', 'Không đặt trực tiếp lên bếp'],
+    ],
+    stock: 35,
+  },
+  {
     id: 'qua-sang-tay-nguyen',
     name: 'Quà Sáng Tây Nguyên',
     short: 'Quà Sáng Tây Nguyên',
@@ -589,6 +1325,35 @@ export const PRODUCTS = [
     costVnd: 120000,
     art: 'gift-coffee',
     sku: 'LT-QU-001',
+    photos: [
+      {
+        src: 'products/qua-sang-tay-nguyen-s1.jpg',
+        alt: 'Hộp quà giấy kraft buộc dây hồng trên nền đá trắng',
+        credit: {
+          author: 'Altered Reality',
+          license: 'CC0 1.0',
+          page: 'https://stocksnap.io/photo/gift-box-PIHUS3UFDJ',
+        },
+      },
+      {
+        src: 'products/qua-sang-tay-nguyen-p1.jpg',
+        alt: 'Ba tách cà phê và bánh quy bày trên mặt bàn gỗ',
+        credit: {
+          author: 'Hans Vivek',
+          license: 'CC0 1.0',
+          page: 'https://commons.wikimedia.org/wiki/File:Coffee_Love_(177230717).jpeg',
+        },
+      },
+      {
+        src: 'products/qua-sang-tay-nguyen-p2.jpg',
+        alt: 'Đồi cà phê xanh bên mặt hồ ở Việt Nam',
+        credit: {
+          author: 'P. Hughes',
+          license: 'CC BY 4.0',
+          page: 'https://commons.wikimedia.org/wiki/File:Vietnam_-_coffee_plantation.jpg',
+        },
+      },
+    ],
     origin: 'Lâm Đồng và Đắk Lắk',
     blurb: 'Một túi Phin Sài Gòn 250 g, một phin inox, thiệp viết tay.',
     description:
@@ -612,6 +1377,26 @@ export const PRODUCTS = [
     costVnd: 260000,
     art: 'gift-tea',
     sku: 'LT-QU-002',
+    photos: [
+      {
+        src: 'products/qua-tra-viet-s1.jpg',
+        alt: 'Hộp quà đen buộc nơ kraft kèm thẻ tên',
+        credit: {
+          author: 'David Everett Strickler',
+          license: 'CC0 1.0',
+          page: 'https://stocksnap.io/photo/gift-box-RIJZFSTJNH',
+        },
+      },
+      {
+        src: 'products/qua-tra-viet-p1.jpg',
+        alt: 'Ấm trà đất nung và hai chén trà xanh Thái Nguyên',
+        credit: {
+          author: 'Phương Huy',
+          license: 'CC0 1.0',
+          page: 'https://commons.wikimedia.org/wiki/File:Tr%C3%A0_xanh_Th%C3%A1i_Nguy%C3%AAn_%C4%91%E1%BA%A7u_n%C4%83m,_ng1th1n2022_(%E1%BA%A4m_tr%C3%A0_xanh)_(3).jpg',
+        },
+      },
+    ],
     origin: 'Mộc Châu, Hà Giang, Thái Nguyên',
     blurb: 'Ô long, shan tuyết, trà xanh mỗi loại 50 g cùng cặp tách men rạn.',
     description:
@@ -624,12 +1409,88 @@ export const PRODUCTS = [
     stock: 30,
     active: true,
   },
+  {
+    id: 'qua-khoi-dau-pha-phin',
+    name: 'Bộ khởi đầu pha phin',
+    short: 'Bộ khởi đầu pha phin',
+    spec: 'Cà phê, phin, túi lọc và thiệp',
+    category: 'qua',
+    priceVnd: 399000,
+    costVnd: 175000,
+    art: 'gift-coffee',
+    sku: 'LT-QU-003',
+    photos: [
+      {
+        src: 'products/qua-khoi-dau-pha-phin-p1.jpg',
+        alt: 'Bộ phin, ấm sứ và tách cà phê bày trên khay tre',
+        credit: {
+          author: 'P. Hughes',
+          license: 'CC BY 4.0',
+          page: 'https://commons.wikimedia.org/wiki/File:Vietnam_-_preparing_coffee.jpg',
+        },
+      },
+    ],
+    active: true,
+    origin: 'Lâm Đồng và Đắk Lắk',
+    blurb: 'Phin Sài Gòn 250 g, phin inox, 3 gói túi lọc, thiệp.',
+    description:
+      'Mọi thứ để bắt đầu pha cà phê phin tại nhà: túi Phin Sài Gòn 250 g, phin inox 304 cỡ 6, ba gói cà phê túi lọc để thử và thiệp viết tay. Hộp giấy cứng, sẵn sàng để tặng người mới uống cà phê.',
+    details: [
+      ['Bộ gồm', 'Phin Sài Gòn 250 g, phin inox cỡ 6, 3 gói túi lọc, thiệp'],
+      ['Đóng gói', 'Hộp giấy cứng, lót chống va'],
+    ],
+    badge: 'Quà tặng',
+    featured: true,
+    stock: 40,
+  },
+  {
+    id: 'qua-tra-hoa',
+    name: 'Hộp Trà Hoa',
+    short: 'Hộp Trà Hoa',
+    spec: '2 gói trà, ấm thủy tinh và thiệp',
+    category: 'qua',
+    priceVnd: 790000,
+    costVnd: 380000,
+    art: 'gift-tea',
+    sku: 'LT-QU-004',
+    photos: [
+      {
+        src: 'products/qua-tra-hoa-s1.jpg',
+        alt: 'Bộ ấm tách sứ vẽ hoa hồng nhạt đặt trên bàn',
+        credit: {
+          author: 'Rawpixel',
+          license: 'CC0 1.0',
+          page: 'https://www.rawpixel.com/image/5925080/photo-image-public-domain-free-tea',
+        },
+      },
+      {
+        src: 'products/qua-tra-hoa-p1.jpg',
+        alt: 'Trà trắng pha trong ấm thủy tinh, rót ra tách trong suốt',
+        credit: {
+          author: 'soultea.de/André Helbig',
+          license: 'CC BY-SA 3.0',
+          page: 'https://commons.wikimedia.org/wiki/File:Frisch_aufgebr%C3%BChter_wei%C3%9Fer_Tee_Pai_Mu_Tan.jpg',
+        },
+      },
+    ],
+    active: true,
+    origin: 'Thái Nguyên và Yên Bái',
+    blurb: 'Bạch trà 50 g, trà lài 100 g, ấm thủy tinh nắp tre.',
+    description:
+      'Món quà nhẹ nhàng cho người thích trà thơm: bạch trà Suối Giàng 50 g, trà lài 100 g và ấm thủy tinh nắp tre 600 ml để nhìn trà nở. Kèm thiệp viết tay, đóng hộp giấy cứng lót chống vỡ.',
+    details: [
+      ['Bộ gồm', 'Bạch trà 50 g, trà lài 100 g, ấm thủy tinh 600 ml, thiệp'],
+      ['Đóng gói', 'Hộp giấy cứng, lót chống vỡ'],
+    ],
+    badge: 'Quà tặng',
+    stock: 25,
+  },
 ];
 
 export const productById = (id) => PRODUCTS.find((p) => p.id === id);
 export const categoryById = (id) => CATEGORIES.find((c) => c.id === id);
 
-// ── Dùng cho trang Cách hoạt động: giỏ hàng rút gọn 3 món ─────────────
+// Dùng cho trang Cách hoạt động: giỏ hàng rút gọn 3 món
 export const DEMO_PRODUCT_IDS = ['ca-phe-robusta', 'phin-inox', 'tra-o-long'];
 export const DEFAULT_CART = { 'ca-phe-robusta': 2, 'phin-inox': 1 };
 

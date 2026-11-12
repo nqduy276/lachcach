@@ -1,4 +1,4 @@
-/* ── Giỏ hàng ──────────────────────────────────────────────────── */
+/* Giỏ hàng */
 .cart-page,
 .checkout,
 .orders,
@@ -162,7 +162,7 @@
   font-weight: 700;
 }
 
-/* ── Thanh toán ────────────────────────────────────────────────── */
+/* Thanh toán */
 .steps {
   display: flex;
   flex-wrap: wrap;
@@ -373,7 +373,7 @@
   color: var(--iris-ink);
 }
 
-/* ── Cửa sổ đang xử lý thanh toán ──────────────────────────────── */
+/* Cửa sổ đang xử lý thanh toán */
 dialog.pay-dialog {
   width: min(28rem, calc(100vw - 2rem));
   padding: 0;
@@ -489,7 +489,7 @@ dialog.pay-dialog::backdrop {
   }
 }
 
-/* ── Đơn hàng ──────────────────────────────────────────────────── */
+/* Đơn hàng */
 .order-list {
   display: grid;
   gap: 1rem;
@@ -707,7 +707,7 @@ dialog.pay-dialog::backdrop {
   border: 1px solid rgb(42 27 19 / 0.25);
 }
 
-/* ── Trang thông tin ───────────────────────────────────────────── */
+/* Trang thông tin */
 .prose-page {
   display: grid;
   gap: 1.25rem;
@@ -855,7 +855,7 @@ dialog.pay-dialog::backdrop {
   }
 }
 
-/* ── Phần phụ của trang thanh toán và đơn hàng ─────────────────── */
+/* Phần phụ của trang thanh toán và đơn hàng */
 
 .demo-note {
   display: flex;
@@ -953,7 +953,7 @@ dialog.pay-dialog::backdrop {
   transition: width 600ms cubic-bezier(0.2, 0.9, 0.2, 1);
 }
 
-/* ── Bài chọn gu ───────────────────────────────────────────────── */
+/* Bài chọn gu */
 .quiz-page {
   padding-block: 2.5rem 1rem;
 }

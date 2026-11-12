@@ -18,13 +18,13 @@ Mọi câu lệnh dùng tham số (không ghép chuỗi từ dữ liệu ngườ
 
 ## Bảng
 
-| Nhóm | Bảng |
-| --- | --- |
-| Khách hàng | `customers` (mật khẩu băm scrypt, mã giới thiệu), `sessions` (chỉ lưu SHA-256 của mã đăng nhập) |
-| Bán hàng | `products` (cột lõi cộng JSON `data`), `orders` (cột lõi cộng JSON `payload`), `order_items`, `reviews` (một đánh giá mỗi khách mỗi sản phẩm) |
-| Trợ lý | `chat_messages` (theo tài khoản), `chat_stats` (số đếm ẩn danh) |
-| Vận hành | `settings` (hồ sơ cửa hàng, ngân hàng nhận tiền), `contact_messages`, `audit_log`, `uploads` (ảnh sản phẩm) |
-| Số đếm ẩn danh | `events` (hành vi theo ngày), `shares` (lượt chia sẻ), `referrals` (thưởng giới thiệu) |
+| Nhóm           | Bảng                                                                                                                                          |
+| -------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| Khách hàng     | `customers` (mật khẩu băm scrypt, mã giới thiệu), `sessions` (chỉ lưu SHA-256 của mã đăng nhập)                                               |
+| Bán hàng       | `products` (cột lõi cộng JSON `data`), `orders` (cột lõi cộng JSON `payload`), `order_items`, `reviews` (một đánh giá mỗi khách mỗi sản phẩm) |
+| Trợ lý         | `chat_messages` (theo tài khoản), `chat_stats` (số đếm ẩn danh)                                                                               |
+| Vận hành       | `settings` (hồ sơ cửa hàng, ngân hàng nhận tiền), `contact_messages`, `audit_log`, `uploads` (ảnh sản phẩm)                                   |
+| Số đếm ẩn danh | `events` (hành vi theo ngày), `shares` (lượt chia sẻ), `referrals` (thưởng giới thiệu)                                                        |
 
 ## Làm việc với cơ sở dữ liệu
 

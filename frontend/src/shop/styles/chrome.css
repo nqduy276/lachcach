@@ -1,4 +1,4 @@
-/* ── Thanh trên cùng ───────────────────────────────────────────── */
+/* Thanh trên cùng */
 .topbar {
   background: var(--ink);
   color: var(--kraft-light);
@@ -33,7 +33,7 @@
   color: var(--ink);
 }
 
-/* ── Đầu trang ─────────────────────────────────────────────────── */
+/* Đầu trang */
 .site-header {
   position: sticky;
   top: 0;
@@ -206,7 +206,7 @@
   border-radius: 50%;
 }
 
-/* ── Ngăn kéo giỏ hàng ─────────────────────────────────────────── */
+/* Ngăn kéo giỏ hàng */
 dialog.drawer {
   width: min(440px, 100vw);
   height: 100dvh;
@@ -346,7 +346,7 @@ dialog.drawer::backdrop {
   text-align: center;
 }
 
-/* ── Chân trang ────────────────────────────────────────────────── */
+/* Chân trang */
 .site-footer {
   margin-top: 5rem;
   background: var(--ink);
@@ -452,7 +452,7 @@ main:has(.newsletter) + .site-footer {
   margin-top: 0;
 }
 
-/* ── Thông báo nhanh ───────────────────────────────────────────── */
+/* Thông báo nhanh */
 .toast-host {
   position: fixed;
   left: 50%;

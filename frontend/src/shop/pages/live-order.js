@@ -4,7 +4,7 @@
 import { markSvg } from '../../common/brand.js';
 import { fill, h } from '../../common/dom.js';
 import { dateText, price } from '../logic/format.js';
-import { awaitingTransfer, liveStatus } from '../logic/live-status.js';
+import { awaitingTransfer, liveStatus, methodName } from '../logic/live-status.js';
 import { accountStore } from '../state/account.js';
 import { api } from '../state/api.js';
 import { productById } from '../state/catalog-store.js';
@@ -20,8 +20,6 @@ export const liveChip = (order) => {
   const { label, tone } = liveStatus(order);
   return h('span', { class: `chip-state is-${tone}` }, label);
 };
-
-const methodName = (method) => (method === 'bank' ? 'Chuyển khoản ngân hàng' : 'Thanh toán khi nhận hàng (COD)');
 
 async function copy(text, message) {
   try {

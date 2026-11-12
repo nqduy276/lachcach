@@ -5,13 +5,12 @@
 import { breakEven, flattenOrders, rangeStart, sampleData, summarize } from '#shared/commerce/analytics.js';
 import { events } from '#shared/commerce/events.js';
 import { CATEGORIES, categoryById } from '#shared/data/catalog.js';
-import { METHODS } from '#shared/data/methods.js';
 
 import { markSvg } from '../../common/brand.js';
 import { fill, fromHtml, h } from '../../common/dom.js';
 import { ART_IDS, artSvg } from '../art/art.js';
 import { dateText, vndText } from '../logic/format.js';
-import { isLiveOrder } from '../logic/live-status.js';
+import { isLiveOrder, methodName } from '../logic/live-status.js';
 import { customerPaymentLabel, orderControls, runControl } from '../logic/orderTools.js';
 import { api } from '../state/api.js';
 import { catalog, slugify } from '../state/catalog-store.js';
@@ -41,7 +40,7 @@ const tabsNow = () => (server.on ? [...TABS, ...SERVER_TABS] : TABS);
 
 const view = { days: 30, sample: null };
 
-// ── Kết nối máy chủ ───────────────────────────────────────────────
+// Kết nối máy chủ
 // Khi máy chủ chạy và quản trị viên đã đăng nhập (mật khẩu ADMIN_PASSWORD của máy chủ), mọi số liệu, đơn hàng và sản phẩm đọc/ghi
 // trong cơ sở dữ liệu thật; không có máy chủ thì trang dùng dữ liệu trong trình duyệt như trước.
 const server = { on: false, data: null };
@@ -185,19 +184,20 @@ function demoControls() {
   return h(
     'div',
     { class: 'admin-toolbar-actions' },
-    h(
-      'button',
-      {
-        type: 'button',
-        class: 'btn btn-quiet btn-small',
-        onClick: () =>
-          run(
-            () => api.admin.seedDemo(),
-            (r) => `Đã nạp ${r.orders} đơn mẫu của ${r.customers} khách`,
-          ),
-      },
-      'Nạp dữ liệu mẫu 90 ngày',
-    ),
+    !storefront.isLive() &&
+      h(
+        'button',
+        {
+          type: 'button',
+          class: 'btn btn-quiet btn-small',
+          onClick: () =>
+            run(
+              () => api.admin.seedDemo(),
+              (r) => `Đã nạp ${r.orders} đơn mẫu của ${r.customers} khách`,
+            ),
+        },
+        'Nạp dữ liệu mẫu 90 ngày',
+      ),
     h(
       'button',
       {
@@ -275,7 +275,7 @@ function customersPanel({ customers, shares }) {
 const pct = (v, digits = 1) => `${(v * 100).toFixed(digits).replace('.', ',')}%`;
 const FULFILLMENT_LABELS = { packing: 'Đang chuẩn bị', shipped: 'Đã gửi đi', delivered: 'Đã giao' };
 
-// ── Khung ─────────────────────────────────────────────────────────
+// Khung
 export function mount(root, { segments }) {
   const tab = segments[0] ?? '';
   const body = h('div', { class: 'admin-body' });
@@ -338,7 +338,7 @@ export function mount(root, { segments }) {
   };
 }
 
-// ── Tổng quan ─────────────────────────────────────────────────────
+// Tổng quan
 function overviewTab(body) {
   const realPaid = store.get().orders.length;
   view.sample ??= realPaid < 3;
@@ -473,7 +473,7 @@ function overviewTab(body) {
                   h(
                     'tr',
                     null,
-                    h('th', { scope: 'row' }, METHODS[id]?.name.split(' (')[0] ?? id),
+                    h('th', { scope: 'row' }, methodName(id)),
                     h('td', { class: 'num' }, m.orders),
                     h('td', { class: 'num' }, pct(m.orders / s.orders, 0)),
                     h('td', { class: 'num' }, pct(m.feesVnd / m.revenueVnd, 2)),
@@ -530,12 +530,12 @@ function overviewTab(body) {
 function insights(s, methods) {
   const out = [];
   const fee = methods.filter(([, m]) => m.orders >= 3).map(([id, m]) => [id, m.feesVnd / m.revenueVnd, m.orders]);
-  if (fee.length > 1) {
-    const worst = [...fee].sort((a, b) => b[1] - a[1])[0];
-    const best = [...fee].sort((a, b) => a[1] - b[1])[0];
+  const worst = [...fee].sort((a, b) => b[1] - a[1])[0];
+  const best = [...fee].sort((a, b) => a[1] - b[1])[0];
+  if (fee.length > 1 && worst[1] > best[1]) {
     out.push([
       'card',
-      `${METHODS[worst[0]].name.split(' (')[0]} có phí cao nhất: ${pct(worst[1], 2)} giá trị đơn, trong khi ${METHODS[best[0]].name.split(' (')[0]} chỉ ${pct(best[1], 2)}.`,
+      `${methodName(worst[0])} có phí cao nhất: ${pct(worst[1], 2)} giá trị đơn, trong khi ${methodName(best[0])} chỉ ${pct(best[1], 2)}.`,
       'Đặt phương thức rẻ nhất lên đầu danh sách chọn cho khách phù hợp, hoặc khuyến khích bằng ưu đãi nhỏ, để giảm chi phí thanh toán.',
     ]);
   }
@@ -623,7 +623,7 @@ function breakEvenPanel(s) {
   );
 }
 
-// ── Sản phẩm ──────────────────────────────────────────────────────
+// Sản phẩm
 function productsTab(body) {
   const dialog = h('dialog', { class: 'admin-dialog', 'aria-label': 'Sản phẩm' });
   dialog.addEventListener('click', (e) => {
@@ -922,7 +922,7 @@ function productsTab(body) {
   };
 }
 
-// ── Đơn hàng ──────────────────────────────────────────────────────
+// Đơn hàng
 function ordersTab(body) {
   // Cửa hàng bán thật: bảng đơn thật với đủ việc cần làm (nhận tiền, giao vận, hủy, ghi chú, in phiếu).
   if (server.on && storefront.isLive()) {
@@ -971,7 +971,7 @@ function ordersTab(body) {
                         'td',
                         null,
                         h('span', { class: `chip-state ${bad ? 'is-bad' : 'is-ok'}` }, customerPaymentLabel(o.payment.state)),
-                        h('p', { class: 'muted small' }, METHODS[o.payment.method]?.name.split(' (')[0]),
+                        h('p', { class: 'muted small' }, methodName(o.payment.method)),
                       ),
                       h('td', null, FULFILLMENT_LABELS[o.fulfillment] ?? o.fulfillment),
                       h(

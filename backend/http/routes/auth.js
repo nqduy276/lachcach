@@ -8,7 +8,7 @@ import { HttpError } from '../core.js';
 import { clean, validEmail } from '../validate.js';
 
 export function registerAuthRoutes({ route, db, now, limit }) {
-  // ── Tài khoản khách ──────────────────────────────────────────────
+  // Tài khoản khách
   const sessionResponse = (customer) => ({ token: createSession(db, customer.id, now().getTime()), account: accountView(db, customer) });
 
   route(

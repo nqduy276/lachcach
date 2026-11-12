@@ -156,7 +156,7 @@ function box({ x, y, w, h, dx, dy, fill, regColor = null, open = false }) {
   };
 }
 
-// ── Cà phê ────────────────────────────────────────────────────────
+// Cà phê
 const BAG_FRONT = 'M126 120L262 120L268 326Q194 346 120 326Z';
 const BAG_SIDE = 'M262 120L298 132L304 314Q292 330 268 326Z';
 
@@ -259,7 +259,7 @@ const dripBox = () => {
   ${steam(278, 226, C.leaf)}`;
 };
 
-// ── Trà ───────────────────────────────────────────────────────────
+// Trà
 /** Lon trà: hình trụ có nắp rộng hơn thân, dải nhãn quấn quanh (chữ ở trên, lá ở dưới, không chồng nhau). */
 const teaTin = ({ withShadow = true, withSteam = true, loose = true } = {}) => {
   const body = cylinder({ cx: 200, rx: 70, ry: 16, top: 164, bottom: 324, fill: C.leaf, regColor: C.honey });
@@ -376,7 +376,7 @@ const jarLotus = () => `
   )}
   ${steam(200, 112, C.clay)}`;
 
-// ── Dụng cụ pha ───────────────────────────────────────────────────
+// Dụng cụ pha
 // Mỗi bộ dụng cụ đứng chung trên một khay gỗ tròn: các món chạm vào nhau, che nhau và đổ bóng lên cùng một mặt,
 // nên đọc thành một khối thay vì từng món rời. Món nào cũng có bóng chạm khay (`rest`), cùng hướng sáng với phần còn lại.
 
@@ -536,7 +536,7 @@ const teapot = () => `
   )}
   ${steam(78, 188, C.leaf)}`;
 
-// ── Hộp quà ───────────────────────────────────────────────────────
+// Hộp quà
 /** Huy hiệu hạt và lá dán trên hộp quà (bản rút gọn của logo). */
 const sticker = (cx, cy) => `
   <g transform="translate(${cx} ${cy})">

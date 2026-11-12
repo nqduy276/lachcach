@@ -38,7 +38,7 @@ const rot180 = (strokes, xc, yc) => strokes.map((s) => mapStroke(s, ([x, y]) => 
 
 const bowl = () => ring(150, M, 150, (X - B) / 2);
 
-// ── Chữ thường ─────────────────────────────────────────────────────
+// Chữ thường
 const arch = (cx, r, top = X) => arc(cx, top - r, r, r, 180, 0);
 const lower = {
   a: [
@@ -270,7 +270,7 @@ lower['đ'] = [
   ],
 ];
 
-// ── Chữ hoa ────────────────────────────────────────────────────────
+// Chữ hoa
 const capH = C - B;
 const upper = {
   A: [
@@ -506,7 +506,7 @@ upper['Đ'] = [
 // Chữ hoa rộng hơn một chút để cân với chữ thường và nét bút bản rộng
 for (const k of Object.keys(upper)) upper[k] = upper[k].map((s) => mapStroke(s, ([x, y]) => [x * 1.16, y]));
 
-// ── Chữ số ─────────────────────────────────────────────────────────
+// Chữ số
 const six = [arc(260, 200, 260, 456, 180, 98), ring(150, 200, 150, 156)];
 const digits = {
   0: [ring(150, (B + C) / 2, 150, capH / 2)],
@@ -547,7 +547,7 @@ const digits = {
   9: rot180(six, 150, (B + C) / 2),
 };
 
-// ── Dấu câu và ký hiệu ─────────────────────────────────────────────
+// Dấu câu và ký hiệu
 const punct = {
   ' ': [],
   '.': [round(0, B + 4)],
@@ -876,7 +876,7 @@ delete punct['₫'];
 
 export const BASE = { ...lower, ...upper, ...digits, ...punct };
 
-// ── Dấu phụ (gốc toạ độ: giữa đáy dấu) ─────────────────────────────
+// Dấu phụ (gốc toạ độ: giữa đáy dấu)
 const small = (strokes, r = 21) => strokes.map((s) => withPen(s, r));
 const mark = {
   acute: small([

@@ -1,6 +1,12 @@
 // Trạng thái đơn hàng khi cửa hàng bán thật (thanh toán khi nhận hàng và chuyển khoản), tính từ dữ liệu đơn. Hàm thuần, có test.
 
+import { METHODS } from '#shared/data/methods.js';
+
 const PAID = new Set(['AUTHORIZED', 'CAPTURED', 'SETTLED']);
+const LIVE_METHODS = { bank: 'Chuyển khoản ngân hàng', cod: 'Thanh toán khi nhận hàng' };
+
+/** Tên một phương thức thanh toán, cả cách thanh toán mô phỏng lẫn cách thanh toán của cửa hàng bán thật. */
+export const methodName = (method) => LIVE_METHODS[method] ?? METHODS[method]?.name.split(' (')[0] ?? method;
 
 export const isLiveOrder = (order) => ['cod', 'bank'].includes(order?.payment?.method);
 

@@ -3,6 +3,7 @@
 // Hàm thuần, có test. Dữ liệu mẫu là sinh ngẫu nhiên có hạt giống cố định, chỉ để trang quản trị không trống
 // khi chưa có đơn thật; luôn được gắn nhãn là dữ liệu mẫu ở giao diện.
 
+import { FEE_SCHEDULES } from '../data/feeSchedules.js';
 import { computeFees } from '../domain/fees.js';
 import { dayKey } from './events.js';
 
@@ -46,7 +47,7 @@ export function flattenOrders(orders) {
   }));
 }
 
-// ── Dữ liệu mẫu ───────────────────────────────────────────────────
+// Dữ liệu mẫu
 /** Bộ sinh số ngẫu nhiên có hạt giống (mulberry32): cùng hạt giống thì cùng kết quả. */
 export function rng(seed) {
   let a = seed >>> 0;
@@ -153,7 +154,7 @@ export function sampleData({ products, days = 90, today = new Date(), seed = 202
   return { orders, events };
 }
 
-// ── Tổng hợp ──────────────────────────────────────────────────────
+// Tổng hợp
 const sum = (list, pick) => list.reduce((s, x) => s + pick(x), 0);
 
 /**
@@ -182,7 +183,8 @@ export function summarize({ orders, events, products, from, to }) {
   const byMethod = {};
   const byCity = {};
   for (const o of paidOrders) {
-    const fee = computeFees({ method: o.method, country: o.country, grossSettleMinor: o.totalVnd })?.totalFeeMinor ?? 0;
+    // COD và chuyển khoản (chế độ bán thật) không qua cổng thanh toán nên không có biểu phí.
+    const fee = o.method in FEE_SCHEDULES ? (computeFees({ method: o.method, country: o.country, grossSettleMinor: o.totalVnd })?.totalFeeMinor ?? 0) : 0;
     feesVnd += fee;
     const m = (byMethod[o.method] ??= { orders: 0, revenueVnd: 0, feesVnd: 0 });
     m.orders += 1;

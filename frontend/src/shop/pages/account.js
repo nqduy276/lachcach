@@ -47,7 +47,7 @@ export function mount(root, { query }) {
     form[key] = e.target.value;
   };
 
-  // ── Chưa đăng nhập ────────────────────────────────────────────
+  // Chưa đăng nhập
   async function submitAuth(e) {
     e.preventDefault();
     if (busy) return;
@@ -159,7 +159,7 @@ export function mount(root, { query }) {
     );
   }
 
-  // ── Đã đăng nhập ──────────────────────────────────────────────
+  // Đã đăng nhập
   async function loadOrders() {
     try {
       orders = (await api.account.orders()).orders;

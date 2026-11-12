@@ -1,4 +1,4 @@
-/* ── Màn hình Demo ─────────────────────────────────────────────── */
+/* Màn hình Demo */
 
 .demo-intro {
   display: grid;
@@ -32,7 +32,7 @@
   top: 5.25rem;
 }
 
-/* ── Phiếu thanh toán (cột trái) ───────────────────────────────── */
+/* Phiếu thanh toán (cột trái) */
 
 .checkout {
   display: grid;
@@ -317,7 +317,7 @@
   color: var(--ink-2);
 }
 
-/* ── Sân khấu (cột phải) ───────────────────────────────────────── */
+/* Sân khấu (cột phải) */
 
 .stage {
   min-width: 0;
@@ -404,7 +404,7 @@
   color: var(--ink-2);
 }
 
-/* ── Sơ đồ tuần tự ─────────────────────────────────────────────── */
+/* Sơ đồ tuần tự */
 
 .seq {
   background: var(--panel);
@@ -647,7 +647,7 @@
   }
 }
 
-/* ── Khung giải thích và biên nhận ─────────────────────────────── */
+/* Khung giải thích và biên nhận */
 
 .stage-bottom {
   display: grid;
@@ -816,7 +816,7 @@
   color: var(--bad);
 }
 
-/* ── Biểu đồ chia phí (dùng ở biên nhận và trang Phí) ──────────── */
+/* Biểu đồ chia phí (dùng ở biên nhận và trang Phí) */
 
 .feebar {
   display: flex;
@@ -885,7 +885,7 @@
   font-size: var(--fs-1);
 }
 
-/* ── Màn hình hẹp ──────────────────────────────────────────────── */
+/* Màn hình hẹp */
 
 @media (max-width: 1100px) {
   .demo-grid {

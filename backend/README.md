@@ -19,23 +19,23 @@ Quy tắc: `routes/` chỉ nhận yêu cầu và trả kết quả; quy tắc ng
 
 Đặt trong `web/.env` (không đưa vào git); mẫu ở `web/.env.example`.
 
-| Biến | Mặc định | Ý nghĩa |
-| --- | --- | --- |
-| `PORT` | `8787` | cổng |
-| `DB_PATH` | `database/data/lachtach.db` | tệp cơ sở dữ liệu; bản sao lưu nằm cạnh, trong thư mục `sao-luu/` |
-| `STORE_MODE` | `demo` | `demo`: thanh toán mô phỏng (đồ án). `live`: bán thật, chỉ có thanh toán khi nhận hàng và chuyển khoản; bắt buộc `ADMIN_PASSWORD` từ 12 ký tự |
-| `ADMIN_PASSWORD` | `lachtach-demo` | mật khẩu quản trị; **đổi khi đưa lên mạng** (máy chủ cảnh báo nếu dùng mặc định) |
-| `PUBLIC_URL` | lấy từ tiêu đề `Host` | địa chỉ công khai dùng trong trang chia sẻ, sơ đồ trang và danh mục |
-| `ORDER_EXPIRE_HOURS` | `24` | chế độ live: đơn chuyển khoản chưa thấy tiền sau số giờ này sẽ tự hủy và hoàn tồn kho (1 đến 720) |
-| `ORDER_WEBHOOK_URL` | (trống) | địa chỉ nhận thông báo đơn mới, đơn hủy, tin liên hệ (Slack, Discord, Zapier) |
-| `BACKUP_KEEP` | `14` | số bản sao lưu hằng ngày giữ lại |
-| `GEMINI_API_KEY` | (trống) | khóa Gemini lấy ở https://aistudio.google.com/apikey ; trống thì tắt AI, trợ lý và gợi ý dùng luật |
-| `GEMINI_MODEL` | `gemini-3.5-flash-lite` | mô hình |
-| `GEMINI_DAILY_LIMIT` | `300` | số lượt gọi AI tối đa mỗi ngày cho cả cửa hàng (mỗi địa chỉ tối đa 60) |
-| `GEMINI_TIMEOUT_MS`, `GEMINI_ENDPOINT` | `8000`, địa chỉ Google | tùy chọn |
-| `CHAT_RETENTION_DAYS` | `30` | số ngày giữ lịch sử trò chuyện của khách đã đăng nhập (1 đến 365) |
-| `CHAT_KEEP_MESSAGES` | `50` | số tin tối đa mỗi người (2 đến 500) |
-| `API_PORT` | `8787` | chỉ cho `npm run dev`: cổng của máy chủ API (không dùng `PORT` vì nhiều công cụ đặt `PORT` cho trang web) |
+| Biến                                   | Mặc định                    | Ý nghĩa                                                                                                                                       |
+| -------------------------------------- | --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `PORT`                                 | `8787`                      | cổng                                                                                                                                          |
+| `DB_PATH`                              | `database/data/lachtach.db` | tệp cơ sở dữ liệu; bản sao lưu nằm cạnh, trong thư mục `sao-luu/`                                                                             |
+| `STORE_MODE`                           | `demo`                      | `demo`: thanh toán mô phỏng (đồ án). `live`: bán thật, chỉ có thanh toán khi nhận hàng và chuyển khoản; bắt buộc `ADMIN_PASSWORD` từ 12 ký tự |
+| `ADMIN_PASSWORD`                       | `lachtach-demo`             | mật khẩu quản trị; **đổi khi đưa lên mạng** (máy chủ cảnh báo nếu dùng mặc định)                                                              |
+| `PUBLIC_URL`                           | lấy từ tiêu đề `Host`       | địa chỉ công khai dùng trong trang chia sẻ, sơ đồ trang và danh mục                                                                           |
+| `ORDER_EXPIRE_HOURS`                   | `24`                        | chế độ live: đơn chuyển khoản chưa thấy tiền sau số giờ này sẽ tự hủy và hoàn tồn kho (1 đến 720)                                             |
+| `ORDER_WEBHOOK_URL`                    | (trống)                     | địa chỉ nhận thông báo đơn mới, đơn hủy, tin liên hệ (Slack, Discord, Zapier)                                                                 |
+| `BACKUP_KEEP`                          | `14`                        | số bản sao lưu hằng ngày giữ lại                                                                                                              |
+| `GEMINI_API_KEY`                       | (trống)                     | khóa Gemini lấy ở https://aistudio.google.com/apikey ; trống thì tắt AI, trợ lý và gợi ý dùng luật                                            |
+| `GEMINI_MODEL`                         | `gemini-3.5-flash-lite`     | mô hình                                                                                                                                       |
+| `GEMINI_DAILY_LIMIT`                   | `300`                       | số lượt gọi AI tối đa mỗi ngày cho cả cửa hàng (mỗi địa chỉ tối đa 60)                                                                        |
+| `GEMINI_TIMEOUT_MS`, `GEMINI_ENDPOINT` | `8000`, địa chỉ Google      | tùy chọn                                                                                                                                      |
+| `CHAT_RETENTION_DAYS`                  | `30`                        | số ngày giữ lịch sử trò chuyện của khách đã đăng nhập (1 đến 365)                                                                             |
+| `CHAT_KEEP_MESSAGES`                   | `50`                        | số tin tối đa mỗi người (2 đến 500)                                                                                                           |
+| `API_PORT`                             | `8787`                      | chỉ cho `npm run dev`: cổng của máy chủ API (không dùng `PORT` vì nhiều công cụ đặt `PORT` cho trang web)                                     |
 
 ## Gemini: gửi gì đi và không gửi gì
 

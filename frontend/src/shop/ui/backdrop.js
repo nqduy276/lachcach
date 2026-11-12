@@ -11,7 +11,7 @@ import { productById } from '../state/catalog-store.js';
 import { themeForArt } from './backdrop-themes.js';
 import { prefersReducedMotion } from './motion.js';
 
-// ── Hình các loại hạt (dùng chung qua <use>) ──────────────────────
+// Hình các loại hạt (dùng chung qua <use>)
 const SYMBOLS = `
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
   <filter id="ink-rough" x="-6%" y="-6%" width="112%" height="112%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.600" xChannelSelector="R" yChannelSelector="G"/></filter>
@@ -133,7 +133,7 @@ function createBackdrop(container, { ambient = false } = {}) {
   };
 }
 
-// ── Quản lý: nền chung, chủ đề theo con trỏ và theo trang ─────────
+// Quản lý: nền chung, chủ đề theo con trỏ và theo trang
 let stage = null;
 let hovered = null;
 let pageThemeId = null;

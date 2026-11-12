@@ -10,7 +10,7 @@ html {
   color: var(--ink);
 }
 
-/* ── Hình sản phẩm: bộ phận chuyển động riêng của từng món ─────── */
+/* Hình sản phẩm: bộ phận chuyển động riêng của từng món */
 .art .fx {
   transform-box: view-box;
 }
@@ -221,7 +221,7 @@ html {
   }
 }
 
-/* ── Ô sản phẩm nghiêng theo con trỏ, hình bên trong trôi ngược lại ─ */
+/* Ô sản phẩm nghiêng theo con trỏ, hình bên trong trôi ngược lại ─ */
 .art-tile {
   transform: perspective(820px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
   transition:
@@ -282,7 +282,7 @@ html {
   background-size: 100% 3px;
 }
 
-/* ── Nút: ánh sáng chạy theo con trỏ, dấu cộng xoay, nhấn lún ────── */
+/* Nút: ánh sáng chạy theo con trỏ, dấu cộng xoay, nhấn lún */
 .btn {
   position: relative;
   isolation: isolate;
@@ -320,7 +320,7 @@ html {
     color 160ms;
 }
 
-/* ── Điều hướng ────────────────────────────────────────────────── */
+/* Điều hướng */
 .main-nav a::after {
   content: '';
   position: absolute;
@@ -373,7 +373,7 @@ html {
   }
 }
 
-/* ── Hiện dần khi cuộn tới ─────────────────────────────────────── */
+/* Hiện dần khi cuộn tới */
 @media (prefers-reduced-motion: no-preference) {
   .reveal {
     opacity: 0;
@@ -389,7 +389,7 @@ html {
   }
 }
 
-/* ── Tim bắn tung ra khi thêm yêu thích ────────────────────────── */
+/* Tim bắn tung ra khi thêm yêu thích */
 .wish {
   overflow: visible;
 }
@@ -409,7 +409,7 @@ html {
   pointer-events: none;
 }
 
-/* ── Hình bay vào giỏ ──────────────────────────────────────────── */
+/* Hình bay vào giỏ */
 .fly {
   position: fixed !important;
   z-index: 500;
@@ -418,7 +418,7 @@ html {
   box-shadow: 6px 6px 0 var(--clay);
 }
 
-/* ── Thanh tiến độ cuộn ────────────────────────────────────────── */
+/* Thanh tiến độ cuộn */
 .scroll-progress {
   position: absolute;
   left: 0;
@@ -431,7 +431,7 @@ html {
   pointer-events: none;
 }
 
-/* ── Chuyển trang mượt (View Transitions) ──────────────────────── */
+/* Chuyển trang mượt (View Transitions) */
 .site-header {
   view-transition-name: site-header;
 }
@@ -469,7 +469,7 @@ html {
   }
 }
 
-/* ── Đổi bước thanh toán ───────────────────────────────────────── */
+/* Đổi bước thanh toán */
 @media (prefers-reduced-motion: no-preference) {
   .panel.enter-next {
     animation: panel-next 420ms var(--ease-out) both;

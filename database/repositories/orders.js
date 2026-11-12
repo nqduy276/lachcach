@@ -115,7 +115,7 @@ export function restockOrder(db, id) {
   return items.reduce((n, i) => n + i.qty, 0);
 }
 
-// ── Gợi ý: những món hay được mua cùng nhau ───────────────────────
+// Gợi ý: những món hay được mua cùng nhau
 /** Món được mua cùng `productId` trong cùng một đơn, nhiều nhất trước. `confidence` là tỷ lệ đơn có `productId` cũng có món này. */
 export function coPurchased(db, productId, limit = 6) {
   const base = db

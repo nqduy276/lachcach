@@ -1,4 +1,4 @@
-/* ── Khung hình sản phẩm ───────────────────────────────────────────
+/* Khung hình sản phẩm
    Một mảng màu nền của nhóm hàng, viền mực nâu, lớp màu nhấn lệch phía sau (cùng quy tắc với biểu tượng).
    Rê chuột thì ô nhấc lên khỏi mặt giấy: lớp màu lệch xa hơn. */
 .art-tile {
@@ -31,7 +31,7 @@
   }
 }
 
-/* ── Nút sáng dùng trên nền tối ────────────────────────────────── */
+/* Nút sáng dùng trên nền tối */
 .btn-light {
   background: var(--paper);
   border-color: var(--paper);
@@ -47,7 +47,7 @@
   box-shadow: 0 0 0 var(--honey);
 }
 
-/* ── Hero chia hai vùng: Hạt (tờ giấy kraft) và Lá (tờ giấy lá) gặp nhau ở đường rãnh hạt cà phê ──
+/* Hero chia hai vùng: Hạt (tờ giấy kraft) và Lá (tờ giấy lá) gặp nhau ở đường rãnh hạt cà phê
    Nửa Lá cắt bằng mặt nạ có đường cong chữ S; con trỏ lệch về bên nào thì đường gặp nhau dịch sang phía kia. */
 @property --seam {
   syntax: '<number>';
@@ -91,13 +91,17 @@
 }
 
 .hero-hat {
-  background: var(--grain), radial-gradient(62% 72% at 16% 22%, #dcc6a2 0%, transparent 72%), var(--kraft);
-  color: var(--ink);
+  background:
+    linear-gradient(90deg, rgb(32 21 14 / 0.84) 0%, rgb(32 21 14 / 0.55) 50%, rgb(32 21 14 / 0.2) 100%),
+    url('../../assets/hero/coffee.jpg') 60% center / cover;
+  color: #fff;
 }
 
 .hero-la {
-  background: var(--grain), radial-gradient(62% 72% at 84% 22%, #e4ead2 0%, transparent 72%), #c7d1b0;
-  color: var(--leaf-deep);
+  background:
+    linear-gradient(270deg, rgb(18 34 20 / 0.84) 0%, rgb(18 34 20 / 0.55) 50%, rgb(18 34 20 / 0.2) 100%),
+    url('../../assets/hero/tea.jpg') center 40% / cover;
+  color: #fff;
   --mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 100' preserveAspectRatio='none'%3E%3Cpath d='M100 0C103 18 97 34 100 50C103 66 97 82 100 100H300V0Z'/%3E%3C/svg%3E");
   -webkit-mask: var(--mask) calc((100 - var(--seam)) * 0.5%) 0 / 300% 100% no-repeat;
   mask: var(--mask) calc((100 - var(--seam)) * 0.5%) 0 / 300% 100% no-repeat;
@@ -109,7 +113,7 @@
   inset: 0;
   z-index: 2;
   pointer-events: none;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 100' preserveAspectRatio='none'%3E%3Cpath d='M100 0C103 18 97 34 100 50C103 66 97 82 100 100' fill='none' stroke='%232b1f17' stroke-width='3.200' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 100' preserveAspectRatio='none'%3E%3Cpath d='M100 0C103 18 97 34 100 50C103 66 97 82 100 100' fill='none' stroke='%23f3ecdd' stroke-width='3.200' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")
     calc((100 - var(--seam)) * 0.5%) 0 / 300% 100% no-repeat;
   filter: drop-shadow(5px 2px 0 var(--clay));
   /* Nét mực chỉ hiện từ dưới dòng tiêu đề, để chữ không bị đường gặp nhau cắt ngang */
@@ -156,10 +160,6 @@
   transition: translate 500ms ease-out;
 }
 
-.hero-la .hero-word {
-  color: var(--leaf-deep);
-}
-
 .hero-sub {
   max-width: 19rem;
   color: color-mix(in srgb, currentColor 78%, transparent);
@@ -171,48 +171,20 @@
   margin-top: 0.3rem;
 }
 
-.hero-la .btn-primary {
+.hero .btn-primary {
   --regis: 3px;
-  box-shadow: var(--regis) var(--regis) 0 var(--leaf-mid);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: var(--regis) var(--regis) 0 var(--clay);
 }
 
-.hero-la .btn-primary:hover:not(:disabled) {
-  box-shadow: 0 0 0 var(--leaf-mid);
+.hero .btn-primary:hover:not(:disabled) {
+  box-shadow: 0 0 0 var(--clay);
 }
 
 .hs {
   translate: calc(var(--hx, 0) * var(--k, 8px)) calc(var(--hy, 0) * var(--k, 8px));
   transition: translate 520ms ease-out;
-}
-
-.hero-art {
-  display: block;
-  flex: none;
-  width: clamp(9.5rem, 21vw, 19rem);
-}
-
-.hero-art svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
-}
-
-.hs-branch {
-  position: absolute;
-  top: 6.4rem;
-  z-index: 0;
-  pointer-events: none;
-}
-
-.hs-coffee {
-  left: 0.6rem;
-  width: clamp(5rem, 9vw, 8.5rem);
-}
-
-.hs-tea {
-  right: 0.6rem;
-  width: clamp(4rem, 7vw, 6.5rem);
 }
 
 /* Con dấu ngày rang đóng đúng chỗ hai tờ giấy gặp nhau, đi theo đường gặp nhau */
@@ -224,14 +196,15 @@
   z-index: 3;
   width: var(--sw);
   margin-left: calc(var(--sw) / -2);
-  color: var(--clay);
+  color: var(--paper);
   rotate: -14deg;
-  mix-blend-mode: multiply;
   filter: url(#ink-rough);
   pointer-events: none;
 }
 
 .hero-head {
+  color: #fff;
+  text-shadow: 0 1px 14px rgb(0 0 0 / 0.4);
   position: absolute;
   inset: 1.5rem 0 auto;
   z-index: 4;
@@ -252,7 +225,14 @@
 }
 
 .hero-head .eyebrow {
+  flex-wrap: wrap;
+  justify-content: center;
+  color: #f0c9a8;
   font-size: 0.75rem;
+}
+
+.hero-head h1 em {
+  color: #f0c9a8;
 }
 
 .hero-mark {
@@ -260,8 +240,8 @@
   z-index: 3;
   width: 1.2rem;
   height: 1.2rem;
-  color: var(--ink);
-  opacity: 0.45;
+  color: #fff;
+  opacity: 0.55;
 }
 
 .hero-mark svg {
@@ -353,65 +333,6 @@
 }
 
 /* Cành vẽ tay */
-.fl {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
-}
-
-.fl-leaf {
-  fill: var(--leaf-mid);
-}
-
-.fl-tea .fl-leaf {
-  fill: var(--leaf);
-}
-
-.fl-reg {
-  fill: var(--honey);
-}
-
-.fl-cherry {
-  fill: var(--clay);
-}
-
-.fl-reg2 {
-  fill: var(--honey);
-}
-
-/* Hạt và lá nhỏ trôi rất chậm phía sau chữ */
-.hero-pts {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-}
-
-.hero-pt {
-  position: absolute;
-  left: var(--x);
-  top: var(--y);
-  width: var(--s);
-  height: var(--s);
-  opacity: 0.42;
-  transform: rotate(var(--r));
-  animation: hero-drift var(--d) ease-in-out var(--dl) infinite alternate;
-}
-
-.hero-pt-bean {
-  color: var(--bean);
-}
-
-.hero-pt-leaf {
-  color: var(--leaf);
-}
-
-@keyframes hero-drift {
-  to {
-    transform: translate(14px, -22px) rotate(calc(var(--r) + 40deg));
-  }
-}
-
 /* Vào trang: chữ nổi lên, thân cành vẽ ra, lá nở, sản phẩm đáp xuống, con dấu đóng sau cùng; xong thì cành đung đưa nhẹ */
 @media (prefers-reduced-motion: no-preference) {
   .hero-word {
@@ -434,31 +355,8 @@
   .hero-seam {
     animation: seam-in 1s var(--ease-out) backwards;
   }
-  .hs-bag {
-    animation: drop-in 0.9s var(--ease-spring) 0.55s backwards;
-  }
-  .hs-tin {
-    animation: drop-in 0.9s var(--ease-spring) 0.7s backwards;
-  }
   .hs-stamp {
     animation: stamp-in 0.7s cubic-bezier(0.2, 1.3, 0.4, 1) 1.2s backwards;
-  }
-  .fl .fl-stem {
-    stroke-dasharray: 1;
-    stroke-dashoffset: 0;
-    animation: fl-draw 1.3s var(--ease-out) 0.35s backwards;
-  }
-  .fl-pop {
-    transform-origin: 0 0;
-    animation: fl-pop 0.7s calc(0.7s + var(--i, 0) * 0.08s) var(--ease-spring) backwards;
-  }
-  .hs-branch .fl {
-    transform-origin: 18% 100%;
-    animation: fl-sway 7s ease-in-out 2.4s infinite alternate;
-  }
-  .hs-tea .fl {
-    animation-delay: 3.1s;
-    animation-duration: 8s;
   }
 }
 
@@ -486,13 +384,6 @@
   }
 }
 
-@keyframes drop-in {
-  from {
-    opacity: 0;
-    transform: translateY(-46px) rotate(-4deg);
-  }
-}
-
 @keyframes stamp-in {
   from {
     opacity: 0;
@@ -501,25 +392,7 @@
   }
 }
 
-@keyframes fl-draw {
-  from {
-    stroke-dashoffset: 1;
-  }
-}
-
-@keyframes fl-pop {
-  from {
-    scale: 0;
-  }
-}
-
-@keyframes fl-sway {
-  to {
-    rotate: 2.2deg;
-  }
-}
-
-/* ── Dải chữ chạy ──────────────────────────────────────────────── */
+/* Dải chữ chạy */
 .ticker {
   overflow: hidden;
   padding-block: 0.85rem;
@@ -561,7 +434,7 @@
   }
 }
 
-/* ── Các phần trang chủ ────────────────────────────────────────── */
+/* Các phần trang chủ */
 .section {
   padding-block: clamp(3rem, 6.5vw, 5.5rem) 0;
 }
@@ -931,7 +804,7 @@
     mask: var(--mask) 0 calc((100 - var(--seam)) * 0.5%) / 100% 300% no-repeat;
   }
   .hero-seam {
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 300' preserveAspectRatio='none'%3E%3Cpath d='M0 100C18 103 34 97 50 100C66 103 82 97 100 100' fill='none' stroke='%232b1f17' stroke-width='3.200' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 300' preserveAspectRatio='none'%3E%3Cpath d='M0 100C18 103 34 97 50 100C66 103 82 97 100 100' fill='none' stroke='%23f3ecdd' stroke-width='3.200' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")
       0 calc((100 - var(--seam)) * 0.5%) / 100% 300% no-repeat;
     filter: drop-shadow(2px 5px 0 var(--clay));
     -webkit-mask-image: none;
@@ -963,28 +836,12 @@
     font-size: 0.95rem;
     max-width: 14rem;
   }
-  .hero-art {
-    width: 8.4rem;
-  }
   .hs-stamp {
     --sw: 6.4rem;
     left: auto;
     right: 6%;
     top: calc(var(--seam) * 1% - 3.2rem);
     margin-left: 0;
-  }
-  .hs-branch {
-    top: 4.6rem;
-    opacity: 0.85;
-  }
-  .hs-coffee {
-    width: 4.4rem;
-  }
-  .hs-tea {
-    display: none;
-  }
-  .hero-pt {
-    --s: 20px !important;
   }
   .promise-row {
     grid-template-columns: minmax(0, 1fr);
@@ -1009,7 +866,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-pt,
   .tk-belt {
     animation: none;
   }

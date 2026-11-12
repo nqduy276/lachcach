@@ -221,7 +221,7 @@ test('gợi ý theo gu: đậm đà ra Robusta trước, thanh nhẹ ra Arabica 
   assert.ok(dam[0].reasons.length > 0);
 
   const nhe = rankByTaste(PRODUCTS, { body: 2, aroma: 5 });
-  assert.ok(['ca-phe-arabica', 'tra-o-long', 'tra-sen'].includes(nhe[0].product.id), nhe[0].product.id);
+  assert.ok(['ca-phe-arabica', 'ca-phe-moka', 'tra-o-long', 'tra-sen', 'tra-lai'].includes(nhe[0].product.id), nhe[0].product.id);
 
   // Dụng cụ và hộp quà không có thang vị nên không bao giờ xuất hiện trong kết quả.
   assert.ok(rankByTaste(PRODUCTS, { sweet: 5 }).every((r) => r.product.profile));

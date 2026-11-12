@@ -94,7 +94,7 @@ export function mount(root) {
   let errors = {};
   let needLogin = false; // email gõ vào đã có tài khoản: phải đăng nhập mới đặt được
 
-  // ── Thanh các bước ───────────────────────────────────────────
+  // Thanh các bước
   function paintSteps() {
     fill(
       stepper,
@@ -128,7 +128,7 @@ export function mount(root) {
     holder.scrollIntoView({ block: 'start' });
   }
 
-  // ── Tóm tắt bên phải ─────────────────────────────────────────
+  // Tóm tắt bên phải
   function paintSummary() {
     const s = store.get();
     const cart = pricedCart(s);
@@ -176,7 +176,7 @@ export function mount(root) {
     );
   }
 
-  // ── Bước 1: thông tin ────────────────────────────────────────
+  // Bước 1: thông tin
   function stepInfo() {
     const s = store.get();
     const info = s.info;
@@ -272,7 +272,7 @@ export function mount(root) {
     );
   }
 
-  // ── Bước 2: vận chuyển ───────────────────────────────────────
+  // Bước 2: vận chuyển
   function stepShipping() {
     const s = store.get();
     const zone = zoneFor(s.country);
@@ -322,7 +322,7 @@ export function mount(root) {
     );
   }
 
-  // ── Bước 3: thanh toán ───────────────────────────────────────
+  // Bước 3: thanh toán
   function cardPanel() {
     const net = detectNetwork(pay.pan);
     const errs = errors;
@@ -438,7 +438,7 @@ export function mount(root) {
     );
   }
 
-  // ── Bước 3 khi bán thật: thanh toán khi nhận hàng hoặc chuyển khoản; đơn được lập ở máy chủ trước, không có bước thẻ ──
+  // Bước 3 khi bán thật: thanh toán khi nhận hàng hoặc chuyển khoản; đơn được lập ở máy chủ trước, không có bước thẻ
   const LIVE_NOTES = {
     bank: () =>
       `Sau khi đặt hàng bạn nhận thông tin chuyển khoản và mã QR. Đơn được giữ ${storefront.get().orderExpireHours} giờ chờ tiền; cửa hàng xác nhận khi thấy tiền về và mới giao hàng.`,

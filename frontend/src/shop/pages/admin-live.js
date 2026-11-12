@@ -4,7 +4,7 @@
 
 import { fill, h } from '../../common/dom.js';
 import { dateText, vndText } from '../logic/format.js';
-import { awaitingTransfer, liveStatus } from '../logic/live-status.js';
+import { awaitingTransfer, liveStatus, methodName } from '../logic/live-status.js';
 import { api } from '../state/api.js';
 import { storefront } from '../state/storefront.js';
 import { toast } from '../ui/components.js';
@@ -13,7 +13,7 @@ import { photoUrl, stars } from '../ui/product-media.js';
 
 const CARRIERS = ['Giao Hàng Nhanh', 'Giao Hàng Tiết Kiệm', 'Viettel Post', 'J&T Express', 'Ahamove', 'Bưu điện Việt Nam'];
 
-// ── Hộp thoại nhập liệu nhỏ ───────────────────────────────────────
+// Hộp thoại nhập liệu nhỏ
 /** Hỏi vài ô nhập trong một hộp thoại. Trả về giá trị đã nhập, hoặc null nếu người dùng bỏ qua. */
 function ask({ title, note, fields, confirm = 'Xác nhận' }) {
   return new Promise((resolve) => {
@@ -82,7 +82,7 @@ function ask({ title, note, fields, confirm = 'Xác nhận' }) {
   });
 }
 
-// ── Phiếu đóng gói ────────────────────────────────────────────────
+// Phiếu đóng gói
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
 /** Mở cửa sổ in phiếu đóng gói: người nhận, hàng cần lấy, và số tiền phải thu hộ với đơn COD. */
@@ -105,7 +105,7 @@ ${(order.notes ?? []).length ? `<p><strong>Ghi chú:</strong> ${order.notes.map(
   w.print();
 }
 
-// ── Thao tác trên một đơn thật ────────────────────────────────────
+// Thao tác trên một đơn thật
 const actionButton = (label, onClick, primary = false) =>
   h('button', { type: 'button', class: `btn btn-small ${primary ? 'btn-primary' : 'btn-quiet'}`, onClick }, label);
 
@@ -247,12 +247,7 @@ export function liveOrdersTable(orders, reload) {
                       h('p', { class: 'muted small' }, o.customer?.address),
                     ),
                     h('td', null, o.items.map((i) => `${i.qty} x ${i.name}${i.variant ? ` (${i.variant})` : ''}`).join(', ')),
-                    h(
-                      'td',
-                      { class: 'num' },
-                      vndText(o.pricing.totalVnd),
-                      h('p', { class: 'muted small' }, o.payment.method === 'cod' ? 'COD' : 'Chuyển khoản'),
-                    ),
+                    h('td', { class: 'num' }, vndText(o.pricing.totalVnd), h('p', { class: 'muted small' }, methodName(o.payment.method))),
                     h(
                       'td',
                       null,
@@ -274,7 +269,7 @@ export function liveOrdersTable(orders, reload) {
   return holder;
 }
 
-// ── Cài đặt cửa hàng ──────────────────────────────────────────────
+// Cài đặt cửa hàng
 function field(name, label, value, props = {}) {
   return h(
     'div',
@@ -434,7 +429,7 @@ async function downloadBackup() {
   setTimeout(() => URL.revokeObjectURL(link.href), 5000);
 }
 
-// ── Tin nhắn liên hệ ──────────────────────────────────────────────
+// Tin nhắn liên hệ
 export function messagesTab(body) {
   const paint = async () => {
     try {
@@ -482,7 +477,7 @@ export function messagesTab(body) {
   return () => {};
 }
 
-// ── Đánh giá ──────────────────────────────────────────────────────
+// Đánh giá
 export function reviewsTab(body) {
   const paint = async () => {
     try {
@@ -531,7 +526,7 @@ export function reviewsTab(body) {
   return () => {};
 }
 
-// ── Nhật ký thao tác ──────────────────────────────────────────────
+// Nhật ký thao tác
 export function auditTab(body) {
   (async () => {
     try {
@@ -572,7 +567,7 @@ export function auditTab(body) {
   return () => {};
 }
 
-// ── Ảnh sản phẩm trong biểu mẫu ───────────────────────────────────
+// Ảnh sản phẩm trong biểu mẫu
 async function downscale(file, max = 1400) {
   const bitmap = await createImageBitmap(file);
   const scale = Math.min(1, max / Math.max(bitmap.width, bitmap.height));

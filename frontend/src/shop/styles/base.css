@@ -181,7 +181,7 @@ button {
   white-space: nowrap;
 }
 
-/* ── Nút ───────────────────────────────────────────────────────────
+/* Nút
    Nút chính là khối mực kèm một lớp đất nung đặt lệch phía sau (cùng lối với biểu tượng);
    bấm hoặc rê chuột thì nút lún xuống đúng chỗ của lớp màu. */
 .btn {
@@ -283,7 +283,7 @@ button {
   text-decoration-thickness: 2px;
 }
 
-/* ── Biểu mẫu ──────────────────────────────────────────────────── */
+/* Biểu mẫu */
 .field {
   display: grid;
   gap: 0.35rem;
@@ -349,7 +349,7 @@ button {
   color: var(--bad);
 }
 
-/* ── Số lượng ──────────────────────────────────────────────────── */
+/* Số lượng */
 .stepper {
   display: inline-flex;
   align-items: center;
@@ -384,7 +384,7 @@ button {
   cursor: not-allowed;
 }
 
-/* ── Nhãn trạng thái ───────────────────────────────────────────── */
+/* Nhãn trạng thái */
 .chip-state {
   display: inline-block;
   padding: 0.2rem 0.7rem;
