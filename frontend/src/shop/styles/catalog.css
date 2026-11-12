@@ -357,7 +357,7 @@
 .date-stamp small {
   display: block;
   font-family: var(--font-body);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   font-weight: 500;
 }
 
@@ -730,7 +730,36 @@
   }
   .filters {
     position: static;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.9rem;
+  }
+  .filters h2 {
+    margin-bottom: 0.4rem;
+    color: var(--ink-2);
+    font-size: 0.8125rem;
+  }
+  /* Điện thoại và máy tính bảng: mỗi nhóm lọc là một hàng chip cuộn ngang, để sản phẩm hiện ngay màn hình đầu */
+  .filters ul {
+    display: flex;
+    gap: 0.5rem;
+    margin-inline: calc(var(--gutter) * -1);
+    padding: 0.15rem var(--gutter) 0.4rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .filters li {
+    flex: none;
+  }
+  .filters .filter-link {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.4rem 0.95rem;
+    border: 1.5px solid var(--rule-strong);
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .filters .filter-link.is-on {
+    border-color: var(--ink);
   }
   .product-grid {
     grid-template-columns: minmax(0, 1fr);
@@ -745,9 +774,6 @@
 }
 
 @media (max-width: 560px) {
-  .filters {
-    grid-template-columns: minmax(0, 1fr);
-  }
   .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.75rem 0.9rem;

@@ -41,7 +41,7 @@
 }
 
 .photo-credit {
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   line-height: 1.45;
   color: var(--ink-2);
 }
@@ -57,6 +57,10 @@
 }
 
 /* Trang chủ: ba ảnh, một ảnh lớn bên trái trải hai hàng */
+.terroir-more {
+  margin-top: 1.25rem;
+}
+
 .terroir-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);

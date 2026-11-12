@@ -2,7 +2,7 @@
 //   GEMINI_API_KEY      khóa lấy ở https://aistudio.google.com/apikey . Không có khóa thì mọi tính năng AI tắt, cửa hàng dùng luật như cũ.
 //   GEMINI_MODEL        mặc định gemini-3.5-flash-lite (gói miễn phí có giới hạn tần suất)
 //   GEMINI_DAILY_LIMIT  số lượt gọi tối đa mỗi ngày cho cả cửa hàng (mặc định 300), để không cạn hạn mức miễn phí
-//   GEMINI_TIMEOUT_MS   thời gian chờ mỗi lượt (mặc định 8000)
+//   GEMINI_TIMEOUT_MS   thời gian chờ mỗi lượt (mặc định 6000)
 //   GEMINI_ENDPOINT     đổi địa chỉ API nếu Google đổi (mặc định https://generativelanguage.googleapis.com/v1beta)
 //
 // Quy tắc an toàn:
@@ -51,7 +51,7 @@ export function createGemini({
   model = DEFAULT_MODEL,
   endpoint = DEFAULT_ENDPOINT,
   fetchFn = globalThis.fetch,
-  timeoutMs = 8000,
+  timeoutMs = 6000,
   dailyLimit = 300,
   perIpDailyLimit = 60,
   now = () => Date.now(),
@@ -141,7 +141,7 @@ export const geminiFromEnv = (env = process.env, extra = {}) =>
     apiKey: env.GEMINI_API_KEY,
     model: env.GEMINI_MODEL || DEFAULT_MODEL,
     endpoint: env.GEMINI_ENDPOINT || DEFAULT_ENDPOINT,
-    timeoutMs: Number(env.GEMINI_TIMEOUT_MS) || 8000,
+    timeoutMs: Number(env.GEMINI_TIMEOUT_MS) || 6000,
     dailyLimit: Number(env.GEMINI_DAILY_LIMIT) || 300,
     ...extra,
   });

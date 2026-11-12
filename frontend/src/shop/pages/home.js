@@ -6,6 +6,7 @@ import { fromHtml, h } from '../../common/dom.js';
 import { artSvg } from '../art/art.js';
 import { stampSeal } from '../art/stamp.js';
 import { productById, products } from '../state/catalog-store.js';
+import { storefront } from '../state/storefront.js';
 import { productArt, productCard, toast } from '../ui/components.js';
 import { icon } from '../ui/icons.js';
 import { figure, PHOTOS } from '../ui/photos.js';
@@ -44,8 +45,8 @@ function hero() {
   const el = h(
     'section',
     { class: 'hero', 'aria-labelledby': 'hero-title' },
-    half('hero-hat', 'Cà phê', 'Cà phê Robusta và Arabica, rang mộc theo mẻ nhỏ. Mỗi gói in rõ ngày rang.', '#/cua-hang?cat=ca-phe', 'Chọn cà phê'),
-    half('hero-la', 'Trà', 'Ô long, shan tuyết, trà xanh. Sao tay, đóng hộp kín, giao tươi trong 48 giờ.', '#/cua-hang?cat=tra', 'Chọn trà'),
+    half('hero-hat', 'Cà phê', 'Robusta đậm, Arabica thơm, rang mộc theo mẻ nhỏ. Gói nào cũng in ngày rang.', '#/cua-hang?cat=ca-phe', 'Chọn cà phê'),
+    half('hero-la', 'Trà', 'Ô long, shan tuyết, trà xanh sao tay. Đóng hộp kín ngay sau khi sao.', '#/cua-hang?cat=tra', 'Chọn trà'),
     h('div', { class: 'hero-seam', 'aria-hidden': 'true' }),
     h('div', { class: 'hs hs-stamp', style: { '--k': '-22px' } }, fromHtml(stampSeal(dayMonth('.')))),
     h(
@@ -88,17 +89,17 @@ function promise() {
 }
 
 // Dải chữ chạy
-const TICKER = [
+const tickerItems = () => [
   'Ngày rang, ngày sao in trên từng gói',
-  'Giao tươi trong 48 giờ',
+  'Giao đi trong 48 giờ',
   'Cà phê Đà Lạt và Buôn Ma Thuột',
   'Trà shan tuyết Hà Giang',
   'Giao hàng toàn quốc',
-  'Trả bằng thẻ, PayPal, Apple Pay, VietQR',
+  storefront.isLive() ? 'Trả khi nhận hàng hoặc chuyển khoản' : 'Trả bằng thẻ, PayPal, Apple Pay, VietQR',
 ];
 
 function ticker() {
-  const run = TICKER.flatMap((text, i) => [h('span', { class: 'tk-item' }, text), icon(i % 2 ? 'leaf' : 'bean', { size: 18 })]);
+  const run = tickerItems().flatMap((text, i) => [h('span', { class: 'tk-item' }, text), icon(i % 2 ? 'leaf' : 'bean', { size: 18 })]);
   const track = (hidden) =>
     h(
       'div',
@@ -208,7 +209,11 @@ function terroir() {
   return h(
     'section',
     { class: 'wrap section' },
-    head('Từ vườn', ['Hai vùng đất, ', h('em', null, 'một tách')]),
+    head(
+      'Câu chuyện',
+      ['Cà phê gọi bạn dậy, ', h('em', null, 'trà giữ bạn ngồi lại')],
+      'Ở nhà mình, một ngày có hai tách: ly phin buổi sáng và ấm trà buổi chiều. Lách Tách làm cả hai theo một cách, mẻ nhỏ, in ngày lên gói, ghi rõ vùng trồng.',
+    ),
     h(
       'div',
       { class: 'terroir-grid' },
@@ -216,6 +221,7 @@ function terroir() {
       figure(PHOTOS.caPhe, { caption: 'Cà phê: cao nguyên Tây Nguyên' }),
       figure(PHOTOS.laTra, { caption: 'Trà: búp non hái một tôm hai lá' }),
     ),
+    h('p', { class: 'terroir-more' }, h('a', { class: 'link-strong', href: '#/gioi-thieu' }, 'Vì sao Lách Tách có cả trà', icon('arrow', { size: 16 }))),
   );
 }
 
@@ -254,9 +260,9 @@ function brewing() {
 // Từ lửa rang tới tách của bạn
 function story() {
   const steps = [
-    ['flame', 'Rang xay, sao tay theo mẻ nhỏ', 'Mỗi mẻ chỉ vài chục ký, rang xay hoặc sao tay ngay trong tuần giao đi để hương còn nguyên.'],
-    ['box', 'In ngày, đóng gói kín', 'Túi có van một chiều, hộp thiếc kín nắp. Ngày rang in rõ trên từng gói.'],
-    ['truck', `Giao trong ${STORE.freshHours} giờ`, 'Chọn giao tiêu chuẩn hoặc giao nhanh, theo dõi đơn ngay trong mục Đơn hàng.'],
+    ['flame', 'Làm theo mẻ nhỏ', 'Mỗi mẻ vài chục ký. Cà phê rang, trà sao ngay trong tuần giao đi.'],
+    ['box', 'In ngày lên từng gói', 'Ngày rang hoặc ngày sao in rõ. Túi có van một chiều, hộp thiếc kín nắp.'],
+    ['truck', `Giao đi trong ${STORE.freshHours} giờ`, 'Chọn giao tiêu chuẩn hoặc giao nhanh, theo dõi đơn ở mục Đơn hàng.'],
   ];
   return h(
     'section',
@@ -264,7 +270,7 @@ function story() {
     h(
       'div',
       { class: 'wrap' },
-      head('Hành trình', ['Từ lửa rang tới ', h('em', null, 'tách của bạn')]),
+      head('Cách làm', ['Từ lửa rang tới ', h('em', null, 'tách của bạn')]),
       h(
         'ol',
         { class: 'story-steps' },
@@ -296,8 +302,8 @@ function gifts() {
       'div',
       { class: 'gifts-copy' },
       h('p', { class: 'eyebrow' }, 'Hộp quà'),
-      h('h2', null, 'Gửi một buổi sáng cho ', h('em', null, 'người thương')),
-      h('p', null, 'Hộp quà ghép sẵn, có thiệp viết tay theo lời bạn gửi. Đóng chống va, giao tận nhà trên toàn quốc.'),
+      h('h2', null, 'Quà cho người mê ', h('em', null, 'cà phê hoặc trà')),
+      h('p', null, 'Cà phê hoặc trà ghép sẵn với dụng cụ, kèm thiệp viết tay theo lời bạn gửi. Đóng chống va, giao tận nhà.'),
       h('a', { class: 'btn btn-primary', href: '#/cua-hang?cat=qua' }, icon('gift', { size: 20 }), 'Xem hộp quà'),
     ),
     h(

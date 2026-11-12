@@ -12,7 +12,7 @@ export const STORE = {
   settlementCurrency: 'VND',
   tagline: 'Cà phê rang xay, trà sao tay, theo mẻ nhỏ',
   /** Mô tả ngắn dùng ở tiêu đề trang, chân trang và thẻ meta. */
-  pitch: 'Cà phê rang xay và trà sao tay đặc sản Việt Nam, làm theo mẻ nhỏ, in ngày trên từng gói, giao tươi trong 48 giờ.',
+  pitch: 'Cà phê rang và trà sao theo mẻ nhỏ. Gói nào cũng in ngày làm, ghi rõ vùng trồng, giao đi trong 48 giờ.',
   /** Thời gian từ lúc rang xong đến lúc giao cho đơn vị vận chuyển. */
   freshHours: 48,
 };
@@ -24,28 +24,28 @@ export const CATEGORIES = [
     name: 'Cà phê',
     color: '#82341f',
     tint: '#e8d6b4',
-    blurb: 'Robusta và Arabica từ Tây Nguyên và Đà Lạt, rang mộc theo mẻ nhỏ, không tẩm hương liệu.',
+    blurb: 'Robusta đậm cho phin, Arabica thơm cho pha thủ công. Rang mộc, không hương liệu.',
   },
   {
     id: 'tra',
     name: 'Trà',
     color: '#466741',
     tint: '#d8dec4',
-    blurb: 'Lá trà hái tay từ vùng núi cao, sao và ướp theo cách cũ, đóng gói kín ngay sau khi sao.',
+    blurb: 'Trà hái tay từ vùng núi cao, sao và ướp theo lối cũ, đóng gói kín ngay sau khi sao.',
   },
   {
     id: 'dung-cu',
     name: 'Dụng cụ pha',
     color: '#6a665c',
     tint: '#e3ded0',
-    blurb: 'Phin, ấm và tách vừa đủ để pha ngon tại nhà, chọn hợp với cà phê và trà của Lách Tách.',
+    blurb: 'Phin, ấm, tách, cối xay: vừa đủ để pha ngon ở nhà, chọn hợp với cà phê và trà của tiệm.',
   },
   {
     id: 'qua',
     name: 'Hộp quà',
     color: '#a8472f',
     tint: '#efd3c3',
-    blurb: 'Bộ quà ghép sẵn: cà phê với phin, trà với tách. Có thiệp viết tay và gói chống vỡ.',
+    blurb: 'Cà phê hoặc trà ghép sẵn với dụng cụ, kèm thiệp viết tay và gói chống vỡ.',
   },
 ];
 
@@ -112,9 +112,9 @@ export const PRODUCTS = [
     },
     notes: ['socola', 'hat-de', 'caramel'],
     brew: ['phin', 'lanh'],
-    blurb: 'Đậm, đắng, hậu ngọt. Hợp pha phin với sữa đặc.',
+    blurb: 'Robusta rang đậm. Đắng sâu, hậu cacao, hợp phin sữa đặc.',
     description:
-      'Robusta trồng ở độ cao trên 500 mét, rang mộc ở mức đậm vừa để giữ vị đắng sâu và hậu ngọt kiểu cacao. Không tẩm bơ, không hương liệu: chỉ cà phê và lửa. Mỗi túi được rang theo mẻ nhỏ và đóng gói trong tuần giao đi.',
+      'Robusta trồng ở Buôn Ma Thuột, 500 đến 600 mét, phơi nguyên quả rồi rang đậm. Vị đắng dày, hậu như cacao nguyên chất, ít chua. Pha phin với sữa đặc ra ly cà phê sữa đá kiểu Sài Gòn. Trong túi chỉ có cà phê, không tẩm bơ, không hương liệu.',
     details: [
       ['Khối lượng', '500 g'],
       ['Bảo quản', 'Nơi khô mát, dùng ngon nhất trong 3 tháng sau ngày rang'],
@@ -170,9 +170,9 @@ export const PRODUCTS = [
     },
     notes: ['hoa', 'cam', 'caramel'],
     brew: ['pour', 'phin'],
-    blurb: 'Chua thanh, thơm hoa và trái chín. Hợp pha thủ công.',
+    blurb: 'Chua thanh như cam, thơm hoa. Uống đen để thấy hết hương.',
     description:
-      'Arabica hái chín tay ở vùng cao Cầu Đất, rang nhạt vừa để giữ độ chua thanh và hương hoa. Hợp với pha phễu hoặc phin chậm, uống không đường để thấy hết tầng hương.',
+      'Arabica hái chín tay ở Cầu Đất, 1.500 mét, sơ chế ướt rồi rang nhạt vừa. Vị chua thanh gần với cam quýt, hương hoa, hậu caramel nhẹ. Pha phễu hoặc phin chậm, uống không đường.',
     details: [
       ['Khối lượng', '250 g'],
       ['Bảo quản', 'Nơi khô mát, dùng ngon nhất trong 3 tháng sau ngày rang'],
@@ -236,9 +236,9 @@ export const PRODUCTS = [
     },
     notes: ['caramel', 'socola', 'mat'],
     brew: ['phin', 'lanh'],
-    blurb: 'Phối bảy phần Robusta, ba phần Arabica. Đậm mà không gắt.',
+    blurb: 'Bảy Robusta, ba Arabica. Đậm mà không gắt, như ly quán vỉa hè.',
     description:
-      'Công thức quen thuộc của quán cà phê vỉa hè: bảy phần Robusta cho độ đậm, ba phần Arabica cho hương và độ ngọt hậu. Rang vừa, pha phin uống đen hay thêm sữa đều tròn vị.',
+      'Công thức của ly cà phê quán vỉa hè: bảy phần Robusta cho độ đậm, ba phần Arabica cho hương và hậu ngọt. Rang vừa. Pha phin uống đen thấy caramel và cacao, thêm sữa vẫn tròn vị.',
     details: [
       ['Khối lượng', '500 g'],
       ['Bảo quản', 'Nơi khô mát, dùng ngon nhất trong 3 tháng sau ngày rang'],
@@ -294,7 +294,7 @@ export const PRODUCTS = [
     brew: ['loc'],
     blurb: 'Treo lên cốc, rót nước, đợi ba phút. Không cần dụng cụ.',
     description:
-      'Mười túi lọc, mỗi túi chứa 10 g Arabica Cầu Đất xay vừa, đóng kín bằng khí trơ. Dành cho buổi sáng vội, bàn làm việc hay chuyến đi xa: chỉ cần cốc và nước nóng.',
+      'Hộp mười túi, mỗi túi 10 g Arabica Cầu Đất xay vừa, đóng kín bằng khí trơ. Treo lên miệng cốc, rót nước 92 °C làm hai lần, đợi ba phút. Vị cam và caramel nhẹ, sạch. Để ngăn bàn làm việc, trong ba lô hoặc mang đi cắm trại.',
     details: [
       ['Quy cách', '10 túi x 10 g'],
       ['Bảo quản', 'Nơi khô mát, dùng trong 6 tháng sau ngày rang'],
@@ -355,9 +355,9 @@ export const PRODUCTS = [
     },
     notes: ['socola', 'caramel', 'hat-de'],
     brew: ['pour', 'phin'],
-    blurb: 'Phối Robusta và Arabica, crema dày, vị socola đậm.',
+    blurb: 'Sáu Robusta, bốn Arabica. Crema dày, hậu socola kéo dài.',
     description:
-      'Phối 60% Robusta Đắk Lắk với 40% Arabica Lâm Đồng, rang vừa đậm để có lớp crema dày và hậu socola kéo dài. Hợp pha máy espresso, bình moka và cả phin khi muốn một ly đậm gọn.',
+      'Phối 60% Robusta Đắk Lắk với 40% Arabica Lâm Đồng, rang vừa đậm. Robusta cho lớp crema dày và độ đậm, Arabica thêm hương và chút ngọt. Vị socola đen, hạt dẻ, caramel. Dùng cho máy espresso hoặc bình moka; pha phin vẫn ra ly đậm gọn.',
     details: [
       ['Khối lượng', '500 g'],
       ['Phối', '60% Robusta, 40% Arabica'],
@@ -423,9 +423,9 @@ export const PRODUCTS = [
     },
     notes: ['socola', 'mat'],
     brew: ['phin', 'lanh'],
-    blurb: 'Hạt tròn đặc, đắng dịu, hậu ngọt như mật.',
+    blurb: 'Hạt tròn, đắng dịu, hậu ngọt như mật.',
     description:
-      'Culi là những quả cà phê chỉ có một hạt tròn, rang chín đều nên vị gọn và đậm hơn hạt thường. Bản rang vừa của Lách Tách giữ độ đắng dịu và hậu ngọt như mật, uống thuần hay pha sữa đều hợp.',
+      'Culi là quả cà phê chỉ có một hạt tròn thay vì hai hạt dẹt, nên rang đều và vị gọn hơn. Bản rang vừa này đắng dịu, hậu ngọt như mật, thoảng cacao. Uống đen hay pha sữa đều ổn.',
     details: [
       ['Khối lượng', '250 g'],
       ['Bảo quản', 'Nơi khô mát, dùng ngon nhất trong 3 tháng sau ngày rang'],
@@ -479,9 +479,9 @@ export const PRODUCTS = [
     },
     notes: ['hoa', 'cam', 'mat'],
     brew: ['pour', 'phin'],
-    blurb: 'Thơm hoa, chua thanh như cam, hậu ngọt sạch.',
+    blurb: 'Thơm hoa, chua như cam, hậu ngọt sạch.',
     description:
-      'Moka trồng ở độ cao 1.500 mét, sơ chế rửa nên vị sạch và sáng. Rang nhạt để giữ hương hoa, vị chua thanh như cam quýt và hậu ngọt. Hợp pha phễu hoặc phin pha loãng tay.',
+      'Moka trồng ở Cầu Đất, 1.500 mét, sơ chế rửa nên ly cà phê sạch và sáng. Rang nhạt để giữ hương hoa và vị chua như cam quýt, hậu ngọt. Pha phễu cho ra nhiều hương nhất.',
     details: [
       ['Khối lượng', '250 g'],
       ['Bảo quản', 'Nơi khô mát, dùng ngon nhất trong 3 tháng sau ngày rang'],
@@ -545,9 +545,9 @@ export const PRODUCTS = [
     },
     notes: ['mat', 'trai-cay', 'caramel'],
     brew: ['pour', 'phin'],
-    blurb: 'Ngọt như mật ong, thoảng trái chín và caramel.',
+    blurb: 'Ngọt như mật ong, thoảng trái chín, ít chua.',
     description:
-      'Quả cà phê được bóc vỏ nhưng giữ lớp nhớt khi phơi nên hạt ngọt hơn hẳn bản rửa. Rang vừa cho vị mật ong, trái chín và caramel, ít chua. Hợp người thích cà phê ngọt hậu mà không cần thêm đường.',
+      'Quả được bóc vỏ nhưng giữ lại lớp nhớt khi phơi, gọi là sơ chế honey, nên hạt ngọt hơn bản rửa. Trong hạt không có mật ong, chữ honey chỉ lớp nhớt ấy. Rang vừa cho vị mật ong, trái chín, caramel, ít chua. Hợp người thích cà phê ngọt hậu mà không cho đường.',
     details: [
       ['Khối lượng', '250 g'],
       ['Bảo quản', 'Nơi khô mát, dùng ngon nhất trong 3 tháng sau ngày rang'],
@@ -608,9 +608,9 @@ export const PRODUCTS = [
     },
     notes: ['socola', 'caramel'],
     brew: ['lanh'],
-    blurb: 'Thả túi vào nước lạnh, 12 giờ sau có cà phê ủ lạnh mượt.',
+    blurb: 'Thả túi vào nước lạnh, 12 giờ sau có ly cà phê mượt.',
     description:
-      'Mỗi túi chứa 35 g cà phê xay thô phối Arabica và Robusta, thả vào 600 ml nước lạnh rồi để tủ lạnh 12 đến 16 giờ. Cà phê ra mượt, ít chua, uống với đá hoặc thêm sữa. Không cần dụng cụ gì khác.',
+      'Mỗi túi 35 g cà phê xay thô, phối Arabica và Robusta. Thả một túi vào 600 ml nước lạnh, để tủ lạnh 12 đến 16 giờ. Ra ly cà phê mượt, ít chua, vị cacao và caramel. Uống với đá, hoặc thêm sữa tươi.',
     details: [
       ['Bộ gồm', '8 túi ngâm, mỗi túi 35 g'],
       ['Cách dùng', '1 túi cho 600 ml nước lạnh, ủ 12 đến 16 giờ'],
@@ -660,9 +660,9 @@ export const PRODUCTS = [
     },
     notes: ['sua', 'hoa', 'mat'],
     brew: ['am'],
-    blurb: 'Hương sữa nhẹ, vị ngọt hậu, đóng hộp thiếc kín.',
+    blurb: 'Ô long cuộn tròn, thơm sữa và hoa, hậu ngọt.',
     description:
-      'Lá ô long cuộn tròn, sao lửa nhẹ. Nước trà vàng sáng, thơm hương sữa và hoa lài, hậu ngọt kéo dài. Một hộp pha được khoảng 25 ấm nhỏ, mỗi lá trà pha được nhiều lần.',
+      'Lá ô long Mộc Châu cuộn tròn, bán lên men, sao lửa nhẹ. Nước vàng sáng, thơm sữa và hoa, uống xong còn ngọt trong cổ. Một hộp pha được khoảng 25 ấm nhỏ, lá nở dần qua mỗi lần hãm.',
     details: [
       ['Khối lượng', '100 g (khoảng 25 ấm nhỏ)'],
       ['Đóng gói', 'Hộp thiếc có nắp kín'],
@@ -704,9 +704,9 @@ export const PRODUCTS = [
     },
     notes: ['mat', 'la-tuoi', 'khoi'],
     brew: ['am'],
-    blurb: 'Lá phủ lông tơ trắng, nước vàng sáng, hậu ngọt sâu.',
+    blurb: 'Búp phủ lông tơ trắng, chát nhẹ rồi ngọt sâu.',
     description:
-      'Hái từ những cây shan tuyết cổ thụ vùng cao. Búp trà phủ lông tơ trắng, sao thủ công trên chảo gang. Nước trà vàng sáng, vị chát nhẹ chuyển ngọt, rất hợp làm quà trong hộp giấy thủ công có dây lụa.',
+      'Hái từ cây shan tuyết cổ thụ ở Hoàng Su Phì, 1.200 đến 1.600 mét. Búp phủ lông tơ trắng, sao tay trên chảo gang. Nước vàng sáng, chát nhẹ rồi chuyển ngọt, thoảng khói và lá tươi. Đóng hộp giấy thủ công, dây lụa, hợp làm quà.',
     details: [
       ['Khối lượng', '200 g'],
       ['Đóng gói', 'Hộp giấy thủ công, dây lụa'],
@@ -767,9 +767,9 @@ export const PRODUCTS = [
     },
     notes: ['la-tuoi', 'hat-de'],
     brew: ['am'],
-    blurb: 'Búp xanh tôm nõn, chát dịu, hậu ngọt, uống hằng ngày.',
+    blurb: 'Trà xanh sao chảo, thơm cốm non, chát dịu rồi ngọt.',
     description:
-      'Trà xanh búp hái một tôm hai lá, sao chảo và vò cuộn theo cách của người Tân Cương. Nước xanh nhạt, thơm cốm non, vị chát dịu rồi ngọt hậu. Hợp uống hằng ngày và tiếp khách.',
+      'Búp chè một tôm hai lá, sao chảo và vò cuộn theo cách của người Tân Cương. Nước xanh nhạt, thơm mùi cốm non, chát dịu rồi ngọt hậu. Loại trà để pha cả ngày, cho nhà và cho khách.',
     details: [
       ['Khối lượng', '200 g'],
       ['Đóng gói', 'Túi zip hút chân không'],
@@ -819,9 +819,9 @@ export const PRODUCTS = [
     },
     notes: ['hoa', 'mat'],
     brew: ['am'],
-    blurb: 'Trà xanh ướp nhụy sen, thơm dịu và thanh.',
+    blurb: 'Trà xanh ướp sen, thơm dịu, ngọt thanh.',
     description:
-      'Trà xanh được ướp với nhụy sen hái lúc rạng sáng, ủ qua nhiều đêm cho hương ngấm đều. Nước trà vàng nhạt, thơm hương sen thanh, uống xong còn lưu lại trong khoang miệng. Đựng trong hũ sứ trắng.',
+      'Trà xanh Thái Nguyên ướp nhụy sen Hồ Tây hái lúc rạng sáng, ủ tay qua nhiều đêm cho hương ngấm đều. Nước vàng nhạt, thơm sen nhẹ, uống xong hương còn lại trong miệng. Đựng trong hũ sứ trắng.',
     details: [
       ['Khối lượng', '100 g'],
       ['Đóng gói', 'Hũ sứ có nắp'],
@@ -882,9 +882,9 @@ export const PRODUCTS = [
     },
     notes: ['mat', 'trai-cay', 'khoi'],
     brew: ['am'],
-    blurb: 'Nước đỏ hổ phách, vị ngọt mật, chát nhẹ.',
+    blurb: 'Nước đỏ hổ phách, ngọt mật, chát nhẹ.',
     description:
-      'Búp chè Tân Cương lên men trọn rồi sấy nên nước đỏ hổ phách, vị ngọt mật và thoảng trái chín. Pha nóng uống thuần, hoặc ủ lạnh với lát chanh vào mùa hè.',
+      'Búp chè Tân Cương lên men trọn rồi sấy, cho nước màu hổ phách đỏ, vị ngọt mật và chút trái chín. Uống nóng thuần, hoặc ủ lạnh với một lát chanh vào mùa nóng.',
     details: [
       ['Khối lượng', '100 g'],
       ['Cách pha', '4 g trà cho 200 ml nước 95 °C, hãm 2 đến 3 phút'],
@@ -935,9 +935,9 @@ export const PRODUCTS = [
     },
     notes: ['hoa', 'mat', 'la-tuoi'],
     brew: ['am'],
-    blurb: 'Búp phủ lông tơ bạc, nước vàng nhạt, ngọt thanh.',
+    blurb: 'Búp bạc phủ lông tơ, nước vàng nhạt, gần như không chát.',
     description:
-      'Chỉ hái búp non phủ lông tơ trắng từ cây shan tuyết cổ thụ, để héo tự nhiên rồi sấy nhẹ nên giữ trọn hương hoa và vị ngọt thanh. Nước vàng nhạt, gần như không chát. Một món quà trà sang cho người sành.',
+      'Chỉ hái búp non phủ lông tơ từ cây shan tuyết cổ thụ, héo tự nhiên rồi sấy nhẹ. Nước vàng nhạt, thơm hoa, ngọt thanh và gần như không chát. Pha nước 80 đến 85 độ để không mất hương. 50 g đủ cho khoảng 16 lần pha.',
     details: [
       ['Khối lượng', '50 g'],
       ['Cách pha', '3 g trà cho 150 ml nước 80 đến 85 °C, hãm 2 phút'],
@@ -999,7 +999,7 @@ export const PRODUCTS = [
     brew: ['am'],
     blurb: 'Hương nhài đậm, nước xanh vàng, dễ uống.',
     description:
-      'Chè xanh Thái Nguyên ướp với hoa nhài tươi qua nhiều lượt cho thấm hương, sau đó sấy khô. Nước xanh vàng, thơm đậm mùi nhài, chát nhẹ. Dễ uống, hợp tiếp khách và uống sau bữa ăn.',
+      'Chè xanh Thái Nguyên ướp hoa nhài tươi nhiều lượt cho thấm hương rồi sấy khô. Nước xanh vàng, mùi nhài rõ, chát nhẹ. Hợp bàn tiếp khách và sau bữa ăn.',
     details: [
       ['Khối lượng', '100 g'],
       ['Cách pha', '4 g trà cho 200 ml nước 85 °C, hãm 1 đến 2 phút'],
@@ -1047,9 +1047,9 @@ export const PRODUCTS = [
       },
     ],
     origin: 'Làm tại Việt Nam',
-    blurb: 'Lỗ lọc đều, nắp đậy giữ nhiệt, đủ cho một ly lớn.',
+    blurb: 'Inox 304, lỗ lọc đều, có nắp giữ nhiệt.',
     description:
-      'Phin inox 304 không gỉ, đáy khoan lỗ đều để cà phê nhỏ giọt đều tay. Có nắp đậy và đĩa nén, đặt vừa mọi cốc miệng 8 cm. Cỡ 6 pha được khoảng 180 ml.',
+      'Phin inox 304, đáy khoan lỗ đều nên cà phê nhỏ giọt đều tay. Có nắp giữ nhiệt và đĩa nén. Cỡ 6 vừa miệng cốc 8 cm, pha được khoảng 180 ml, đủ cho một ly lớn.',
     details: [
       ['Chất liệu', 'Inox 304'],
       ['Dung tích', 'Cỡ 6, khoảng 180 ml'],
@@ -1091,9 +1091,9 @@ export const PRODUCTS = [
       },
     ],
     origin: 'Bát Tràng, Hà Nội',
-    blurb: 'Một ấm, bốn chén, men trắng vẽ hoa văn chàm xanh.',
+    blurb: 'Một ấm, bốn chén, men trắng vẽ chàm xanh.',
     description:
-      'Bộ ấm chén men trắng nung ở nhiệt độ cao, vẽ tay họa tiết sen và sóng bằng men chàm. Một ấm 350 ml và bốn chén nhỏ, hợp pha trà cho gia đình. Đóng hộp gỗ có lót xốp, an toàn khi vận chuyển.',
+      'Gốm Bát Tràng men trắng, vẽ tay hoa sen và sóng bằng men chàm. Bộ gồm ấm 350 ml và bốn chén nhỏ, vừa một bàn trà gia đình. Đóng hộp gỗ, lót xốp, đi xa không lo vỡ.',
     details: [
       ['Bộ gồm', '1 ấm 350 ml, 4 chén'],
       ['Chất liệu', 'Gốm men trắng, vẽ chàm'],
@@ -1136,9 +1136,9 @@ export const PRODUCTS = [
       },
     ],
     origin: 'Bát Tràng, Hà Nội',
-    blurb: 'Hai tách 180 ml, men rạn giữ ấm, hợp cà phê và trà.',
+    blurb: 'Hai tách 180 ml, men rạn, thành dày giữ nóng.',
     description:
-      'Hai tách gốm men rạn màu kem, mỗi tách 180 ml, đi kèm đĩa lót. Thành dày giữ nhiệt lâu, miệng rộng vừa để ngửi hương trước khi uống. Dùng được cho cà phê phin, pha phễu và trà.',
+      'Hai tách gốm men rạn màu kem, mỗi tách 180 ml, kèm đĩa lót. Thành dày giữ nóng lâu, miệng đủ rộng để ngửi hương trước khi uống. Dùng được cho cà phê phin, cà phê phễu và trà.',
     details: [
       ['Bộ gồm', '2 tách 180 ml, 2 đĩa lót'],
       ['Chất liệu', 'Gốm men rạn'],
@@ -1179,9 +1179,9 @@ export const PRODUCTS = [
     ],
     active: true,
     origin: 'Gỗ sồi và thép không gỉ',
-    blurb: 'Xay hạt tươi trước khi pha, chỉnh được độ mịn.',
+    blurb: 'Xay trước khi pha, chỉnh được độ mịn.',
     description:
-      'Cối xay tay hộp gỗ sồi, lưỡi thép chỉnh được độ mịn từ pha phin đến pha phễu. Xay vừa đủ cho mỗi ly ngay trước khi pha để giữ hương. Ngăn kéo hứng bột, vặn tay nhẹ.',
+      'Cối xay tay hộp gỗ sồi, lưỡi thép chỉnh được từ mịn cho phin đến thô cho phễu. Cà phê xay xong mất hương nhanh hơn hạt nguyên, nên chỉ xay vừa đủ cho mỗi ly ngay trước khi pha. Ngăn kéo hứng bột, mỗi lần xay khoảng 30 g hạt.',
     details: [
       ['Chất liệu', 'Gỗ sồi, lưỡi thép không gỉ'],
       ['Dung tích', 'Khoảng 30 g hạt mỗi lần'],
@@ -1231,9 +1231,9 @@ export const PRODUCTS = [
     ],
     active: true,
     origin: 'Nhôm đúc, tay cầm chịu nhiệt',
-    blurb: 'Pha cà phê đậm kiểu Ý trên bếp, không cần máy.',
+    blurb: 'Cà phê đậm kiểu Ý pha trên bếp, không cần máy.',
     description:
-      'Bình moka nhôm đúc ba cốc, đặt trực tiếp lên bếp gas hoặc bếp hồng ngoại. Nước sôi đẩy qua bột cà phê cho ly đậm, gần với espresso. Dùng với Espresso Sài Gòn xay vừa là hợp nhất.',
+      'Bình moka nhôm đúc ba cốc, đặt thẳng lên bếp gas hoặc bếp hồng ngoại, không dùng được với bếp từ. Hơi nước đẩy qua bột cà phê cho ly đậm, gần với espresso. Dùng với Espresso Sài Gòn xay vừa.',
     details: [
       ['Dung tích', '3 cốc, khoảng 150 ml'],
       ['Chất liệu', 'Nhôm, tay cầm nhựa chịu nhiệt'],
@@ -1273,9 +1273,9 @@ export const PRODUCTS = [
     ],
     active: true,
     origin: 'Sứ trắng',
-    blurb: 'Pha cà phê phễu sạch vị, kèm 40 giấy lọc.',
+    blurb: 'Phễu sứ cỡ 02, rãnh xoắn, kèm 40 giấy lọc.',
     description:
-      'Phễu lọc sứ trắng cỡ 02 có rãnh xoắn giúp nước chảy đều, cho ly cà phê sạch và sáng vị. Kèm 40 tờ giấy lọc. Hợp với Moka Cầu Đất hay Arabica Honey.',
+      'Phễu sứ trắng cỡ 02 có rãnh xoắn để nước chảy đều, cho ly cà phê sạch và sáng vị. Kèm 40 tờ giấy lọc. Hợp nhất với Moka Cầu Đất và Arabica Honey.',
     details: [
       ['Bộ gồm', 'Phễu sứ cỡ 02, 40 giấy lọc'],
       ['Dùng cho', '1 đến 4 cốc'],
@@ -1306,8 +1306,9 @@ export const PRODUCTS = [
     ],
     active: true,
     origin: 'Thủy tinh chịu nhiệt, nắp tre',
-    blurb: 'Nhìn thấy lá trà nở, có lõi lọc tháo rời.',
-    description: 'Ấm thủy tinh chịu nhiệt 600 ml, nắp tre, lõi lọc inox tháo rời. Nhìn rõ búp trà nở trong nước, hợp hãm bạch trà, trà lài và trà hoa.',
+    blurb: 'Thấy lá trà nở trong nước, lõi lọc tháo rời.',
+    description:
+      'Ấm thủy tinh chịu nhiệt 600 ml, nắp tre, lõi lọc inox tháo ra được. Nhìn rõ búp trà nở từ từ trong nước. Hợp với bạch trà, trà lài và trà hoa. Không đặt trực tiếp lên bếp.',
     details: [
       ['Dung tích', '600 ml'],
       ['Chất liệu', 'Thủy tinh chịu nhiệt, nắp tre, lõi lọc inox'],
@@ -1355,9 +1356,9 @@ export const PRODUCTS = [
       },
     ],
     origin: 'Lâm Đồng và Đắk Lắk',
-    blurb: 'Một túi Phin Sài Gòn 250 g, một phin inox, thiệp viết tay.',
+    blurb: 'Phin Sài Gòn 250 g, một phin inox và thiệp viết tay.',
     description:
-      'Hộp quà cho người mê cà phê phin: một túi Phin Sài Gòn 250 g, một phin inox 304 và thiệp viết tay theo lời bạn gửi. Đóng hộp giấy cứng, dây buộc kraft, sẵn sàng để tặng.',
+      'Cho người đã quen uống cà phê phin: một túi Phin Sài Gòn 250 g, một phin inox 304 và thiệp viết tay theo lời bạn gửi. Hộp giấy cứng, dây buộc kraft, mở ra là dùng được ngay.',
     details: [
       ['Bộ gồm', 'Phin Sài Gòn 250 g, phin inox cỡ 6, thiệp'],
       ['Đóng gói', 'Hộp giấy cứng, lót chống va'],
@@ -1398,9 +1399,9 @@ export const PRODUCTS = [
       },
     ],
     origin: 'Mộc Châu, Hà Giang, Thái Nguyên',
-    blurb: 'Ô long, shan tuyết, trà xanh mỗi loại 50 g cùng cặp tách men rạn.',
+    blurb: 'Ô long, shan tuyết, trà xanh mỗi loại 50 g, kèm cặp tách.',
     description:
-      'Ba vị trà đặc trưng mỗi loại 50 g: ô long Mộc Châu, shan tuyết Hà Giang và trà xanh Thái Nguyên, cùng cặp tách men rạn. Một cách gửi trọn ba vùng trà Việt tới người nhận, kèm thiệp viết tay.',
+      'Ba loại trà từ ba vùng, mỗi loại 50 g: ô long Mộc Châu, shan tuyết Hà Giang, trà xanh Thái Nguyên. Kèm cặp tách men rạn và thiệp viết tay. Người nhận có đủ để thử và tìm ra loại mình thích.',
     details: [
       ['Bộ gồm', '3 gói trà 50 g, cặp tách men rạn, thiệp'],
       ['Đóng gói', 'Hộp giấy cứng, lót chống vỡ'],
@@ -1432,9 +1433,9 @@ export const PRODUCTS = [
     ],
     active: true,
     origin: 'Lâm Đồng và Đắk Lắk',
-    blurb: 'Phin Sài Gòn 250 g, phin inox, 3 gói túi lọc, thiệp.',
+    blurb: 'Mọi thứ để bắt đầu pha phin: cà phê, phin, túi lọc, thiệp.',
     description:
-      'Mọi thứ để bắt đầu pha cà phê phin tại nhà: túi Phin Sài Gòn 250 g, phin inox 304 cỡ 6, ba gói cà phê túi lọc để thử và thiệp viết tay. Hộp giấy cứng, sẵn sàng để tặng người mới uống cà phê.',
+      'Dành cho người mới uống cà phê hoặc mới dọn nhà: túi Phin Sài Gòn 250 g, phin inox 304 cỡ 6, ba gói cà phê túi lọc để thử và thiệp viết tay. Hộp giấy cứng, lót chống va.',
     details: [
       ['Bộ gồm', 'Phin Sài Gòn 250 g, phin inox cỡ 6, 3 gói túi lọc, thiệp'],
       ['Đóng gói', 'Hộp giấy cứng, lót chống va'],
@@ -1475,9 +1476,9 @@ export const PRODUCTS = [
     ],
     active: true,
     origin: 'Thái Nguyên và Yên Bái',
-    blurb: 'Bạch trà 50 g, trà lài 100 g, ấm thủy tinh nắp tre.',
+    blurb: 'Bạch trà, trà lài và ấm thủy tinh để nhìn trà nở.',
     description:
-      'Món quà nhẹ nhàng cho người thích trà thơm: bạch trà Suối Giàng 50 g, trà lài 100 g và ấm thủy tinh nắp tre 600 ml để nhìn trà nở. Kèm thiệp viết tay, đóng hộp giấy cứng lót chống vỡ.',
+      'Bạch trà Suối Giàng 50 g, trà lài 100 g và ấm thủy tinh nắp tre 600 ml, kèm thiệp viết tay. Pha trong ấm trong suốt để người nhận nhìn trà nở từ từ. Hộp giấy cứng, lót chống vỡ.',
     details: [
       ['Bộ gồm', 'Bạch trà 50 g, trà lài 100 g, ấm thủy tinh 600 ml, thiệp'],
       ['Đóng gói', 'Hộp giấy cứng, lót chống vỡ'],

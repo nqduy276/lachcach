@@ -136,13 +136,16 @@ const returns = () =>
     'Hàng lỗi do sản xuất hoặc vận chuyển được đổi hoặc hoàn tiền trong 14 ngày kể từ khi nhận. Cà phê và trà đã mở gói không đổi trả, trừ khi giao sai hoặc hỏng.',
   );
 
-const gift = ({ products }) =>
-  say('gift', 'Hộp quà ghép sẵn, có thiệp viết tay và gói chống va. Bạn có thể chọn:', {
-    cards: products
-      .filter((p) => p.category === 'qua' && (p.stock ?? 0) > 0)
-      .slice(0, 3)
-      .map((p) => productCard(p, p.blurb)),
-  });
+const giftKind = (p) => (fold(p.name).split(' ').includes('tra') ? 'tra' : 'ca-phe');
+
+function gift({ products, prefs }) {
+  const { kind, maxPriceVnd } = prefs;
+  const gifts = products
+    .filter((p) => p.category === 'qua' && (p.stock ?? 0) > 0 && (!maxPriceVnd || p.priceVnd <= maxPriceVnd))
+    .sort((a, b) => Number(giftKind(b) === kind) - Number(giftKind(a) === kind));
+  if (!gifts.length) return say('gift', 'Chưa có hộp quà nào trong ngân sách này. Bạn thử nới ngân sách, hoặc chọn cà phê hay trà rồi thêm thiệp viết tay.');
+  return say('gift', 'Hộp quà ghép sẵn, có thiệp viết tay và gói chống va. Bạn có thể chọn:', { cards: gifts.slice(0, 3).map((p) => productCard(p, p.blurb)) });
+}
 
 function contact({ store }) {
   const p = store?.mode === 'live' ? store.profile : null;
@@ -157,10 +160,14 @@ function contact({ store }) {
   return say('contact', `${p.legalName || 'Lách Tách'}. ${facts.filter(Boolean).join('. ')}.`);
 }
 
-function productInfo({ product }) {
-  const { name, spec, priceVnd, origin, blurb, stock } = product;
+function productInfo({ matched }) {
+  if (matched.length > 1) {
+    const names = matched.map((p) => p.short).join(' và ');
+    return say('product', `Bạn nhắc tới ${names}. Mỗi món một dòng để so sánh:`, { cards: matched.slice(0, 3).map((p) => productCard(p, p.blurb)) });
+  }
+  const [{ name, spec, priceVnd, origin, blurb, stock, ...rest }] = matched;
   const parts = [`${name} (${spec ?? ''}) giá ${money(priceVnd)}.`, origin && `Xuất xứ: ${origin}.`, blurb, (stock ?? 0) > 0 ? 'Còn hàng.' : 'Tạm hết hàng.'];
-  return say('product', parts.filter(Boolean).join(' '), { cards: [productCard(product)] });
+  return say('product', parts.filter(Boolean).join(' '), { cards: [productCard({ name, spec, priceVnd, ...rest })] });
 }
 
 function recommend({ db, email, prefs }) {
@@ -179,15 +186,14 @@ const fallback = () =>
     'Mình chưa hiểu rõ câu này. Bạn thử hỏi về gu cà phê hoặc trà, phí giao hàng, cách thanh toán, mã giảm giá, hoặc gõ "nhân viên" để được người thật hỗ trợ.',
   );
 
-/** Món mà câu nói nhắc tới: gọi đủ tên, hoặc gọi bằng từ đầu của tên nếu từ đó chỉ có ở một món ("robusta", "shan"). */
-function matchProduct(t, products) {
+/** Các món câu nói nhắc tới: gọi đủ tên, hoặc gọi bằng từ đầu của tên nếu từ đó không xuất hiện ở món nào khác ("robusta", "shan"). */
+function matchProducts(t, products) {
+  const words = (p) => fold(`${p.short} ${p.name}`).split(' ');
   const head = (p) => fold(p.short).split(' ')[0];
-  const names = (p) => [p.short, p.name, p.id.replace(/-/g, ' ')].map(fold);
-  return products.find(
-    (p) =>
-      names(p).some((n) => n.length > 3 && hasWord(t, n)) ||
-      (head(p).length > 3 && hasWord(t, head(p)) && products.filter((q) => head(q) === head(p)).length === 1),
-  );
+  const alone = (p) => head(p).length > 3 && products.every((q) => q === p || !words(q).includes(head(p)));
+  const tail = (p) => p.id.replace(/^(ca-phe|tra|qua)-/, '').replace(/-/g, ' '); // "tra-o-long" → "o long"
+  const names = (p) => [p.short, p.name, p.id.replace(/-/g, ' '), tail(p).includes(' ') ? tail(p) : ''].map(fold);
+  return products.filter((p) => names(p).some((n) => n.length > 3 && hasWord(t, n)) || (alone(p) && hasWord(t, head(p))));
 }
 
 const ORDER_WORDS = [
@@ -208,7 +214,7 @@ const INTENTS = [
   [(c) => ORDER_ID.test(c.raw) || c.has(...ORDER_WORDS), orderStatus],
   [(c) => c.has('nhan vien', 'nguoi that', 'khieu nai', 'hoan tien', 'phan nan', 'hotline', 'tu van vien'), handoff],
   [(c) => /^(xin )?(chao|hello|hi|alo|hey)\b/.test(c.t), greeting],
-  [(c) => c.has('giao hang', 'ship', 'van chuyen', 'phi giao', 'bao lau', 'khi nao nhan', 'mien phi giao'), shipping],
+  [(c) => c.has('giao hang', 'giao di', 'ship', 'van chuyen', 'phi giao', 'bao lau', 'khi nao nhan', 'mien phi giao', 'may ngay', 'bao nhieu ngay'), shipping],
   [
     (c) =>
       c.has('thanh toan', 'tra tien', 'visa', 'mastercard', 'paypal', 'vietqr', 'apple pay', 'google pay', 'cod', 'chuyen khoan', 'qr') ||
@@ -218,9 +224,9 @@ const INTENTS = [
   [(c) => c.has('ma giam', 'khuyen mai', 'voucher', 'uu dai', 'giam gia', 'hang thanh vien', 'tich diem'), promo],
   [(c) => c.has('cach pha', 'cach ham', 'pha', 'ty le', 'nhiet do', 'bao nhieu do'), brew],
   [(c) => c.has('doi tra', 'tra hang', 'bao hanh'), returns],
-  [(c) => c.has('qua tang', 'tang', 'hop qua', 'bieu'), gift],
+  [(c) => c.has('qua tang', 'tang', 'hop qua', 'bieu') || hasWord(c.raw.toLowerCase(), 'quà'), gift],
   [(c) => c.has('dia chi cua hang', 'dia chi shop', 'cua hang o dau', 'shop o dau', 'gio mo cua', 'gio lam viec', 'so dien thoai'), contact],
-  [(c) => c.product, productInfo],
+  [(c) => c.matched.length, productInfo],
   [(c) => Object.keys(c.prefs).length || c.has('goi y', 'nen mua', 'tu van', 'chon giup', 'khong biet chon', 'hop gu'), recommend],
 ];
 
@@ -238,7 +244,7 @@ export function ruleReply(db, { message, email = '', name = '', store = null }) 
 
   const products = listProducts(db);
   const c = { db, raw, t, email, name, store, products, prefs: parseTaste(raw), has: (...words) => words.some((w) => hasWord(t, w)) };
-  c.product = matchProduct(t, products);
+  c.matched = matchProducts(t, products);
   const [, answer = fallback] = INTENTS.find(([when]) => when(c)) ?? [];
   return answer(c);
 }

@@ -142,7 +142,7 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
-  color: var(--clay);
+  color: var(--clay-deep);
   font-family: var(--font-label);
   font-size: 0.8125rem;
   font-stretch: 78%;
@@ -425,4 +425,52 @@ button {
 
 [hidden] {
   display: none !important;
+}
+
+/* Màn hình cảm ứng: vùng chạm tối thiểu 44 px */
+@media (pointer: coarse) {
+  .icon-btn,
+  .step-btn,
+  .wish-small {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+  }
+
+  .btn-small {
+    min-height: 2.75rem;
+  }
+
+  /* Đầu trang chật: bốn biểu tượng giữ 40 px để không tràn khung 375 px */
+  .header-actions .icon-btn {
+    min-width: 2.5rem;
+    min-height: 2.5rem;
+  }
+
+  .link-strong,
+  .crumbs a,
+  .filter-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+
+  .filter-link {
+    display: flex;
+  }
+
+  .card-body h3 a {
+    display: inline-block;
+    padding-block: 0.4rem;
+  }
+
+  select,
+  .footer-quiet {
+    min-height: 2.75rem;
+  }
+
+  input[type='checkbox'],
+  input[type='radio'] {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
 }

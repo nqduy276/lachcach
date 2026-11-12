@@ -7,10 +7,10 @@ export const fold = (text) => String(text).normalize('NFD').replace(/[̀-ͯ]/g, 
 /** `text` có chứa nguyên từ hoặc cụm từ `word` (không dính vào chữ khác) hay không. */
 export const hasWord = (text, word) => new RegExp(`(?<![\\p{L}\\d])${word}(?![\\p{L}\\d])`, 'u').test(text);
 
-const BUDGET = /(?:duoi|toi da|khong qua|<)\s*(\d+(?:[.,]\d+)*)\s*(k|nghin|ngan|trieu|tr)?(?![\p{L}\d])/u;
+const BUDGET = /(?:duoi|toi da|khong qua|ngan sach|khoang|tam|<)\s*(\d+(?:[.,]\d+)*)\s*(k|nghin|ngan|trieu|tr)?(?![\p{L}\d])/u;
 const UNIT = { k: 1e3, nghin: 1e3, ngan: 1e3, tr: 1e6, trieu: 1e6 };
 
-/** "dưới 200k", "tối đa 1,5 triệu", "không quá 200.000" → số đồng; không có ngân sách thì undefined. */
+/** "dưới 200k", "ngân sách khoảng 700k", "không quá 200.000" → số đồng; không có ngân sách thì undefined. */
 function budgetOf(t) {
   const m = t.match(BUDGET);
   if (!m) return undefined;
@@ -26,12 +26,13 @@ export function parseTaste(text) {
   const has = (...words) => words.some((w) => hasWord(t, w));
   // Từ dễ nhầm khi bỏ dấu ("đậm" với "đảm bảo", "chua" với "chưa", "nhẹ" với "nhé") phải khớp đúng dấu.
   const says = (...words) => words.some((w) => hasWord(raw, w) || (plain && hasWord(t, fold(w))));
+  const no = (words) => hasWord(t, `(?:khong|it|bot|dung|chang) (?:${words})`); // "không đắng", "ít đậm"
 
   const prefs = {};
   if (says('trà', 'ô long', 'shan tuyết', 'sen')) prefs.kind = 'tra';
   if (has('ca phe', 'cafe', 'coffee', 'phin', 'robusta', 'arabica')) prefs.kind = 'ca-phe';
-  if (says('đậm', 'mạnh', 'nặng', 'đắng')) prefs.body = 5;
-  if (says('nhẹ', 'thanh', 'dịu')) prefs.body = 2;
+  if ((says('đậm', 'mạnh', 'nặng') && !no('dam|manh|nang')) || (says('đắng') && !no('dang'))) prefs.body = 5;
+  if (says('nhẹ', 'thanh', 'dịu') || no('dam|manh|dang')) prefs.body = 2;
   if (says('chua')) prefs.edge = says('ít chua', 'không chua', 'đừng chua') ? 1 : 4;
   if (says('ngọt')) prefs.sweet = 4;
   if (says('thơm', 'hương')) prefs.aroma = 4;

@@ -10,22 +10,18 @@ import { figure, PHOTOS } from '../ui/photos.js';
 
 export function mountAbout(root) {
   const values = [
-    [
-      'flame',
-      'Rang xay, sao tay theo mẻ nhỏ',
-      'Mỗi mẻ chỉ vài chục ký để hương còn nguyên. Mỗi gói in ngày rang hoặc ngày sao, bạn biết mình đang uống cà phê hay trà của tuần nào.',
-    ],
+    ['flame', 'Làm theo mẻ nhỏ', 'Mỗi mẻ chỉ vài chục ký. Rang hoặc sao xong trong tuần giao đi, nên hương còn nguyên khi tới tay bạn.'],
     [
       'mountain',
-      'Rõ nguồn gốc',
-      'Cà phê từ Buôn Ma Thuột và Cầu Đất, trà từ Mộc Châu, Hà Giang, Thái Nguyên. Vùng trồng, độ cao và cách chế biến đều ghi trên phiếu sản phẩm.',
+      'Ghi ngày, ghi nguồn',
+      'Gói nào cũng in ngày rang hoặc ngày sao, ghi rõ vùng trồng, độ cao và cách chế biến. Bạn biết mình uống gì, của vùng nào, làm hôm nào.',
     ],
-    ['box', 'Đi xa vẫn tươi', 'Túi có van một chiều, hộp thiếc kín nắp, hộp quà lót chống va. Giao trong 48 giờ kể từ lúc rang, tới tận tay trên toàn quốc.'],
+    ['box', 'Giao đi trong 48 giờ', 'Túi có van một chiều, hộp thiếc kín nắp, hộp quà lót chống va. Từ lúc làm xong đến lúc rời kho không quá 48 giờ.'],
   ];
   const meaning = [
     [
       'Lách tách',
-      'là tiếng hạt cà phê nứt vỏ trong lò rang, lúc người thợ biết mẻ rang đã chạm đúng ngưỡng. Với trà, đó cũng là tiếng lá khô xào xạc trên chảo sao.',
+      'là tiếng hạt cà phê nứt vỏ trong lò rang, lúc người thợ biết mẻ rang đã chạm đúng ngưỡng. Với trà, đó là tiếng lá khô xào xạc trên chảo sao.',
     ],
     ['Tách', 'là chiếc tách bạn cầm trên tay. Một nửa tên gọi là tiếng của người làm ra, nửa còn lại là chỗ người uống bắt đầu.'],
     [
@@ -37,22 +33,33 @@ export function mountAbout(root) {
     h(
       'article',
       { class: 'wrap prose-page' },
-      h('h1', null, 'Câu chuyện Lách Tách'),
+      h('h1', null, 'Một tiếng lách tách, hai thức uống'),
       h(
         'p',
         { class: 'lead' },
-        'Lách tách là tiếng hạt cà phê nứt vỏ trong lò rang. Tách là chiếc tách trên tay bạn. Cửa hàng mang tên của cả hai, và bán cả cà phê lẫn trà để ở đâu trên đất nước này, bạn cũng pha được một tách ngon như ở nhà.',
-      ),
-      h(
-        'p',
-        null,
-        `${STORE.pitch} Chúng tôi chỉ bán những thứ liên quan tới một tách uống ngon: cà phê, trà, dụng cụ pha và hộp quà ghép sẵn. Không bán lan man, để mỗi món đều chọn kỹ.`,
+        'Lách tách là tiếng hạt cà phê nứt vỏ trong lò rang. Cũng là tiếng lá trà chạm chảo sao nóng. Hai thức uống khác nhau, một âm thanh: tiếng lửa đang làm việc.',
       ),
       h(
         'div',
         { class: 'photo-pair' },
         figure(PHOTOS.caPhe, { caption: 'Cà phê chín trên cành, Tây Nguyên' }),
         figure(PHOTOS.laTra, { caption: 'Búp trà non, mép lá có răng cưa nhỏ' }),
+      ),
+      h('h2', null, 'Sao lại có trà?'),
+      h(
+        'p',
+        null,
+        'Vì ở nhà mình, một ngày có hai tách. Sáng là ly cà phê phin nhỏ giọt cho tỉnh người. Chiều là ấm trà trên bàn, lúc khách đến hay cả nhà ngồi lại. Cà phê gọi bạn dậy, trà giữ bạn ngồi lại.',
+      ),
+      h(
+        'p',
+        null,
+        'Vậy mà tiệm thường chỉ lo một bên. Tiệm rang bán cà phê, tiệm trà bán trà, và ít nơi cho bạn biết hạt hay lá trong tay làm ra từ ngày nào.',
+      ),
+      h(
+        'p',
+        null,
+        'Hai thứ ấy lại chung một nghề lửa. Hạt cà phê chín ở lò rang, lá trà dừng men ở chảo sao, và cả hai đều do tay người quyết định lúc nào thì dừng. Lách Tách làm cả hai theo một cách: mẻ nhỏ, in ngày lên từng gói, ghi rõ vùng trồng.',
       ),
       h('h2', null, 'Cái tên và biểu tượng'),
       h(
@@ -61,7 +68,7 @@ export function mountAbout(root) {
         meaning.flatMap(([term, text]) => [h('dt', null, term), h('dd', null, text)]),
       ),
       h('p', null, h('a', { href: '#/nhan-dien' }, 'Xem bộ nhận diện, phông chữ và cách dùng biểu tượng')),
-      h('h2', null, 'Điều chúng tôi giữ'),
+      h('h2', null, 'Ba điều chúng tôi giữ'),
       h(
         'ul',
         { class: 'values' },
@@ -75,6 +82,7 @@ export function mountAbout(root) {
         { class: 'plain' },
         CATEGORIES.map((c) => h('li', null, h('a', { href: `#/cua-hang?cat=${c.id}` }, c.name), `: ${c.blurb}`)),
       ),
+      h('p', null, 'Chỉ bốn nhóm, để món nào cũng được chọn kỹ.'),
       h('p', null, h('a', { class: 'btn btn-primary', href: '#/cua-hang' }, 'Xem cửa hàng')),
     ),
   );
