@@ -1,10 +1,10 @@
-// Chuyển động của cửa hàng. Mọi thứ ở đây chỉ phản hồi thao tác của người dùng: con trỏ di chuyển, bấm nút,
-// cuộn tới. Không có gì tự chạy khi người dùng bật "giảm chuyển động" hoặc dùng cảm ứng.
+// Chuyển động của cửa hàng. Mọi thứ ở đây chỉ phản hồi thao tác của người dùng: bấm nút, cuộn tới.
+// Không có gì tự chạy khi người dùng bật "giảm chuyển động".
 
 const reduceQuery = matchMedia('(prefers-reduced-motion: reduce)');
 export const prefersReducedMotion = () => reduceQuery.matches;
 
-const REVEAL = '.card, .cat-tile, .section-head, .story-steps li, .brew-tile, .gift-tile, .promise li, .values li, .order-card, .related h2, .brew-card';
+const REVEAL = '.card, .cat-tile, .section-head, .brew-tile, .gift-tile, .promise li, .values li, .order-card, .related h2, .brew-card';
 
 // Hiện dần khi cuộn tới
 let observer;
@@ -36,97 +36,6 @@ export function revealWithin(root) {
     el.classList.add('reveal');
     observer.observe(el);
   }
-}
-
-// Con trỏ: nghiêng ô sản phẩm, ánh sáng trên nút, hero trôi theo chuột ─
-let frame = 0;
-let lastEvent = null;
-let activeTile = null;
-let activeHero = null;
-let magnetic = null;
-
-function resetTile(tile) {
-  if (!tile) return;
-  for (const name of ['--rx', '--ry', '--px', '--py', '--gx', '--gy']) tile.style.removeProperty(name);
-  tile.classList.remove('is-hot');
-}
-
-function resetMagnet() {
-  if (magnetic) magnetic.style.removeProperty('translate');
-  magnetic = null;
-}
-
-function tick() {
-  frame = 0;
-  const e = lastEvent;
-  if (!e) return;
-  // Tra lại phần tử dưới con trỏ mỗi khung hình: nội dung có thể đã cuộn hoặc đổi trang mà con trỏ đứng yên.
-  const target = document.elementFromPoint(e.clientX, e.clientY);
-
-  // Ô sản phẩm: nghiêng 3D, hình bên trong trôi ngược lại, vệt sáng theo con trỏ.
-  const tile = target?.closest('.art-tile') ?? null;
-  if (tile !== activeTile) {
-    resetTile(activeTile);
-    activeTile = tile;
-  }
-  if (tile) {
-    const r = tile.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width;
-    const y = (e.clientY - r.top) / r.height;
-    tile.style.setProperty('--rx', `${((0.5 - y) * 11).toFixed(2)}deg`);
-    tile.style.setProperty('--ry', `${((x - 0.5) * 13).toFixed(2)}deg`);
-    tile.style.setProperty('--px', `${((0.5 - x) * 16).toFixed(1)}px`);
-    tile.style.setProperty('--py', `${((0.5 - y) * 12).toFixed(1)}px`);
-    tile.style.setProperty('--gx', `${(x * 100).toFixed(0)}%`);
-    tile.style.setProperty('--gy', `${(y * 100).toFixed(0)}%`);
-    tile.classList.add('is-hot');
-  }
-
-  // Nút: vệt sáng chạy theo con trỏ; nút chính cỡ lớn bị "hút" nhẹ về phía con trỏ.
-  const button = target?.closest('.btn') ?? null;
-  if (button) {
-    const r = button.getBoundingClientRect();
-    button.style.setProperty('--mx', `${e.clientX - r.left}px`);
-    button.style.setProperty('--my', `${e.clientY - r.top}px`);
-  }
-  const mag = target?.closest('.btn-magnetic') ?? null;
-  if (mag !== magnetic) resetMagnet();
-  if (mag) {
-    magnetic = mag;
-    const r = mag.getBoundingClientRect();
-    const dx = (e.clientX - (r.left + r.width / 2)) / r.width;
-    const dy = (e.clientY - (r.top + r.height / 2)) / r.height;
-    mag.style.translate = `${(dx * 14).toFixed(1)}px ${(dy * 10).toFixed(1)}px`;
-  }
-
-  // Hero: các lớp trôi theo con trỏ với độ sâu khác nhau.
-  const hero = target?.closest('.hero') ?? null;
-  if (hero !== activeHero) {
-    activeHero?.style.setProperty('--hx', '0');
-    activeHero?.style.setProperty('--hy', '0');
-    activeHero = hero;
-  }
-  if (hero) {
-    const r = hero.getBoundingClientRect();
-    hero.style.setProperty('--hx', (((e.clientX - r.left) / r.width - 0.5) * 2).toFixed(3));
-    hero.style.setProperty('--hy', (((e.clientY - r.top) / r.height - 0.5) * 2).toFixed(3));
-  }
-}
-
-function onPointerMove(e) {
-  if (e.pointerType !== 'mouse') return;
-  lastEvent = e;
-  frame ||= requestAnimationFrame(tick);
-}
-
-function onLeaveWindow() {
-  lastEvent = null;
-  resetTile(activeTile);
-  activeTile = null;
-  resetMagnet();
-  activeHero?.style.setProperty('--hx', '0');
-  activeHero?.style.setProperty('--hy', '0');
-  activeHero = null;
 }
 
 // Thanh tiến độ cuộn
@@ -246,14 +155,6 @@ export function initMotion() {
   initScrollProgress();
   initSharedElement();
   initInk();
-  if (prefersReducedMotion()) return;
-  document.addEventListener('pointermove', onPointerMove, { passive: true });
-  document.documentElement.addEventListener('pointerleave', onLeaveWindow);
-  const refresh = () => {
-    if (lastEvent) frame ||= requestAnimationFrame(tick);
-  };
-  addEventListener('scroll', refresh, { passive: true });
-  addEventListener('hashchange', () => setTimeout(refresh, 80));
 }
 
 /** Đặt tên chuyển cảnh cho ảnh lớn ở trang sản phẩm để khớp với ô sản phẩm vừa bấm. */

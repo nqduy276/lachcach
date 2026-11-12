@@ -59,7 +59,7 @@
 }
 
 /* Biểu tượng nằm trên nền tối: lớp màu nhấn sáng hơn một bậc để vẫn nhìn rõ */
-:is(.site-footer, .newsletter, .toast, .step-ic, .topbar) .icon {
+:is(.site-footer, .newsletter, .toast, .topbar) .icon {
   --spot: var(--honey);
 }
 

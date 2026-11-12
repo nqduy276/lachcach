@@ -57,7 +57,7 @@ Mã giảm giá thử: `LACHTACH10` (giảm 10%, tối đa 100.000 ₫) và `FRE
 ## Cửa hàng có gì
 
 - **Thương hiệu "tem giấy":** tên Lách Tách (tiếng hạt cà phê nứt vỏ khi rang, và chiếc tách); câu chào "Từ tiếng lách tách đầu tiên đến ngụm cuối cùng."; logo là hình giọt chia đôi bằng đường cong chữ S, nửa hạt cà phê, nửa lá trà; **phông chữ riêng Lách Tách Display** do nhóm tự dựng bằng mã (`scripts/fonts`); bảng màu bảy màu của bao bì in; **53 biểu tượng tự vẽ** theo lối in hai màu lệch khớp; 13 hình sản phẩm có nhãn chữ, con dấu ngày rang và bộ phận chuyển động. Khi rê vào một sản phẩm, **nền trang đổi theo món đó**. Trang **Bộ nhận diện** (`#/nhan-dien`, mở từ Hậu trường) gom logo, màu, chữ, biểu tượng và hình sản phẩm.
-- **Trang chủ:** hero ảnh chia hai nửa "Cà phê" và "Trà" gặp nhau ở đường cong chữ S; cam kết, chọn nhanh theo gu, nhóm hàng, công thức pha, hành trình từ lửa rang tới tách, hộp quà. **Ảnh thật** từ Wikimedia Commons, mỗi ảnh có dòng ghi nguồn bấm được (`frontend/src/shop/ui/photos.js`).
+- **Trang chủ:** hero ảnh chia hai nửa "Cà phê" và "Trà" gặp nhau ở đường cong chữ S; cam kết, chọn nhanh theo gu, nhóm hàng, sản phẩm được chọn nhiều, câu chuyện "vì sao có cả trà", ba cách pha cơ bản, hộp quà. **Ảnh thật** từ Wikimedia Commons, mỗi ảnh có dòng ghi nguồn bấm được (`frontend/src/shop/ui/photos.js`).
 - **Cửa hàng và trang sản phẩm:** 27 sản phẩm trong 4 nhóm, lọc, sắp xếp, tìm kiếm có gợi ý; phiếu hạt và phiếu trà, công thức pha, gợi ý mua kèm, ngày giao dự kiến.
 - **Chọn gu** (`#/chon-gu`): bài bốn câu, ba kết quả kèm điểm khớp và lý do bằng lời.
 - **Giỏ hàng, thanh toán 3 bước, đơn hàng:** giao hàng trong nước Việt Nam, giá VND, bốn phương thức thanh toán (PayPal luôn đi đường quốc tế và tính bằng USD), theo dõi đơn.

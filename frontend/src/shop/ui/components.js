@@ -69,7 +69,6 @@ export function productCard(product, { onAdd } = {}) {
       product.spec && h('p', { class: 'card-spec' }, product.spec),
       ratingLine(product),
       h('p', { class: 'card-blurb' }, product.blurb),
-      h('p', { class: 'card-origin' }, icon('pin', { size: 14, stroke: 1.6 }), product.origin),
       h(
         'div',
         { class: 'card-foot' },

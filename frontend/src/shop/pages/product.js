@@ -224,7 +224,7 @@ export function mount(root, { segments }) {
               'button',
               {
                 type: 'button',
-                class: 'btn btn-primary btn-lg btn-magnetic',
+                class: 'btn btn-primary btn-lg',
                 disabled: soldOut,
                 onClick: async () => {
                   await flyToCart(art);

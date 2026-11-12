@@ -1,6 +1,7 @@
 /* Khung hình sản phẩm
    Một mảng màu nền của nhóm hàng, viền mực nâu, lớp màu nhấn lệch phía sau (cùng quy tắc với biểu tượng).
    Rê chuột thì ô nhấc lên khỏi mặt giấy: lớp màu lệch xa hơn. */
+
 .art-tile {
   position: relative;
   display: grid;
@@ -25,6 +26,7 @@
     box-shadow: 10px 10px 0 var(--accent, var(--clay));
     translate: -3px -3px;
   }
+
   a:hover > .art-tile svg.art,
   .cat-tile:hover .art-tile svg.art {
     transform: translateY(-4px) rotate(-2deg) scale(1.03);
@@ -32,6 +34,7 @@
 }
 
 /* Nút sáng dùng trên nền tối */
+
 .btn-light {
   background: var(--paper);
   border-color: var(--paper);
@@ -49,6 +52,7 @@
 
 /* Hero chia hai vùng: Hạt (tờ giấy kraft) và Lá (tờ giấy lá) gặp nhau ở đường rãnh hạt cà phê
    Nửa Lá cắt bằng mặt nạ có đường cong chữ S; con trỏ lệch về bên nào thì đường gặp nhau dịch sang phía kia. */
+
 @property --seam {
   syntax: '<number>';
   inherits: true;
@@ -68,14 +72,6 @@
   background: var(--kraft);
   border-bottom: 1.5px solid var(--ink);
   transition: --seam 900ms var(--ease-out);
-}
-
-.hero[data-side='hat'] {
-  --seam: 55;
-}
-
-.hero[data-side='la'] {
-  --seam: 45;
 }
 
 .hero-layer {
@@ -108,6 +104,7 @@
 }
 
 /* Nét mực của đường gặp nhau, kèm một lớp đất nung lệch bên cạnh (in lệch bản) */
+
 .hero-seam {
   position: absolute;
   inset: 0;
@@ -188,6 +185,7 @@
 }
 
 /* Con dấu ngày rang đóng đúng chỗ hai tờ giấy gặp nhau, đi theo đường gặp nhau */
+
 .hs-stamp {
   --sw: clamp(7rem, 13vw, 11.5rem);
   position: absolute;
@@ -264,14 +262,17 @@
   left: 0.5rem;
   top: 0.5rem;
 }
+
 .m-tr {
   right: 0.5rem;
   top: 0.5rem;
 }
+
 .m-bl {
   left: 0.5rem;
   bottom: 0.5rem;
 }
+
 .m-br {
   right: 0.5rem;
   bottom: 0.5rem;
@@ -308,6 +309,7 @@
 }
 
 /* Dải cam kết ngay dưới hero */
+
 .promise {
   background: var(--card);
   border-bottom: 1.5px solid var(--ink);
@@ -343,28 +345,36 @@
 }
 
 /* Cành vẽ tay */
+
 /* Vào trang: chữ nổi lên, thân cành vẽ ra, lá nở, sản phẩm đáp xuống, con dấu đóng sau cùng; xong thì cành đung đưa nhẹ */
+
 @media (prefers-reduced-motion: no-preference) {
   .hero-word {
     animation: ln-rise 0.9s var(--ease-out) 0.15s backwards;
   }
+
   .hero-la .hero-word {
     animation-delay: 0.28s;
   }
+
   .hero-sub,
   .hero-text .btn {
     animation: fade-up 0.8s var(--ease-out) 0.45s backwards;
   }
+
   .hero-la .hero-sub,
   .hero-la .hero-text .btn {
     animation-delay: 0.58s;
   }
+
   .hero-head {
     animation: fade-up 0.8s var(--ease-out) 0.1s backwards;
   }
+
   .hero-seam {
     animation: seam-in 1s var(--ease-out) backwards;
   }
+
   .hs-stamp {
     animation: stamp-in 0.7s cubic-bezier(0.2, 1.3, 0.4, 1) 1.2s backwards;
   }
@@ -403,48 +413,9 @@
 }
 
 /* Dải chữ chạy */
-.ticker {
-  overflow: hidden;
-  padding-block: 0.85rem;
-  background: var(--ink);
-  color: var(--paper);
-}
-
-.tk-belt {
-  display: flex;
-  width: max-content;
-  animation: tk 56s linear infinite;
-}
-
-.ticker:hover .tk-belt {
-  animation-play-state: paused;
-}
-
-.tk-track {
-  display: flex;
-  flex: none;
-  align-items: center;
-  gap: 1.6rem;
-  padding-right: 1.6rem;
-}
-
-.tk-item {
-  font-family: var(--font-label);
-  font-size: 0.875rem;
-  font-stretch: 78%;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
-@keyframes tk {
-  to {
-    transform: translateX(-50%);
-  }
-}
 
 /* Các phần trang chủ */
+
 .section {
   padding-block: clamp(3rem, 6.5vw, 5.5rem) 0;
 }
@@ -480,6 +451,7 @@
 }
 
 /* Chọn nhanh theo gu */
+
 .taste-pills {
   display: flex;
   flex-wrap: wrap;
@@ -550,12 +522,15 @@
 .quick-grid.pop-in > * {
   animation: pop-in 480ms var(--ease-out) both;
 }
+
 .quick-grid.pop-in > :nth-child(2) {
   animation-delay: 70ms;
 }
+
 .quick-grid.pop-in > :nth-child(3) {
   animation-delay: 140ms;
 }
+
 .quick-grid.pop-in > :nth-child(4) {
   animation-delay: 210ms;
 }
@@ -568,6 +543,7 @@
 }
 
 /* Nhóm hàng */
+
 .cat-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -608,6 +584,7 @@
 }
 
 /* Cách pha */
+
 .brewing {
   margin-top: clamp(3.5rem, 7vw, 6rem);
   padding-block: clamp(2.75rem, 6vw, 4.75rem);
@@ -674,57 +651,9 @@
 }
 
 /* Câu chuyện */
-.story {
-  padding-block: clamp(3rem, 6.5vw, 5.5rem) 0;
-}
-
-.story-steps {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 2rem;
-}
-
-.story-steps li {
-  position: relative;
-  display: grid;
-  gap: 0.6rem;
-  align-content: start;
-  padding-top: 1.1rem;
-  border-top: 2px solid var(--ink);
-}
-
-.step-no {
-  position: absolute;
-  top: -1.05rem;
-  left: 0;
-  display: grid;
-  place-items: center;
-  min-width: 2.1rem;
-  height: 2.1rem;
-  background: var(--paper);
-  padding-inline: 0.5rem 0.9rem;
-  color: var(--clay);
-  font-family: var(--font-display);
-  font-size: 1.5rem;
-  font-style: italic;
-  font-weight: 600;
-}
-
-.step-ic {
-  display: grid;
-  place-items: center start;
-  width: 3.4rem;
-  height: 3.4rem;
-  margin-top: 0.4rem;
-}
-
-.story-steps p {
-  max-width: 24rem;
-  line-height: 1.55;
-  color: var(--ink-2);
-}
 
 /* Hộp quà */
+
 .gifts {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
@@ -797,6 +726,7 @@
   .cat-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
   .gifts,
   .newsletter-row {
     grid-template-columns: minmax(0, 1fr);
@@ -804,16 +734,19 @@
 }
 
 /* Điện thoại: hai vùng xếp chồng, đường gặp nhau nằm ngang */
+
 @media (max-width: 860px) {
   .hero {
     --pane: 100%;
     min-height: 58rem;
   }
+
   .hero-la {
     --mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 300' preserveAspectRatio='none'%3E%3Cpath d='M0 100C18 103 34 97 50 100C66 103 82 97 100 100V300H0Z'/%3E%3C/svg%3E");
     -webkit-mask: var(--mask) 0 calc((100 - var(--seam)) * 0.5%) / 100% 300% no-repeat;
     mask: var(--mask) 0 calc((100 - var(--seam)) * 0.5%) / 100% 300% no-repeat;
   }
+
   .hero-seam {
     background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 300' preserveAspectRatio='none'%3E%3Cpath d='M0 100C18 103 34 97 50 100C66 103 82 97 100 100' fill='none' stroke='%23f3ecdd' stroke-width='3.200' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")
       0 calc((100 - var(--seam)) * 0.5%) / 100% 300% no-repeat;
@@ -821,32 +754,40 @@
     -webkit-mask-image: none;
     mask-image: none;
   }
+
   .hero-layer {
     flex-direction: column;
   }
+
   .hero-hat {
     justify-content: flex-start;
   }
+
   .hero-la {
     justify-content: flex-end;
   }
+
   .hero-pane,
   .hero-la .hero-pane {
     width: 100%;
     height: 50%;
     padding: 5.6rem var(--gutter) 1.5rem;
   }
+
   .hero-la .hero-pane {
     padding-top: 2.2rem;
     padding-bottom: 2.4rem;
   }
+
   .hero-word {
     font-size: 5.6rem;
   }
+
   .hero-sub {
     font-size: 0.95rem;
     max-width: 14rem;
   }
+
   .hs-stamp {
     --sw: 6.4rem;
     left: auto;
@@ -854,16 +795,17 @@
     top: calc(var(--seam) * 1% - 3.2rem);
     margin-left: 0;
   }
+
   .promise-row {
     grid-template-columns: minmax(0, 1fr);
   }
 }
 
 @media (max-width: 760px) {
-  .brew-row,
-  .story-steps {
+  .brew-row {
     grid-template-columns: minmax(0, 1fr);
   }
+
   .section-head.row {
     flex-direction: column;
     align-items: flex-start;
@@ -873,11 +815,5 @@
 @media (max-width: 520px) {
   .cat-blurb {
     display: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .tk-belt {
-    animation: none;
   }
 }

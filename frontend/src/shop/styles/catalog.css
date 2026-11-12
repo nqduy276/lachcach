@@ -1,4 +1,5 @@
 /* Lưới sản phẩm và ô sản phẩm */
+
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr));
@@ -20,6 +21,7 @@
 }
 
 /* Nhãn dán lệch một chút, như tem dán tay lên góc hình */
+
 .badge {
   position: absolute;
   left: 0.7rem;
@@ -133,14 +135,6 @@
   overflow: hidden;
 }
 
-.card-origin {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  color: var(--ink-2);
-  font-size: 0.8125rem;
-}
-
 .card-foot {
   display: flex;
   align-items: center;
@@ -175,6 +169,7 @@
 }
 
 /* Trang cửa hàng */
+
 .catalog {
   padding-block: 2.5rem 1rem;
 }
@@ -284,6 +279,7 @@
 }
 
 /* Trang sản phẩm */
+
 .product {
   padding-block: 1.5rem 1rem;
 }
@@ -300,6 +296,7 @@
 .crumbs a {
   text-decoration: none;
 }
+
 .crumbs a:hover {
   text-decoration: underline;
 }
@@ -331,6 +328,7 @@
 }
 
 /* Con dấu ngày rang đóng lên góc hình sản phẩm */
+
 .date-stamp {
   position: absolute;
   right: 0.9rem;
@@ -498,6 +496,7 @@
 }
 
 /* Nhãn thông tin trên gói: vùng trồng, mức rang, gu, mùi vị */
+
 .label-card {
   display: grid;
   gap: 1rem;
@@ -655,6 +654,7 @@
 }
 
 /* Công thức pha */
+
 .how {
   display: grid;
   gap: 1.25rem;
@@ -728,17 +728,21 @@
     grid-template-columns: minmax(0, 1fr);
     gap: 1.25rem;
   }
+
   .filters {
     position: static;
     grid-template-columns: minmax(0, 1fr);
     gap: 0.9rem;
   }
+
   .filters h2 {
     margin-bottom: 0.4rem;
     color: var(--ink-2);
     font-size: 0.8125rem;
   }
+
   /* Điện thoại và máy tính bảng: mỗi nhóm lọc là một hàng chip cuộn ngang, để sản phẩm hiện ngay màn hình đầu */
+
   .filters ul {
     display: flex;
     gap: 0.5rem;
@@ -747,9 +751,11 @@
     overflow-x: auto;
     scrollbar-width: none;
   }
+
   .filters li {
     flex: none;
   }
+
   .filters .filter-link {
     display: inline-flex;
     align-items: center;
@@ -758,13 +764,16 @@
     border-radius: 999px;
     white-space: nowrap;
   }
+
   .filters .filter-link.is-on {
     border-color: var(--ink);
   }
+
   .product-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 1.75rem;
   }
+
   .product-media {
     position: relative;
     top: auto;
@@ -778,19 +787,22 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.75rem 0.9rem;
   }
-  .card-blurb,
-  .card-origin {
+
+  .card-blurb {
     display: none;
   }
+
   .card-foot {
     flex-wrap: wrap;
   }
+
   .card h3 {
     font-size: 1.05rem;
   }
 }
 
 /* Quy cách ngắn cạnh tên sản phẩm: khối lượng, mức rang, số món */
+
 .card-spec,
 .product-spec {
   color: var(--ink-2);
