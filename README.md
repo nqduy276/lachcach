@@ -32,10 +32,10 @@ database/   SQLite: schema, repositories, seeds, sao lưu
 shared/     mã dùng chung hai phía: commerce, data (catalog), domain, flows, engine
 api/        cổng vào cho Vercel và tài liệu các tuyến API
 tests/      kiểm thử tự động (npm test) và kiểm thử trình duyệt e2e
-scripts/    công cụ: chạy dev, kiểm tra Gemini, dựng báo cáo, phông chữ
+scripts/    công cụ phụ trợ: chạy dev, kiểm tra Gemini, dựng sơ đồ
 docs/       sơ đồ và tài liệu thiết kế
 ```
 
 Chiều phụ thuộc: `frontend → shared`, `api → backend → database → shared`.
 
-Chi tiết từng lớp nằm trong `README.md` của thư mục đó.
+Các thư mục `api`, `backend`, `database`, `frontend`, `shared` đều có `README.md` riêng.

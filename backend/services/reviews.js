@@ -15,7 +15,7 @@ import {
 import { HttpError } from '../http/core.js';
 import { clean } from '../http/validate.js';
 
-/** "Nguyễn Quốc Duy" → "Duy N.": tên gọi và chữ cái đầu của họ. */
+/** "Nguyễn Văn An" → "An N.": tên gọi và chữ cái đầu của họ. */
 export function displayName(fullName) {
   const words = String(fullName ?? '')
     .trim()

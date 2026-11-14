@@ -9,7 +9,7 @@
 //   CHAT_KEEP_MESSAGES    số tin tối đa mỗi người (mặc định 50)
 //   STORE_MODE            demo (mặc định, thanh toán mô phỏng) hoặc live (bán thật; bắt buộc ADMIN_PASSWORD dài từ 12 ký tự)
 //   ORDER_EXPIRE_HOURS, ORDER_WEBHOOK_URL, BACKUP_KEEP   xem backend/config.js
-//   Các biến trên có thể đặt trong tệp web/.env (không đưa vào git; mẫu ở web/.env.example).
+//   Các biến trên có thể đặt trong tệp .env ở thư mục gốc của dự án (không đưa vào git; mẫu ở .env.example).
 //   Nếu thư mục dist/ đã được dựng (npm run build), máy chủ phục vụ luôn giao diện ở cùng cổng.
 
 import { existsSync } from 'node:fs';
@@ -71,7 +71,7 @@ app.server().listen(port, () => {
   console.log(
     gemini.enabled
       ? `Trợ lý AI: bật (Gemini, mô hình ${gemini.model})`
-      : 'Trợ lý AI: tắt (đặt GEMINI_API_KEY trong web/.env để bật; trợ lý vẫn trả lời bằng luật)',
+      : 'Trợ lý AI: tắt (đặt GEMINI_API_KEY trong tệp .env để bật; trợ lý vẫn trả lời bằng luật)',
   );
   console.log(
     `Trò chuyện: chỉ lưu cho khách đã đăng nhập, giữ ${retention.chatRetentionDays} ngày và tối đa ${retention.chatKeepPerCustomer} tin mỗi người; khách chưa đăng nhập không lưu`,

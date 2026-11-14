@@ -1,4 +1,4 @@
-// Máy khách của API Lách Tách (server/). Cửa hàng chạy được cả khi không có máy chủ (hosting tĩnh, mở thẳng thư mục dist):
+// Máy khách của API Lách Tách (backend/). Cửa hàng chạy được cả khi không có máy chủ (hosting tĩnh, mở thẳng thư mục dist):
 // mọi lời gọi đều đi qua `available()`; không có máy chủ thì giao diện dùng bản tính trong trình duyệt như trước.
 // `base` mặc định là cùng địa chỉ trang (Vite chuyển /api sang máy chủ khi chạy dev, máy chủ phục vụ luôn dist khi chạy thật);
 // đặt VITE_API_BASE khi dựng nếu API nằm ở địa chỉ khác.

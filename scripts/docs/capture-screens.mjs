@@ -24,8 +24,8 @@ if (!existsSync(join(dist, 'index.html'))) {
 mkdirSync(out, { recursive: true });
 for (const f of readdirSync(out)) if (/\.(jpg|png)$/.test(f)) rmSync(join(out, f));
 
-// Chụp bằng máy chủ thật (server/): có trợ lý, tài khoản khách và ưu đãi cá nhân, đơn lưu vào cơ sở dữ liệu tạm, đăng nhập quản trị. Máy chủ phục vụ luôn thư mục dist.
-// Có GEMINI_API_KEY trong môi trường (hoặc web/.env) thì ảnh trợ lý là câu trả lời thật của Gemini cho hai câu hỏi cố định; không có thì là trợ lý theo luật.
+// Chụp bằng máy chủ thật (backend/): có trợ lý, tài khoản khách và ưu đãi cá nhân, đơn lưu vào cơ sở dữ liệu tạm, đăng nhập quản trị. Máy chủ phục vụ luôn thư mục dist.
+// Có GEMINI_API_KEY trong môi trường (hoặc tệp .env) thì ảnh trợ lý là câu trả lời thật của Gemini cho hai câu hỏi cố định; không có thì là trợ lý theo luật.
 const PORT = 4174;
 const tmp = mkdtempSync(join(tmpdir(), 'lachtach-anh-chup-'));
 const apiServer = spawn('node', ['--disable-warning=ExperimentalWarning', 'backend/server.js'], { cwd: root, env: { ...process.env, PORT: String(PORT), DB_PATH: join(tmp, 'anh-chup.db'), ADMIN_PASSWORD: 'anh-chup' }, stdio: ['ignore', 'pipe', 'inherit'] });

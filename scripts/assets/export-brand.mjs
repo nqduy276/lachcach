@@ -1,8 +1,8 @@
-// Xuất tệp thương hiệu từ shared/brand.js để logo trong cửa hàng, favicon và tài liệu luôn là một bản vẽ duy nhất.
-//   public/favicon.svg           biểu tượng trên nền tròn màu giấy, dùng làm favicon
-//   public/brand/mark.svg        biểu tượng trong suốt, màu chuẩn
-//   public/brand/mark-light.svg  biểu tượng cho nền tối
-//   public/brand/logo.svg        biểu tượng + chữ Lách Tách (chữ là đường nét lấy từ phông Lách Tách Display, không cần tải phông)
+// Xuất tệp thương hiệu từ frontend/src/common/brand.js để logo trong cửa hàng, favicon và tài liệu luôn là một bản vẽ duy nhất.
+//   frontend/public/favicon.svg           biểu tượng trên nền tròn màu giấy, dùng làm favicon
+//   frontend/public/brand/mark.svg        biểu tượng trong suốt, màu chuẩn
+//   frontend/public/brand/mark-light.svg  biểu tượng cho nền tối
+//   frontend/public/brand/logo.svg        biểu tượng + chữ Lách Tách (chữ là đường nét lấy từ phông Lách Tách Display, không cần tải phông)
 // Chạy: node scripts/assets/export-brand.mjs
 
 import { mkdir, writeFile } from 'node:fs/promises';
@@ -13,7 +13,7 @@ import { BRAND_COLORS, markSvg, WORDMARK } from '#frontend/src/common/brand.js';
 import { DIRS } from '../paths.mjs';
 
 const root = DIRS.web;
-const out = (p) => join(root, 'public', p);
+const out = (p) => join(root, 'frontend', 'public', p);
 await mkdir(out('brand'), { recursive: true });
 
 const strip = (svg) => svg.replace(/ class="brand-mark"/, '');

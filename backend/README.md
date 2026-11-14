@@ -17,7 +17,7 @@ Quy tắc: `routes/` chỉ nhận yêu cầu và trả kết quả; quy tắc ng
 
 ## Biến môi trường
 
-Đặt trong `web/.env` (không đưa vào git); mẫu ở `web/.env.example`.
+Đặt trong `.env` ở thư mục gốc của dự án (không đưa vào git); mẫu ở `.env.example`.
 
 | Biến                                   | Mặc định                    | Ý nghĩa                                                                                                                                       |
 | -------------------------------------- | --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |

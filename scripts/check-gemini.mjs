@@ -1,4 +1,4 @@
-// npm run ai:check — thử gọi Gemini một lần bằng khóa trong web/.env (hoặc biến môi trường) và báo kết quả.
+// npm run ai:check — thử gọi Gemini một lần bằng khóa trong tệp .env (hoặc biến môi trường) và báo kết quả.
 // Dùng để biết khóa, tên mô hình và mạng có ổn không trước khi bật trợ lý; không in khóa, không gửi dữ liệu khách.
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
@@ -12,7 +12,7 @@ if (existsSync(envFile)) process.loadEnvFile(envFile);
 
 const gemini = geminiFromEnv(process.env, { log: (m) => console.log(`  ${m}`) });
 if (!gemini.enabled) {
-  console.log('Chưa có GEMINI_API_KEY. Tạo khóa miễn phí ở https://aistudio.google.com/apikey rồi ghi vào web/.env (xem web/.env.example).');
+  console.log('Chưa có GEMINI_API_KEY. Tạo khóa miễn phí ở https://aistudio.google.com/apikey rồi ghi vào tệp .env (xem .env.example).');
   process.exit(1);
 }
 console.log(`Đang thử mô hình ${gemini.model} ...`);
@@ -28,6 +28,6 @@ try {
 } catch (error) {
   console.log(`LỖI (${error.code}${error.status ? `, HTTP ${error.status}` : ''}): ${error.message}`);
   if (error.status === 400 || error.status === 403) console.log('Gợi ý: kiểm tra lại khóa và việc dự án Google của khóa đã bật Gemini API.');
-  if (error.status === 404) console.log('Gợi ý: tên mô hình có thể sai hoặc đã đổi; đặt GEMINI_MODEL trong web/.env.');
+  if (error.status === 404) console.log('Gợi ý: tên mô hình có thể sai hoặc đã đổi; đặt GEMINI_MODEL trong tệp .env.');
   process.exit(2);
 }

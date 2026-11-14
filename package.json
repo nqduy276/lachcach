@@ -29,7 +29,7 @@
     "finance": "node scripts/report/finance-model.mjs",
     "design-facts": "node scripts/report/design-facts.mjs",
     "report": "node scripts/report/build-report.mjs",
-    "report:hinh": "node scripts/assets/export-flora.mjs",
+    "report:hinh": "node scripts/assets/export-hinh.mjs",
     "nop-bai": "node scripts/docs/package-submission.mjs",
     "slides": "node ../slides/build-all.mjs",
     "ai:check": "node --disable-warning=ExperimentalWarning scripts/check-gemini.mjs"
