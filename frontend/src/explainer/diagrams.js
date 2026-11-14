@@ -47,7 +47,7 @@ export function mountDiagrams(root) {
         h(
           'p',
           null,
-          'Mỗi sơ đồ có ba bản để chèn vào báo cáo hoặc slide: SVG (vector, phóng to không vỡ), PNG (độ phân giải cao) và mã Mermaid (mở ở mermaid.live để chỉnh sửa). Các sơ đồ tuần tự, sơ đồ trạng thái và sơ đồ dòng tiền được sinh trực tiếp từ mã nguồn của demo nên luôn khớp với những gì bạn thấy khi chạy.',
+          'Mỗi sơ đồ có ba bản tải về: SVG (vector, phóng to không vỡ), PNG (độ phân giải cao) và mã Mermaid (mở ở mermaid.live để chỉnh sửa). Các sơ đồ tuần tự, sơ đồ trạng thái và sơ đồ dòng tiền được sinh trực tiếp từ mã nguồn của demo nên luôn khớp với những gì bạn thấy khi chạy.',
         ),
       ),
       h('div', { class: 'diagram-grid' }, cards),

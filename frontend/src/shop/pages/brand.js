@@ -1,5 +1,5 @@
 // Bộ nhận diện của Lách Tách trên một trang: logo, tên và slogan, màu, phông chữ riêng, biểu tượng, hình sản phẩm và quy tắc "in lệch bản".
-// Trang này dành cho người trình bày (mở từ Hậu trường) và là nguồn ảnh cho phần thiết kế hình ảnh trong báo cáo.
+// Trang này dành cho người trình bày, mở từ Hậu trường.
 
 import { PRODUCTS } from '#shared/data/catalog.js';
 import { FLAVORS } from '#shared/data/taste.js';

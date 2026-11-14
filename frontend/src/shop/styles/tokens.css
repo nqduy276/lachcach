@@ -4,7 +4,7 @@
      đất nung  con dấu, giá, số lượng giỏ, điểm nhấn của nút (màu "lệch bản in" của mọi biểu tượng)
      lá trà    nhãn trà, trạng thái tươi, liên kết, tiến độ
      mật ong   điểm sáng nhỏ: ngày rang, ngôi sao đánh giá
-   Tỷ lệ tương phản đã đo ở scripts/report/design-facts.mjs: mọi cặp chữ trên nền đều đạt AA. */
+   Tỷ lệ tương phản chữ trên nền đã đo: mọi cặp đều đạt AA. */
 :root {
   /* Giấy */
   --paper: #f3ecdd;

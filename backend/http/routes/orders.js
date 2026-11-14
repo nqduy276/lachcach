@@ -86,11 +86,7 @@ export function registerOrderRoutes({ route, db, now, config, persistent, notify
       const settings = readSettings(db);
       if (config.live) {
         if (!persistent)
-          throw new HttpError(
-            503,
-            'not_persistent',
-            'Máy chủ chưa có nơi lưu dữ liệu bền nên chưa nhận đơn. Chủ cửa hàng cần chạy máy chủ có ổ đĩa (xem tai-lieu/VAN-HANH.md).',
-          );
+          throw new HttpError(503, 'not_persistent', 'Máy chủ chưa có nơi lưu dữ liệu bền nên chưa nhận đơn. Chủ cửa hàng cần chạy máy chủ có ổ đĩa.');
         if (!identityComplete(settings))
           throw new HttpError(503, 'not_ready', 'Cửa hàng chưa hoàn tất thông tin nên chưa nhận đơn. Bạn vui lòng quay lại sau hoặc liên hệ cửa hàng.');
         if (!livePaymentMethods(settings).some((m) => m.id === payment.method))

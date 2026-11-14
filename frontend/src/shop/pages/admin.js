@@ -589,7 +589,7 @@ function insights(s, methods) {
   );
 }
 
-/** Điểm hòa vốn theo tháng từ số liệu thật của kỳ đang xem; chi phí cố định (mặc định bằng năm 1 trong scripts/report/finance-model.mjs) có thể chỉnh. */
+/** Điểm hòa vốn theo tháng từ số liệu thật của kỳ đang xem; chi phí cố định có thể chỉnh. */
 function breakEvenPanel(s) {
   const input = h('input', { type: 'number', min: 0, step: 1_000_000, value: 39_000_000, 'aria-label': 'Chi phí cố định mỗi tháng (đồng)' });
   const out = h('p', { class: 'be-out', 'aria-live': 'polite' });

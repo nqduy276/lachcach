@@ -1,6 +1,6 @@
 // Vercel Function: chạy máy chủ API của Lách Tách (backend/app.js) trên Vercel, để nút trợ lý, gợi ý, báo giá và đặt hàng hoạt động
 // khi triển khai. vercel.json chuyển /api/*, /share/*, /san-pham/*, /uploads/*, /sitemap.xml, /robots.txt về hàm này (đường dẫn gốc được giữ nguyên).
-// Chế độ bán thật (STORE_MODE=live) KHÔNG dùng được ở đây: không có nơi lưu bền nên máy chủ từ chối nhận đơn; hãy chạy máy chủ có ổ đĩa (tai-lieu/VAN-HANH.md).
+// Chế độ bán thật (STORE_MODE=live) KHÔNG dùng được ở đây: không có nơi lưu bền nên máy chủ từ chối nhận đơn; hãy chạy máy chủ có ổ đĩa (Render, Railway, Fly.io).
 //
 // Lưu ý quan trọng: Vercel không có ổ đĩa bền, nên cơ sở dữ liệu ở đây nằm trong bộ nhớ của từng phiên bản hàm và được nạp lại từ
 // danh mục gốc mỗi lần hàm khởi động. Trợ lý, gợi ý, báo giá, trang chia sẻ chạy bình thường; còn tài khoản, đơn hàng và lịch sử trò

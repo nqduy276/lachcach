@@ -1,6 +1,6 @@
 // Sao lưu cơ sở dữ liệu SQLite: VACUUM INTO tạo một bản nhất quán ngay cả khi cửa hàng đang nhận đơn.
 // Mỗi ngày một tệp lachtach-YYYY-MM-DD.db trong thư mục sao lưu, giữ `keep` bản mới nhất. Chủ cửa hàng cũng tải được một bản ngay từ
-// khu quản trị (GET /api/admin/backup). Nên chép thêm thư mục này ra ngoài máy chủ (xem tai-lieu/VAN-HANH.md).
+// khu quản trị (GET /api/admin/backup). Nên chép thêm thư mục này ra ngoài máy chủ.
 
 import { existsSync, mkdirSync, readdirSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
