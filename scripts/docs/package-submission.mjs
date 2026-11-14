@@ -127,7 +127,7 @@ npm run start     # dựng bản tĩnh rồi phục vụ cả giao diện lẫn 
 - Trợ lý trò chuyện: lịch sử chỉ lưu cho khách đã đăng nhập, theo tài khoản (giữ 30 ngày và 50 tin, đổi bằng \`CHAT_RETENTION_DAYS\`, \`CHAT_KEEP_MESSAGES\`; khách tự xóa được); khách chưa đăng nhập không được lưu gì. Việc dọn dữ liệu cũ chạy nền mỗi giờ (\`backend/jobs/retention.js\`).
 - Cơ sở dữ liệu là một tệp SQLite tự tạo ở \`web/database/data/lachtach.db\` (đổi bằng \`DB_PATH\`). Lược đồ và danh sách API: \`web/api/README.md\`, \`tai-lieu/ARCHITECTURE.md\`.
 - Không có máy chủ (\`npm run dev:web\`) thì cửa hàng vẫn chạy ở chế độ trình duyệt (dữ liệu trong \`localStorage\`); khi đó gợi ý theo hành vi, chatbot, tài khoản, giá cá nhân hóa, chia sẻ và dashboard từ cơ sở dữ liệu sẽ tắt.
-- Các lệnh còn lại (xuất logo, dựng phông, chụp ảnh giao diện, dựng báo cáo và slide) ở \`web/README.md\`. Báo cáo, slide và ảnh chụp là các thư mục anh em của \`web/\` trong bản làm việc đầy đủ; trong gói này mã dựng slide ở \`slides/\`, còn mã LaTeX ở \`2-bao-cao-latex/\`.
+- Các lệnh còn lại (xuất logo, dựng phông, chụp ảnh giao diện, dựng báo cáo và slide) ở \`tai-lieu/HUONG-DAN-CHI-TIET.md\`. Báo cáo, slide và ảnh chụp là các thư mục anh em của \`web/\` trong bản làm việc đầy đủ; trong gói này mã dựng slide ở \`slides/\`, còn mã LaTeX ở \`2-bao-cao-latex/\`.
 `,
 );
 
