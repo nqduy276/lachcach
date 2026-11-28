@@ -45,7 +45,7 @@ function hero() {
     half('hero-hat', 'Cà phê', 'Robusta đậm, Arabica thơm, rang mộc theo mẻ nhỏ. Gói nào cũng in ngày rang.', '#/cua-hang?cat=ca-phe', 'Chọn cà phê'),
     half('hero-la', 'Trà', 'Ô long, shan tuyết, trà xanh sao tay. Đóng hộp kín ngay sau khi sao.', '#/cua-hang?cat=tra', 'Chọn trà'),
     h('div', { class: 'hero-seam', 'aria-hidden': 'true' }),
-    h('div', { class: 'hs hs-stamp', style: { '--k': '-22px' } }, fromHtml(stampSeal(dayMonth('.')))),
+    h('div', { class: 'hs-stamp' }, fromHtml(stampSeal(dayMonth('.')))),
     h(
       'div',
       { class: 'hero-head' },

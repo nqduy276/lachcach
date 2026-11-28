@@ -399,6 +399,26 @@ html {
     opacity: 1;
     translate: 0 0;
   }
+
+  /* Ảnh thật: khung giấy đứng yên, ảnh hiện ra từ giữa như vừa in lên giấy kraft rồi lùi về đúng cỡ */
+  .photo.reveal {
+    opacity: 1;
+    translate: none;
+  }
+
+  .photo.reveal .photo-frame img {
+    clip-path: inset(16% 12%);
+    scale: 1.12;
+    transition:
+      clip-path 900ms var(--ease-out),
+      scale 1100ms var(--ease-out);
+    transition-delay: calc(var(--i, 0) * 100ms);
+  }
+
+  .photo.reveal.in .photo-frame img {
+    clip-path: inset(0);
+    scale: 1;
+  }
 }
 
 /* Tim bắn tung ra khi thêm yêu thích */

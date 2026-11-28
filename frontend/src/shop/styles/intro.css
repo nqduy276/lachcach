@@ -1,0 +1,367 @@
+/* Màn mở đầu trang chủ (ui/intro.js). Nhịp, tính bằng mili giây:
+     0-640      đường chữ S vẽ từ trên xuống; hai nửa biểu tượng tiến vào ghép lại
+     760-1100   hạt nứt: biểu tượng nhún rồi bật, ba vạch "tách" bắn ra, vài mảnh vỏ lụa văng
+     420-1260   chữ Lách Tách mọc lên từ dòng chân, dòng mô tả hiện sau
+     1380-2050  hai tấm màn tách theo đường chữ S, mang theo hai nửa biểu tượng; chữ hero bắt đầu nổi lên khi màn đang mở
+   Chỉ dùng transform, opacity và clip-path nên trình duyệt vẽ bằng card đồ họa, không tính lại bố cục. */
+
+.intro {
+  --e-emph: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --e-split: cubic-bezier(0.7, 0, 0.2, 1);
+  --part: 56%; /* quãng mỗi tấm màn đi: quá nửa khung để mép cong của đường chữ S cũng khuất */
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  overflow: hidden;
+  pointer-events: none;
+  color: var(--paper);
+}
+
+.intro-panel {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  animation:
+    intro-settle 1400ms ease-out backwards,
+    intro-part 670ms var(--e-split) 1380ms forwards;
+}
+
+.intro-coffee {
+  --to: calc(var(--part) * -1);
+  fill: #22160f;
+}
+
+.intro-tea {
+  --to: var(--part);
+  fill: #132517;
+}
+
+/* Đường gặp nhau: cùng nét giấy và lớp đất nung in lệch với đường giữa hero */
+.intro-seam {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--paper);
+  stroke-width: 3.2;
+  filter: drop-shadow(5px 2px 0 var(--clay));
+  /* Chừa khoảng trống quanh biểu tượng và chữ: đường cong chạm tới biểu tượng rồi đi tiếp dưới dòng mô tả, không cắt ngang chữ */
+  -webkit-mask-image: radial-gradient(ellipse 13rem 9rem at 50% 50%, transparent 72%, #000 88%);
+  mask-image: radial-gradient(ellipse 13rem 9rem at 50% 50%, transparent 72%, #000 88%);
+  animation:
+    intro-seam-draw 560ms var(--ease-out) 80ms backwards,
+    intro-fade-out 180ms ease-in 1360ms forwards;
+}
+
+.intro-center {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1.1rem;
+  padding-inline: 1rem;
+}
+
+/* Ánh đèn ấm sau biểu tượng, tắt khi màn mở */
+.intro-center::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(70vw, 34rem);
+  aspect-ratio: 1;
+  translate: -50% -55%;
+  background: radial-gradient(closest-side, rgb(212 155 53 / 0.2), transparent);
+  animation:
+    intro-glow 1300ms ease-out backwards,
+    intro-fade-out 260ms ease-in 1300ms forwards;
+}
+
+/* Biểu tượng bản nền tối (giống bản "trên nền mực" ở trang Nhận diện) */
+.intro-mark {
+  --mark-bean: #d2b08c;
+  --mark-bean-light: #e6c9a6;
+  --mark-inside: #4a2f20;
+  --mark-leaf: #9fbd8d;
+  --mark-leaf-light: #c3d8b5;
+  --mark-vein: #2b1f17;
+  --mark-clay: #d4795f;
+  --mark-ink: #f3ecdd;
+  position: relative;
+  display: grid;
+  width: clamp(6rem, 12vw, 9rem);
+  aspect-ratio: 1;
+  animation: intro-crack 360ms ease-out 740ms;
+}
+
+.intro-half {
+  grid-area: 1 / 1;
+  animation:
+    intro-join 640ms var(--e-emph) 120ms backwards,
+    intro-carry 670ms var(--e-split) 1380ms forwards;
+}
+
+.intro-half svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.intro-half.is-bean {
+  --from-x: -2.2rem;
+  --from-r: -12deg;
+  --to-x: -56vw;
+  --to-y: -56vh;
+  --to-r: -16deg;
+}
+
+.intro-half.is-leaf {
+  --from-x: 2.2rem;
+  --from-r: 12deg;
+  --to-x: 56vw;
+  --to-y: 56vh;
+  --to-r: 16deg;
+}
+
+/* Ba vạch "tách" bên cạnh biểu tượng bắn ra lúc hạt nứt */
+.intro .mark-crack path {
+  stroke-dasharray: 5;
+  stroke-dashoffset: 5;
+  animation: intro-crack-line 260ms var(--ease-out) forwards;
+}
+
+.intro .mark-crack path:nth-child(1) {
+  animation-delay: 800ms;
+}
+
+.intro .mark-crack path:nth-child(2) {
+  animation-delay: 850ms;
+}
+
+.intro .mark-crack path:nth-child(3) {
+  animation-delay: 900ms;
+}
+
+/* Mảnh vỏ lụa văng ra từ chỗ nứt */
+.intro-chaff {
+  position: absolute;
+  left: 86%;
+  top: 56%;
+  width: var(--s, 4px);
+  height: calc(var(--s, 4px) * 0.7);
+  border-radius: 50%;
+  background: var(--c, #d2b08c);
+  opacity: 0;
+  animation: intro-chaff 620ms cubic-bezier(0.2, 0.7, 0.3, 1) 820ms forwards;
+}
+
+.intro-word {
+  overflow: hidden;
+  padding-bottom: 0.2em;
+}
+
+.intro-wordmark {
+  display: block;
+  width: auto;
+  height: clamp(2.1rem, 4.6vw, 2.9rem);
+  animation:
+    intro-rise 650ms var(--e-emph) 420ms backwards,
+    intro-leave 220ms ease-in 1300ms forwards;
+}
+
+.intro-tag {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  color: #dcc7a6;
+  font-family: var(--font-label);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  animation:
+    intro-tag-in 500ms var(--ease-out) 760ms backwards,
+    intro-leave 220ms ease-in 1320ms forwards;
+}
+
+.intro-dot {
+  width: 0.36em;
+  height: 0.36em;
+  border-radius: 50%;
+  background: var(--honey);
+}
+
+/* Điện thoại: hero xếp chồng nên màn tách trên dưới */
+.intro[data-axis='y'] .intro-panel {
+  animation-name: intro-settle, intro-part-y;
+}
+
+.intro[data-axis='y'] .intro-seam {
+  animation-name: intro-seam-draw-y, intro-fade-out;
+}
+
+.intro[data-axis='y'] .intro-half {
+  animation-name: intro-join, intro-carry-y;
+}
+
+/* Khách bấm, cuộn hoặc gõ phím: mở màn ngay */
+.intro.is-skipping {
+  animation: intro-fade-out 340ms ease-out forwards;
+}
+
+@keyframes intro-settle {
+  from {
+    scale: 1.04;
+  }
+}
+
+@keyframes intro-part {
+  to {
+    translate: var(--to) 0;
+  }
+}
+
+@keyframes intro-part-y {
+  to {
+    translate: 0 var(--to);
+  }
+}
+
+@keyframes intro-seam-draw {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 -10%);
+  }
+}
+
+@keyframes intro-seam-draw-y {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(-10% 0);
+  }
+}
+
+@keyframes intro-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes intro-glow {
+  from {
+    opacity: 0;
+    scale: 0.7;
+  }
+}
+
+@keyframes intro-join {
+  from {
+    opacity: 0;
+    translate: var(--from-x) 0.4rem;
+    rotate: var(--from-r);
+  }
+}
+
+@keyframes intro-carry {
+  to {
+    translate: var(--to-x) 0;
+    rotate: var(--to-r);
+  }
+}
+
+@keyframes intro-carry-y {
+  to {
+    translate: 0 var(--to-y);
+    rotate: var(--to-r);
+  }
+}
+
+/* Nhún xuống lấy đà rồi bật lên quá một chút, về đúng cỡ */
+@keyframes intro-crack {
+  25% {
+    scale: 0.93 0.9;
+  }
+  60% {
+    scale: 1.05;
+  }
+}
+
+@keyframes intro-crack-line {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes intro-chaff {
+  0% {
+    opacity: 1;
+    translate: 0 0;
+    rotate: 0deg;
+  }
+  100% {
+    opacity: 0;
+    translate: var(--x) var(--y);
+    rotate: var(--r, 200deg);
+  }
+}
+
+@keyframes intro-rise {
+  from {
+    translate: 0 110%;
+  }
+}
+
+@keyframes intro-leave {
+  to {
+    opacity: 0;
+    translate: 0 -0.6rem;
+  }
+}
+
+@keyframes intro-tag-in {
+  from {
+    opacity: 0;
+    translate: 0 0.6rem;
+  }
+}
+
+/* Hero hoãn chuyển động vào trang cho tới khi màn mở; đường giữa hero hiện sẵn vì màn vừa vẽ nó */
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-intro] .hero-head {
+    animation-delay: 1.5s;
+  }
+
+  :root[data-intro] .hero-word {
+    animation-delay: 1.55s;
+  }
+
+  :root[data-intro] .hero-la .hero-word {
+    animation-delay: 1.68s;
+  }
+
+  :root[data-intro] .hero-sub,
+  :root[data-intro] .hero-text .btn {
+    animation-delay: 1.82s;
+  }
+
+  :root[data-intro] .hero-la .hero-sub,
+  :root[data-intro] .hero-la .hero-text .btn {
+    animation-delay: 1.95s;
+  }
+
+  :root[data-intro] .hero-seam {
+    animation: none;
+  }
+
+  :root[data-intro] .hs-stamp {
+    animation-delay: 2.05s;
+  }
+}

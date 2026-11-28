@@ -4,7 +4,7 @@
 const reduceQuery = matchMedia('(prefers-reduced-motion: reduce)');
 export const prefersReducedMotion = () => reduceQuery.matches;
 
-const REVEAL = '.card, .cat-tile, .section-head, .brew-tile, .gift-tile, .promise li, .values li, .order-card, .related h2, .brew-card';
+const REVEAL = '.card, .cat-tile, .section-head, .brew-tile, .gift-tile, .promise li, .values li, .order-card, .related h2, .brew-card, .photo';
 
 // Hiện dần khi cuộn tới
 let observer;
@@ -49,6 +49,10 @@ function initScrollProgress() {
   let pending = false;
   const update = () => {
     pending = false;
+    // Hero trang chủ đi theo thanh cuộn: --hp chạy từ 0 (đầu trang) tới 1 (hero vừa khuất). Đọc kích thước trước khi ghi để không ép trình duyệt tính lại bố cục.
+    const hero = prefersReducedMotion() ? null : document.querySelector('.hero');
+    const heroProgress = hero ? Math.min(1, Math.max(0, scrollY / (hero.offsetHeight || 1))) : 0;
+    hero?.style.setProperty('--hp', heroProgress.toFixed(3));
     const max = document.documentElement.scrollHeight - innerHeight;
     bar.style.setProperty('--p', max > 0 ? String(Math.min(1, scrollY / max)) : '0');
     // Đầu trang thu gọn khi cuộn xuống; hạt trên logo xoay theo thanh cuộn.

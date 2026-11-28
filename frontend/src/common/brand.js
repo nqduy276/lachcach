@@ -253,8 +253,27 @@ export function markSvg({ size = 40, title = '', colors = null, detail = 'auto' 
     <path d="${G.leftHalf}" fill="none" stroke="${ink}" stroke-width="${line}"/>
     <path d="${right}" fill="none" stroke="${ink}" stroke-width="${line}"/>
   </g>
-  ${full ? `<g stroke="${clay}" stroke-width="1.400" stroke-linecap="round" fill="none"><path d="M56 31.800L59.200 30.600"/><path d="M56.600 36.600L60.200 36.600"/><path d="M56 41.400L59.200 42.600"/></g>` : ''}
+  ${full ? `<g class="mark-crack" stroke="${clay}" stroke-width="1.400" stroke-linecap="round" fill="none"><path d="M56 31.800L59.200 30.600"/><path d="M56.600 36.600L60.200 36.600"/><path d="M56 41.400L59.200 42.600"/></g>` : ''}
 </svg>`;
+}
+
+/**
+ * Hai nửa của biểu tượng để tách rời khi chuyển động: cùng một hình vẽ đầy đủ, mỗi bản chỉ giữ một bên đường chữ S.
+ * Trả về [nửa hạt, nửa lá]; đặt chồng đúng chỗ nhau thì ghép lại thành biểu tượng nguyên vẹn.
+ */
+export function markHalvesSvg({ size = 120 } = {}) {
+  const side = (x) => `M0 -40${pathOf(SPINE).replace(/^M/, 'L')}L0 40L${x} 40L${x} -40Z`;
+  return [
+    ['bean', -40],
+    ['leaf', 40],
+  ].map(([half, x]) => {
+    const id = `m${++counter}-h`;
+    return markSvg({ size, detail: 'full' })
+      .replace('class="brand-mark"', `class="brand-mark mark-${half}"`)
+      .replace('<defs>', `<defs><clipPath id="${id}"><path transform="${TRANSFORM}" d="${side(x)}"/></clipPath>`)
+      .replace('</defs>', `</defs><g clip-path="url(#${id})">`)
+      .replace(/<\/svg>$/, '</g></svg>');
+  });
 }
 
 /** Chữ "Lách Tách" vẽ bằng phông Lách Tách Display, chuyển thành đường nét để không phụ thuộc phông tải xuống. */

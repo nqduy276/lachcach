@@ -301,6 +301,23 @@ test('thương hiệu: biểu tượng là SVG hợp lệ, id không trùng gi�
   assert.match(markSvg({ colors: BRAND_COLORS }), /fill="#4a2f20"/);
 });
 
+test('thương hiệu: hai nửa biểu tượng cho màn mở đầu, mỗi nửa cắt theo một bên đường chữ S và có id riêng', async () => {
+  const { markHalvesSvg } = await import('#frontend/src/common/brand.js');
+  const [bean, leaf] = markHalvesSvg({ size: 120 });
+  assert.match(bean, /class="brand-mark mark-bean"/);
+  assert.match(leaf, /class="brand-mark mark-leaf"/);
+  const clipOf = (svg) => /<clipPath id="(m\d+-h)"><path transform="[^"]+" d="M0 -40L([^"]+)"\/><\/clipPath>/.exec(svg);
+  const [a, b] = [clipOf(bean), clipOf(leaf)];
+  assert.ok(a && b, 'mỗi nửa có vùng cắt riêng');
+  assert.notEqual(a[1], b[1]);
+  assert.match(a[2], /L-40 40L-40 -40Z$/, 'nửa hạt giữ phía trái đường chữ S');
+  assert.match(b[2], /L40 40L40 -40Z$/, 'nửa lá giữ phía phải');
+  for (const svg of [bean, leaf]) {
+    assert.ok(svg.includes(`clip-path="url(#${clipOf(svg)[1]})"`), 'hình vẽ được bọc trong vùng cắt');
+    assert.match(svg, /class="mark-crack"/);
+  }
+});
+
 test('đếm hành vi: cộng dồn theo ngày, bỏ tên lạ, chỉ giữ 120 ngày gần nhất, đọc lại được', async () => {
   const { createEvents, dayKey } = await import('#shared/commerce/events.js');
   const storage = fakeStorage();

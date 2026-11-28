@@ -21,12 +21,14 @@ import './styles/brand.css';
 import './styles/art.css';
 import './styles/icons.css';
 import './styles/motion.css';
+import './styles/intro.css';
 import './styles/backdrop.css';
 import './styles/skin.css';
 
 import { h } from '../common/dom.js';
 import { initBackdrop } from './ui/backdrop.js';
 import { mountChrome } from './ui/layout.js';
+import { playIntro } from './ui/intro.js';
 import { countUpWithin, initMotion, revealWithin, withTransition } from './ui/motion.js';
 import { accountStore } from './state/account.js';
 import { api } from './state/api.js';
@@ -55,6 +57,7 @@ const ROUTES = {
   'tai-khoan': () => import('./pages/account.js'),
 };
 
+playIntro(); // trước khi vẽ trang để hero không lóe lên trước màn mở đầu
 const app = document.getElementById('app');
 const main = h('main', { id: 'main', tabIndex: -1 });
 mountChrome(app, main);
