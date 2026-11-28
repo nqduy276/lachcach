@@ -1,5 +1,7 @@
 // Khởi động máy chủ: node backend/server.js (hoặc npm run api)
 //   PORT              cổng (mặc định 8787)
+//   HOST              địa chỉ nghe (mặc định mọi địa chỉ; đặt 127.0.0.1 khi chỉ cho đường hầm trên cùng máy gọi vào)
+//   TRUST_PROXY       đặt 1 khi đứng sau proxy hoặc đường hầm, để giới hạn tần suất theo địa chỉ khách thật
 //   DB_PATH           tệp SQLite (mặc định database/data/lachtach.db)
 //   ADMIN_PASSWORD    mật khẩu quản trị (mặc định "lachtach-demo", CHỈ dùng khi chạy thử)
 //   PUBLIC_URL        địa chỉ công khai, dùng trong trang chia sẻ và danh mục (mặc định lấy từ tiêu đề Host)
@@ -52,6 +54,7 @@ const app = createApp({
   chat: retention,
   config,
   persistent: true,
+  trustProxy: process.env.TRUST_PROXY === '1',
 });
 // Chạy nền theo giờ: dọn dữ liệu quá hạn, hủy đơn chuyển khoản quá hạn (bán thật), sao lưu mỗi ngày một bản cạnh tệp cơ sở dữ liệu.
 startMaintenance(db, {
@@ -61,7 +64,7 @@ startMaintenance(db, {
   backupKeep: config.backupKeep,
   log: (line) => console.log(line),
 });
-app.server().listen(port, () => {
+app.server().listen(port, process.env.HOST || undefined, () => {
   console.log(`Máy chủ Lách Tách: http://localhost:${port}  (cơ sở dữ liệu ${dbPath})`);
   console.log(
     config.live

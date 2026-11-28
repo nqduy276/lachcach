@@ -37,23 +37,12 @@ function getApp() {
       chat: retentionFromEnv(),
       config: loadConfig(),
       persistent: false,
+      trustProxy: true, // sau proxy của Vercel: giới hạn tần suất theo địa chỉ khách thật
     });
   }
   return app;
 }
 
 export default function handler(req, res) {
-  // Sau proxy của Vercel, địa chỉ của kết nối luôn là của proxy; lấy địa chỉ khách thật để giới hạn tần suất theo từng người.
-  const ip =
-    String(req.headers['x-forwarded-for'] ?? '')
-      .split(',')[0]
-      .trim() || String(req.headers['x-real-ip'] ?? '');
-  if (ip) {
-    try {
-      Object.defineProperty(req.socket, 'remoteAddress', { value: ip, configurable: true });
-    } catch {
-      // không đặt được thì dùng địa chỉ của kết nối
-    }
-  }
   return getApp().handle(req, res);
 }

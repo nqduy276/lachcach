@@ -38,7 +38,7 @@ export function registerAssistantRoutes({ route, db, now, gemini, keep, storeInf
           message,
           account: account ? { ...account, tier: tierFor(customerStats(db, account.email).spendVnd) } : null,
           history,
-          ip: req.socket.remoteAddress ?? 'x',
+          ip: req.clientIp,
           store: storeInfo(),
         },
         { gemini },

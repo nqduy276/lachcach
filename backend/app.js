@@ -16,7 +16,7 @@ import { seedProducts } from '#database/repositories/index.js';
 import { PRODUCTS } from '#shared/data/catalog.js';
 
 import { loadConfig } from './config.js';
-import { createAdminAuth, createRateLimiter, HttpError, readJson, sendJson, sendText } from './http/core.js';
+import { clientIp, createAdminAuth, createRateLimiter, HttpError, readJson, sendJson, sendText } from './http/core.js';
 import { createRouter } from './http/router.js';
 import { registerAdminOpsRoutes } from './http/routes/admin-ops.js';
 import { registerAdminRoutes } from './http/routes/admin.js';
@@ -42,6 +42,7 @@ export function createApp({
   chat = {},
   config = loadConfig(),
   persistent = true,
+  trustProxy = false,
   fetchFn,
 } = {}) {
   seedProducts(db, PRODUCTS);
@@ -73,8 +74,8 @@ export function createApp({
   async function handle(req, res) {
     try {
       const url = new URL(req.url, 'http://localhost');
-      const ip = req.socket.remoteAddress ?? 'x';
-      limit(`${ip}:all`, 600);
+      req.clientIp = clientIp(req, trustProxy);
+      limit(`${req.clientIp}:all`, 600);
       const method = req.method === 'HEAD' ? 'GET' : req.method;
       const found = router.match(method, url.pathname);
       if (!found) {
@@ -85,7 +86,7 @@ export function createApp({
         return;
       }
       const { route, params } = found;
-      if (route.bucket) limit(`${ip}:${route.bucket}`, route.max ?? 60);
+      if (route.bucket) limit(`${req.clientIp}:${route.bucket}`, route.max ?? 60);
       if (route.admin) auth.require(req);
       const body = ['POST', 'PUT', 'PATCH', 'DELETE'].includes(method) ? await readJson(req, route.bodyLimit) : {};
       const result = await route.handler({ req, res, url, params, body });

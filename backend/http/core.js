@@ -74,6 +74,21 @@ export function readJson(req, limit = 64 * 1024) {
   });
 }
 
+/**
+ * Địa chỉ của khách, dùng để giới hạn tần suất. Sau proxy (Vercel, đường hầm) mọi kết nối đều đến từ proxy nên phải đọc tiêu đề.
+ * Chỉ bật `trustProxy` khi có proxy phía trước: khách gọi thẳng vào máy chủ có thể tự đặt các tiêu đề này.
+ */
+export function clientIp(req, trustProxy = false) {
+  if (trustProxy)
+    for (const name of ['x-vercel-forwarded-for', 'x-real-ip', 'x-forwarded-for']) {
+      const ip = String(req.headers[name] ?? '')
+        .split(',')[0]
+        .trim();
+      if (ip) return ip;
+    }
+  return req.socket.remoteAddress ?? 'x';
+}
+
 /** Giới hạn tần suất theo địa chỉ và nhóm: tối đa `max` lần trong `windowMs`. */
 export function createRateLimiter({ now = () => Date.now() } = {}) {
   const hits = new Map();

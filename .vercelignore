@@ -1,0 +1,10 @@
+# Tệp không được tải lên khi triển khai bằng lệnh `vercel` (Vercel CLI không đọc .gitignore và mặc định vẫn tải .env).
+.env
+.env.*
+!.env.example
+database/data/
+*.db
+*.db-wal
+*.db-shm
+node_modules/
+dist/

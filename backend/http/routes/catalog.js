@@ -46,7 +46,7 @@ export function registerCatalogRoutes({ route, db, now, gemini }) {
     async ({ req, body }) => {
       const account = customerFromRequest(db, req, now().getTime());
       const text = clean(body.text, 300);
-      const interpreted = text ? await interpretRequest(text, { gemini, ip: req.socket.remoteAddress ?? 'x' }) : null;
+      const interpreted = text ? await interpretRequest(text, { gemini, ip: req.clientIp }) : null;
       const p = interpreted ? interpreted.prefs : (body.prefs ?? {});
       const axis = (v) => (Number.isFinite(Number(v)) && Number(v) >= 1 && Number(v) <= 5 ? Math.round(Number(v)) : undefined);
       const prefs = {
