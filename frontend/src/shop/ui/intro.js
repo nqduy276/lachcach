@@ -11,7 +11,8 @@ import { fromHtml, h } from '../../common/dom.js';
 import { prefersReducedMotion } from './motion.js';
 
 const SEEN = 'lachtach:intro';
-const OPENED_MS = 2050; // lúc hai tấm màn đã mở hết (khớp với styles/intro.css)
+const PARTING_MS = 1380; // lúc hai tấm màn bắt đầu tách (khớp với styles/intro.css)
+const OPENED_MS = 2050; // lúc hai tấm màn đã mở hết
 const SKIP_ON = ['pointerdown', 'keydown', 'wheel', 'touchstart']; // khách thao tác thì mở màn ngay
 
 // Đường chữ S và hai tấm màn. Ngang: khung 200 x 100, đường gặp nhau ở x = 100. Dọc (điện thoại): khung 100 x 200, ở y = 100.
@@ -86,10 +87,11 @@ export function playIntro() {
     ),
   );
 
-  // Hero hoãn chuyển động vào trang cho tới khi màn mở (styles/home.css đọc thuộc tính này).
+  // Chữ hero đứng chờ khi màn còn đóng ('on') và chạy theo nhịp thường từ lúc màn bắt đầu tách ('open'); xem styles/intro.css.
   const root = document.documentElement;
   root.dataset.intro = 'on';
   document.body.append(intro);
+  const parting = setTimeout(() => (root.dataset.intro = 'open'), PARTING_MS);
 
   let done = false;
   const finish = () => {
@@ -97,12 +99,13 @@ export function playIntro() {
     done = true;
     intro.remove();
     for (const type of SKIP_ON) removeEventListener(type, skip, true);
-    // Giữ thuộc tính tới khi rời trang chủ: bỏ giữa chừng sẽ làm chuyển động của hero nhảy cóc.
+    // Giữ thuộc tính tới khi rời trang chủ để đường giữa hero không vẽ lại lần nữa.
     addEventListener('hashchange', () => delete root.dataset.intro, { once: true });
   };
   const skip = () => {
     if (done || intro.classList.contains('is-skipping')) return;
     intro.classList.add('is-skipping');
+    clearTimeout(parting);
     delete root.dataset.intro; // hero vào trang ngay theo nhịp thường
     setTimeout(finish, 380);
   };

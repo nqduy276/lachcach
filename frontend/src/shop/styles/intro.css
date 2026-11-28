@@ -333,35 +333,14 @@
   }
 }
 
-/* Hero hoãn chuyển động vào trang cho tới khi màn mở; đường giữa hero hiện sẵn vì màn vừa vẽ nó */
+/* Chữ hero đứng chờ (tạm dừng) khi màn còn đóng và chạy theo nhịp thường từ lúc màn bắt đầu tách, nên dù trang chủ tải sớm hay muộn,
+   chữ vẫn nổi lên ngay khi màn mở, không lộ ảnh trống chữ. Đường giữa hero hiện sẵn vì màn vừa vẽ nó. */
 @media (prefers-reduced-motion: no-preference) {
-  :root[data-intro] .hero-head {
-    animation-delay: 1.5s;
-  }
-
-  :root[data-intro] .hero-word {
-    animation-delay: 1.55s;
-  }
-
-  :root[data-intro] .hero-la .hero-word {
-    animation-delay: 1.68s;
-  }
-
-  :root[data-intro] .hero-sub,
-  :root[data-intro] .hero-text .btn {
-    animation-delay: 1.82s;
-  }
-
-  :root[data-intro] .hero-la .hero-sub,
-  :root[data-intro] .hero-la .hero-text .btn {
-    animation-delay: 1.95s;
+  :root[data-intro='on'] :is(.hero-head, .hero-word, .hero-sub, .hero-text .btn, .hs-stamp) {
+    animation-play-state: paused;
   }
 
   :root[data-intro] .hero-seam {
     animation: none;
-  }
-
-  :root[data-intro] .hs-stamp {
-    animation-delay: 2.05s;
   }
 }
