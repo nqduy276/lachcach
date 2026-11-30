@@ -25,6 +25,16 @@ Lệnh khác:
 | `npm test`      | chạy bộ kiểm thử                                 |
 | `npm run build` | dựng giao diện vào `dist/`                       |
 
+## Cho trang trên Vercel dùng máy chủ ở một máy
+
+Trang trên Vercel chỉ phục vụ giao diện; tài khoản, đơn hàng, quản trị chạy ở máy đang mở `npm run host` (dữ liệu lưu trên máy đó). Máy đó cần [cloudflared](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/downloads/) (macOS `brew install cloudflared`, Windows `winget install --id Cloudflare.cloudflared`) và tệp `.env` có `ADMIN_PASSWORD` dài từ 12 ký tự (đây là mật khẩu quản trị trên trang).
+
+1. Máy chạy máy chủ, cửa sổ thứ nhất: `npm run host`
+2. Cùng máy, cửa sổ thứ hai: `npm run host:public -- --tunnel-only`, rồi gửi địa chỉ `https://....trycloudflare.com` nó in ra cho người giữ dự án Vercel.
+3. Người giữ dự án Vercel (đã `vercel login` và `vercel link`): `npm run host:public -- --backend <địa chỉ đó>`
+
+Nếu máy chạy máy chủ cũng là máy giữ dự án Vercel thì bước 2 và 3 gộp thành `npm run host:public`. Giữ hai cửa sổ mở và máy không ngủ; đóng đường hầm rồi mở lại thì địa chỉ đổi, phải làm lại bước 3.
+
 ## Cấu trúc thư mục
 
 ```
