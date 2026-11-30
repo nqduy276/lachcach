@@ -16,12 +16,12 @@ if (password.length < 12 || password === 'lachtach-demo') {
   console.error('Chưa chạy: đặt ADMIN_PASSWORD trong tệp .env, dài ít nhất 12 ký tự và khác mật khẩu mặc định, rồi chạy lại.');
   process.exit(1);
 }
-if (!process.env.PUBLIC_URL) console.warn('Chưa đặt PUBLIC_URL: trang chia sẻ và sơ đồ trang sẽ dùng địa chỉ của đường hầm.');
 
 const env = {
   ...process.env,
   HOST: '127.0.0.1',
   TRUST_PROXY: '1',
+  LOG_REQUESTS: '1',
   DB_PATH: process.env.DB_PATH || join(WEB, 'database', 'data', 'host', 'lachtach.db'),
 };
 const server = [process.execPath, '--disable-warning=ExperimentalWarning', join(WEB, 'backend', 'server.js')];

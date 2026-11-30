@@ -19,6 +19,7 @@
     "api": "node --disable-warning=ExperimentalWarning backend/server.js",
     "host": "npm run build && node scripts/host/start.mjs",
     "host:vercel": "node scripts/host/vercel-split.mjs",
+    "host:public": "node scripts/host/public.mjs",
     "test": "node --disable-warning=ExperimentalWarning --test \"tests/**/*.test.js\"",
     "e2e": "node --disable-warning=ExperimentalWarning tests/e2e/smoke.mjs",
     "e2e:live": "node --disable-warning=ExperimentalWarning tests/e2e/live.mjs",

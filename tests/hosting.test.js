@@ -35,6 +35,28 @@ test('cấu hình tách đôi: chuyển mọi đường dẫn của máy chủ r
   assert.throws(() => splitConfig(config, 'http://may.mang.ts.net'), /https/);
 });
 
+test('sau proxy: sơ đồ trang dùng địa chỉ khách đang mở (x-forwarded-host), mỗi yêu cầu in một dòng không kèm phần sau dấu ?', async () => {
+  const lines = [];
+  const proxied = await start({ trustProxy: true, requestLog: (line) => lines.push(line) });
+  const direct = await start();
+  try {
+    const headers = { 'x-forwarded-host': 'lachcach.vercel.app', 'x-forwarded-proto': 'https' };
+    assert.match((await proxied.call('GET', '/sitemap.xml', undefined, headers)).text, /<loc>https:\/\/lachcach\.vercel\.app\/<\/loc>/);
+    assert.doesNotMatch(
+      (await direct.call('GET', '/sitemap.xml', undefined, headers)).text,
+      /lachcach\.vercel\.app/,
+      'không đứng sau proxy thì bỏ qua tiêu đề khách tự đặt',
+    );
+    await proxied.call('GET', '/api/orders/ORD-KHONGCO?email=an%40example.com');
+    await new Promise((r) => setTimeout(r, 20));
+    assert.match(lines.at(-1), /^\d\d:\d\d:\d\d GET \/api\/orders\/ORD-KHONGCO 404 \d+ms$/);
+    assert.ok(!lines.some((l) => l.includes('example.com')), 'không in email trong nhật ký');
+  } finally {
+    await proxied.close();
+    await direct.close();
+  }
+});
+
 test('.vercelignore không cho tải khóa và cơ sở dữ liệu lên Vercel, kể cả sau khi tách đôi', () => {
   const ignore = readFileSync(new URL('../.vercelignore', import.meta.url), 'utf8');
   const lines = ignore.split('\n');

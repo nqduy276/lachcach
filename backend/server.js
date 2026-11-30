@@ -2,6 +2,7 @@
 //   PORT              cổng (mặc định 8787)
 //   HOST              địa chỉ nghe (mặc định mọi địa chỉ; đặt 127.0.0.1 khi chỉ cho đường hầm trên cùng máy gọi vào)
 //   TRUST_PROXY       đặt 1 khi đứng sau proxy hoặc đường hầm, để giới hạn tần suất theo địa chỉ khách thật
+//   LOG_REQUESTS      đặt 1 để in một dòng cho mỗi yêu cầu (npm run dev và npm run host tự bật)
 //   DB_PATH           tệp SQLite (mặc định database/data/lachtach.db)
 //   ADMIN_PASSWORD    mật khẩu quản trị (mặc định "lachtach-demo", CHỈ dùng khi chạy thử)
 //   PUBLIC_URL        địa chỉ công khai, dùng trong trang chia sẻ và danh mục (mặc định lấy từ tiêu đề Host)
@@ -55,6 +56,7 @@ const app = createApp({
   config,
   persistent: true,
   trustProxy: process.env.TRUST_PROXY === '1',
+  requestLog: process.env.LOG_REQUESTS === '1' ? (line) => console.log(line) : null,
 });
 // Chạy nền theo giờ: dọn dữ liệu quá hạn, hủy đơn chuyển khoản quá hạn (bán thật), sao lưu mỗi ngày một bản cạnh tệp cơ sở dữ liệu.
 startMaintenance(db, {

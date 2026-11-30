@@ -59,7 +59,7 @@ if (running && !running.accounts) {
 } else {
   await new Promise((resolve) => {
     run('api', process.execPath, ['--disable-warning=ExperimentalWarning', 'backend/server.js'], {
-      env: { PORT: String(API_PORT) },
+      env: { PORT: String(API_PORT), LOG_REQUESTS: '1' }, // in từng yêu cầu tới máy chủ để thấy giao diện đang gọi backend
       onLine: (t) => t.includes('http://localhost') && resolve(),
     });
     setTimeout(resolve, 8000); // phòng khi dòng khởi động đổi: vẫn tiếp tục sau 8 giây

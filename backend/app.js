@@ -43,6 +43,7 @@ export function createApp({
   config = loadConfig(),
   persistent = true,
   trustProxy = false,
+  requestLog = null,
   fetchFn,
 } = {}) {
   seedProducts(db, PRODUCTS);
@@ -56,7 +57,9 @@ export function createApp({
   const storeInfo = () => publicStore({ config, settings: readSettings(db), persistent });
   const originOf = (req) => {
     if (publicUrl) return publicUrl.replace(/\/$/, '');
-    const host = String(req.headers.host ?? 'localhost').replace(/[^A-Za-z0-9.:-]/g, '');
+    // Sau proxy (Vercel chuyển tiếp qua đường hầm), Host là địa chỉ đường hầm; địa chỉ khách thấy nằm ở x-forwarded-host.
+    const forwarded = trustProxy ? String(req.headers['x-forwarded-host'] ?? '').split(',')[0] : '';
+    const host = String(forwarded || req.headers.host || 'localhost').replace(/[^A-Za-z0-9.:-]/g, '');
     return `${req.headers['x-forwarded-proto'] === 'https' ? 'https' : 'http'}://${host}`;
   };
 
@@ -75,6 +78,13 @@ export function createApp({
     try {
       const url = new URL(req.url, 'http://localhost');
       req.clientIp = clientIp(req, trustProxy);
+      if (requestLog) {
+        // Một dòng mỗi yêu cầu: giờ, phương thức, đường dẫn (bỏ phần sau dấu ?, nơi có thể có email), mã trả về, thời gian.
+        const started = performance.now();
+        res.once('finish', () =>
+          requestLog(`${new Date().toTimeString().slice(0, 8)} ${req.method} ${url.pathname} ${res.statusCode} ${Math.round(performance.now() - started)}ms`),
+        );
+      }
       limit(`${req.clientIp}:all`, 600);
       const method = req.method === 'HEAD' ? 'GET' : req.method;
       const found = router.match(method, url.pathname);

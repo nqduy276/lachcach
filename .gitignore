@@ -13,6 +13,9 @@ node_modules/
 .env.*
 !.env.example
 
+# Liên kết tới dự án Vercel của máy này (vercel link)
+.vercel/
+
 # Tệp rác của hệ điều hành và trình soạn thảo
 .DS_Store
 .vite/
