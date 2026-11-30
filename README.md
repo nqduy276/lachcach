@@ -15,6 +15,8 @@ Mở http://localhost:5173. Khu quản trị ở http://localhost:5173/#/quan-tr
 
 Chatbot dùng Gemini nếu có khóa: chép `.env.example` thành `.env` rồi điền `GEMINI_API_KEY`. Không có khóa thì chatbot vẫn trả lời bằng luật.
 
+Nếu `npm ci` báo lỗi khi tải Chrome (chỉ dùng cho kiểm thử trình duyệt `npm run e2e`), chạy `npm ci --ignore-scripts`.
+
 Lệnh khác:
 
 | Lệnh            | Việc làm                                         |

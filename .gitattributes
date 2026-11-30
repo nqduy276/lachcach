@@ -1,0 +1,9 @@
+# Mọi tệp chữ dùng xuống dòng LF trên mọi máy (Windows mặc định đổi sang CRLF khi lấy mã về, làm Prettier và vài bài kiểm thử báo lỗi).
+* text=auto eol=lf
+*.ttf binary
+*.woff binary
+*.woff2 binary
+*.jpg binary
+*.png binary
+*.webp binary
+*.pdf binary
