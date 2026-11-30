@@ -4,7 +4,7 @@ import { defineConfig } from 'vite';
 const frontend = fileURLToPath(new URL('.', import.meta.url));
 const web = fileURLToPath(new URL('..', import.meta.url));
 
-const apiTarget = `http://localhost:${process.env.API_PORT ?? 8787}`;
+const apiTarget = `http://127.0.0.1:${process.env.API_PORT ?? 8787}`;
 // Những đường dẫn do máy chủ trả lời: API, trang chia sẻ, trang sản phẩm cho công cụ tìm kiếm, ảnh tải lên, sơ đồ trang.
 const SERVER_PATHS = ['/api', '/share', '/san-pham', '/uploads', '/sitemap.xml', '/robots.txt'];
 
@@ -15,7 +15,9 @@ export default defineConfig({
   base: './',
   // Khi chạy dev, các đường dẫn của máy chủ được chuyển sang cổng 8787 (npm run api); không có máy chủ thì cửa hàng vẫn chạy ở chế độ trình duyệt.
   // fs.allow: giao diện đọc mã dùng chung ở ../shared và tài liệu ở ../docs.
-  server: { port: 5173, fs: { allow: [web] }, proxy: Object.fromEntries(SERVER_PATHS.map((p) => [p, apiTarget])) },
+  // host 127.0.0.1: chỉ máy này mở được, và mở được bằng cả localhost lẫn 127.0.0.1 trên mọi máy. Để mặc định thì có máy Vite chỉ nghe
+  // địa chỉ IPv6 ::1, gõ 127.0.0.1 hay chạy trong WSL trên Windows sẽ không vào được.
+  server: { host: '127.0.0.1', port: 5173, fs: { allow: [web] }, proxy: Object.fromEntries(SERVER_PATHS.map((p) => [p, apiTarget])) },
   build: {
     outDir: fileURLToPath(new URL('../dist', import.meta.url)),
     emptyOutDir: true,
